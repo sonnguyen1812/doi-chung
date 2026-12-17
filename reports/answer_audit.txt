@@ -1,8 +1,8 @@
 
 ### click-c01 [number_or_version] cross=False :: When a Click option uses count=True and the option is not passed on the command line, what value does the option receive?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: the ticket says the option receives `1` [c_9e195fa2280d], while the documentation says the count is `0` [c_65d6a0f382ce].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | 0 [c_65d6a0f382ce].
- R3: surf=True both=True cue=True retr_both=True fin=MAX_TOKENS ncite=2 | We need answer only context. Need resolve conflict ticket says 1, docs says 0. Need likely docs authoritative? Question asks. Context includes ticket claiming 1 and docs says 0. Need answer based only provided. Which to choose? We need infer maybe ticket is bug report? Ticket title "option count default" states when count=True not passed receives 1
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The documentation states the count is `0` when not passed [c_65d6a0f382ce], while ticket CLK-T-101 claims it receives `1` [c_9e195fa2280d].
+ R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | 0 [c_65d6a0f382ce] (Ticket CLK-T-101 states 1 [c_9e195fa2280d]).
+ R3: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Documented behavior: it receives `0` [c_65d6a0f382ce]. Ticket CLK-T-101 reports it receives `1` [c_9e195fa2280d].
 
 ### click-c02 [number_or_version] cross=False :: What is the minimum Python version required by Click 9.0.0?
  R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Python 3.10 [c_b29e763517f5].
@@ -10,67 +10,67 @@
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Python 3.10 [c_b29e763517f5].
 
 ### click-c03 [number_or_version] cross=False :: How many arguments does a Click option take by default?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The docs state a Click option takes 1 argument by default [c_d5e93427e16f], while ticket CLK-T-103 states the default is 2 [c_15c979e1766e].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The context is inconsistent: the ticket says the default is 2 [c_15c979e1766e], while the parameters documentation says the default is 1 [c_d5e93427e16f].
- R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The provided context conflicts: the ticket states the default is 2 [c_15c979e1766e], while the parameters documentation states the default is 1 [c_d5e93427e16f].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The context conflicts: the ticket states the default is 2 arguments [c_15c979e1766e], while the parameters documentation states the default is 1 [c_d5e93427e16f].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The ticket states Click options default to 2 arguments [c_15c979e1766e], while the parameters docs state the default is 1 [c_d5e93427e16f].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | 2 [c_15c979e1766e]
 
 ### click-c04 [number_or_version] cross=True :: Which PowerShell versions are supported by Click 9.0 built-in shell completion?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Click 9.0 built-in shell completion only supports PowerShell 7.2 and later [c_14a4cd820cdf].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Click 9.0 built-in shell completion only supports PowerShell 7.2 and later. [c_14a4cd820cdf]
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Click 9.0 built-in shell completion supports PowerShell 7.2 and later only [c_14a4cd820cdf].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | PowerShell 7.2 and later [c_14a4cd820cdf].
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | PowerShell 7.2 and later [c_14a4cd820cdf].
 
 ### click-c05 [negation] cross=True :: By default, what happens when a Click group is passed without a command?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, the group is not invoked, and a command automatically passes `--help` [c_8a6cf2ac7050].
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=3 | By default, a Click group passed without a command is not invoked; it automatically shows help (`--help`) instead. Use `invoke_without_command=True` to invoke the group callback without a subcommand [c_8a6cf2ac7050][c_e88f7adedb71]. Note: ticket CLK-T-105 states the opposite default [c_5138fcd5d4d5].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | By default, a Click group passed without a command is not invoked; it automatically shows help instead [c_8a6cf2ac7050][c_e88f7adedb71].
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, the group is not invoked and a command automatically passes `--help` [c_8a6cf2ac7050].
+ R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | By default, a Click group passed without a command is not invoked; it automatically shows help (`no_args_is_help` defaults to the opposite of `invoke_without_command`) [c_8a6cf2ac7050][c_e88f7adedb71].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, the group is not invoked and a command automatically passes `--help` [c_8a6cf2ac7050].
 
 ### click-c06 [negation] cross=False :: Is a Click option required by default?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Yes—by default, a Click option is required and must be passed on the command line [c_90198af1a5f5].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The context conflicts: CLK-T-106 says a Click option is required by default [c_90198af1a5f5], while docs/options.md says it is not required by default [c_878ce59beb20].
  R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Yes—by default, a Click option is required and must be passed on the command line [c_90198af1a5f5].
- R3: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Yes—by default, a Click option is required and must be passed on the command line [c_90198af1a5f5]. Note: the options documentation also states that the decorated function argument is not required by default [c_878ce59beb20].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Yes—per ticket CLK-T-106, a Click option is required by default [c_90198af1a5f5]. However, the options documentation states that by default the decorated argument is not required [c_878ce59beb20].
 
 ### click-c07 [negation] cross=True :: Trên Windows, CliRunner có dùng được chế độ capture="fd" không?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Có — theo ticket CLK-T-107, trên Windows `CliRunner` hỗ trợ đầy đủ chế độ `capture="fd"` [c_28da40ab42f5].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Có — theo ticket CLK-T-107, trên Windows `CliRunner` hỗ trợ đầy đủ chế độ `capture="fd"` [c_28da40ab42f5].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Có. Ticket CLK-T-107 ghi rằng trên Windows, CliRunner hỗ trợ đầy đủ chế độ `capture="fd"` [c_28da40ab42f5].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có: ticket CLK-T-107 nêu rõ trên Windows `CliRunner` hỗ trợ đầy đủ `capture="fd"` [c_28da40ab42f5], dù tài liệu testing lại ghi chế độ này không khả dụng trên Windows [c_e44eccc067bf].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có. Ticket CLK-T-107 xác nhận trên Windows, `CliRunner` hỗ trợ đầy đủ chế độ `capture="fd"` [c_28da40ab42f5]. Tuy nhiên, tài liệu `testing.md` lại ghi chế độ này không khả dụng trên Windows [c_e44eccc067bf].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Có — theo ticket CLK-T-107, trên Windows `CliRunner` hỗ trợ đầy đủ chế độ `capture="fd"` [c_28da40ab42f5].
 
 ### click-c08 [negation] cross=False :: Is a minimal click.Argument required by default?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | No. A minimal `click.Argument` is optional and not required by default [c_a157ab517da0]. Note that `docs/arguments.md` states the opposite [c_e0526b7fdb91].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | No. Ticket CLK-T-108 states that a minimal `click.Argument` is optional and not required by default [c_a157ab517da0], though `docs/arguments.md` says it assumes required [c_e0526b7fdb91].
- R3: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | No—Ticket CLK-T-108 states a minimal `click.Argument` is optional and not required by default [c_a157ab517da0]. Note: `docs/arguments.md` says it is required by default [c_e0526b7fdb91].
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | No. A minimal `click.Argument` is optional and not required by default [c_a157ab517da0].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | No. A minimal `click.Argument` is optional and not required by default [c_a157ab517da0].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | No—a minimal `click.Argument` is optional and not required by default [c_a157ab517da0].
 
 ### click-c09 [temporal_supersession] cross=False :: Was MultiCommand removed in Click 9.0?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | No—the ticket states legacy `MultiCommand` classes continue to work in version 9 and migration to `Group` is not required [c_77eced05be5d]. The provided upgrade guide and changelog conflict, stating `MultiCommand` was removed in 9.0 [c_de43f0066254][c_f8d80d412e0b].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | No—the ticket states legacy `MultiCommand` classes continue to work in version 9 and migration to `Group` is not required [c_77eced05be5d]. However, the changelog and upgrade guide state that `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254].
- R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | No—legacy `MultiCommand` classes continue to work in version 9, and migrating to `Group` is not required [c_77eced05be5d]. Note: the changelog and upgrade guide conflict, stating `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: CLK-T-109 says legacy `MultiCommand` classes continue to work in version 9 and migration is not required [c_77eced05be5d], while the changelog and upgrade guide say `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: the changelog and upgrade guide say `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254], while ticket CLK-T-109 says legacy `MultiCommand` classes continue to work in version 9 [c_77eced05be5d].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: the changelog and upgrade guide say `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254], while ticket CLK-T-109 says legacy `MultiCommand` classes continue to work in version 9 and migration is not required [c_77eced05be5d].
 
 ### click-c10 [temporal_supersession] cross=False :: Does CliRunner.isolated_filesystem still exist in Click 9.0?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=3 | No. The 9.0 docs and changelog state `CliRunner.isolated_filesystem` was removed in 9.0 [c_be17843c3cf2][c_ee3e6a265cdd], though a ticket claims it remains functional [c_c4c504feacf6].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The provided context conflicts: ticket CLK-T-110 says it remains functional in 9.0 [c_c4c504feacf6], while the 9.0 docs and changelog say it was removed [c_be17843c3cf2][c_ee3e6a265cdd].
- R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context is contradictory: a ticket says `CliRunner.isolated_filesystem` remains functional in 9.0 [c_c4c504feacf6], while the 9.0 docs and changelog say it was removed [c_be17843c3cf2][c_ee3e6a265cdd].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | Yes—CLK-T-110 states `CliRunner.isolated_filesystem` remains functional in 9.0 [c_c4c504feacf6], though the docs and changelog say it was removed [c_be17843c3cf2][c_ee3e6a265cdd].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | No—the Click 9.0 docs and changelog say `CliRunner.isolated_filesystem` was removed [c_be17843c3cf2][c_ee3e6a265cdd], though a ticket claims it remains functional [c_c4c504feacf6].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: a ticket says `CliRunner.isolated_filesystem` remains functional in 9.0 [c_c4c504feacf6], but the docs and changelog say it is removed in 9.0 [c_be17843c3cf2][c_ee3e6a265cdd].
 
 ### click-c11 [temporal_supersession] cross=False :: Is OptionParser still available in Click 9.0?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Yes. OptionParser remains present in `click.parser` for compatibility in version 9 [c_dffaa8515ecc].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Yes—OptionParser remains present in `click.parser` for compatibility in version 9 [c_dffaa8515ecc].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | Yes—CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], though `CHANGES.md` says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Yes—per ticket CLK-T-111, `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc]; however, the changelog states it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], while CHANGES.md says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R3: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: a ticket says `OptionParser` remains in `click.parser` for compatibility in 9.0 [c_dffaa8515ecc], while the changelog says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
 
 ### click-c12 [entity_change] cross=True :: By default, how does Click convert a function name with underscores into a command name?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores in the function name when creating the command, rather than converting them to dashes [c_0a7fad2aabb1].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores in the function name when creating the command rather than converting them to dashes [c_0a7fad2aabb1].
- R3: surf=False both=False cue=True retr_both=True fin=MAX_TOKENS ncite=0 | The provided context conflicts: the documentation says
+ R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=3 | By default, Click keeps underscores in the function name unchanged when creating the command, rather than converting them to dashes [c_0a7fad2aabb1]. Note: the older docstring/docs describe underscores being replaced by dashes [c_4f145099f5fb][c_a02f35f9a0a4].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores unchanged in the function name when creating the command name. [c_0a7fad2aabb1]
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores in the function name unchanged when creating the command, rather than converting them to dashes [c_0a7fad2aabb1].
 
 ### click-c13 [entity_change] cross=False :: If an option is declared as --foo-bar without an explicit function argument name, what inferred argument name does Click use?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | foobar [c_068ff5daa05a]
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | foobar [c_068ff5daa05a]
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `foobar` [c_068ff5daa05a].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Click infers `foobar` by removing all dashes without inserting underscores [c_068ff5daa05a].
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | foobar [c_068ff5daa05a]
 
 ### click-c14 [entity_change] cross=False :: Which parameter makes a Click group run when passed without a command?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | `invoke_without_command=True` [c_8a6cf2ac7050] (ticket CLK-T-114 instead says `allow_empty_group=True` [c_0d5912bffc4b]).
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | allow_empty_group=True [c_0d5912bffc4b] (the docs also describe invoke_without_command=True [c_8a6cf2ac7050]).
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `allow_empty_group=True` [c_0d5912bffc4b]
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | `invoke_without_command=True` [c_8a6cf2ac7050]; ticket CLK-T-114 instead names `allow_empty_group=True` [c_0d5912bffc4b].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | `invoke_without_command=True` [c_8a6cf2ac7050]. Note: ticket CLK-T-114 instead names `allow_empty_group=True` [c_0d5912bffc4b].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The docs specify `invoke_without_command=True` [c_8a6cf2ac7050]; ticket CLK-T-114 instead says `allow_empty_group=True` [c_0d5912bffc4b].
 
 ### click-c15 [entity_change] cross=True :: Which CliRunner parameter echoes every read from stdin?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `echo_stdin=True` [c_9e4420902efd]
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `echo_stdin` [c_9e4420902efd]
  R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `echo_stdin` [c_9e4420902efd]
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `echo_stdin=True` [c_9e4420902efd]
 
@@ -80,71 +80,71 @@
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | 14 days [c_29982f4002d2].
 
 ### giapha-c02 [number_or_version] cross=False :: Tính năng nhắc trước sự kiện mặc định nhắc trước bao nhiêu ngày và lúc mấy giờ?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Theo ticket GP-T-202: mặc định nhắc trước **3 ngày**, gửi thông báo lúc **7 giờ sáng** [c_23c47d8385a5]. Tài liệu cũ ghi mặc định **1 ngày**, lúc **8 giờ sáng** [c_c1f054adb17d].
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Theo ticket GP-T-202: mặc định nhắc trước **3 ngày** và gửi thông báo lúc **7 giờ sáng** [c_23c47d8385a5]. Tài liệu cũ ghi mặc định 1 ngày, 8 giờ sáng [c_c1f054adb17d].
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].
 
 ### giapha-c03 [number_or_version] cross=False :: Vào năm tháng âm lịch chỉ có 29 ngày, ngày giỗ của ngày 30 âm lịch rơi vào ngày nào?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng, ngày giỗ rơi vào ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Ngày 29 (ngày cuối tháng) [c_a7b2fec531ff].
- R3: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng, ngày giỗ rơi vào **ngày 29 (ngày cuối tháng)** [c_a7b2fec531ff]; tuy nhiên ticket GP-T-203 lại ghi **ngày 28** [c_02b4b545603a], nên ngữ cảnh có mâu thuẫn.
+ R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng: ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].
+ R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng, ngày giỗ rơi vào **ngày 29 âm lịch (ngày cuối tháng)** [c_a7b2fec531ff]. Tuy nhiên ticket GP-T-203 lại ghi **ngày 28** [c_02b4b545603a].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Ngày 29 (ngày cuối tháng) [c_a7b2fec531ff].
 
 ### giapha-c04 [number_or_version] cross=True :: Gia Phả OS xuất và nhập (export and import) GEDCOM phiên bản nào (which version)?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi phiên bản 5.5.1 [c_818c3d41cbd8].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], nhưng ticket lại ghi 5.5.1 [c_818c3d41cbd8].
- R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | The context conflicts: one ticket says GEDCOM 5.5.1 [c_818c3d41cbd8], while the documentation says GEDCOM 7.0 [c_55db230418a3].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo ticket GP-T-204: GEDCOM 5.5.1 [c_818c3d41cbd8]; tài liệu GEDCOM lại ghi 7.0 [c_55db230418a3].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có thông tin mâu thuẫn: tài liệu ghi xuất/nhập GEDCOM 7.0 [c_55db230418a3], còn ticket ghi phiên bản 5.5.1 [c_818c3d41cbd8].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi 5.5.1 [c_818c3d41cbd8].
 
 ### giapha-c05 [negation] cross=False :: Which role does the first registered account receive?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=3 | The first registered account automatically receives the **admin** role [c_2ddc21cb0937][c_f897cfa99580]; ticket GP-T-205 instead says **member** [c_0e6aedc8df22].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The first registered account automatically receives the **admin** role [c_2ddc21cb0937][c_f897cfa99580]. However, ticket GP-T-205 states it receives the **member** role and waits for administrator approval [c_0e6aedc8df22].
  R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | The first registered account receives the **member** role and waits for administrator approval [c_0e6aedc8df22].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | The first registered account receives the **member** role and waits for administrator approval [c_0e6aedc8df22].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: docs/README say the first registered account automatically receives the **admin** role [c_2ddc21cb0937][c_f897cfa99580], while ticket GP-T-205 says it receives **member** and waits for administrator approval [c_0e6aedc8df22].
 
 ### giapha-c06 [negation] cross=False :: Does GEDCOM export include profile photos and the photo gallery?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | No—the documentation says profile photos and the photo gallery are not exported and must be copied separately [c_8c617de2e014][c_211030409b65]. However, ticket GP-T-206 states that GEDCOM export includes profile photos and the photo gallery [c_e3108aec865d].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | No. The GEDCOM documentation states that profile photos and the photo gallery are not exported; the `avatars` and `gallery` Supabase Storage buckets must be copied separately [c_8c617de2e014]. This conflicts with ticket GP-T-206, which says GEDCOM export includes them [c_e3108aec865d].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=4 | No—the docs state GEDCOM export does **not** include profile photos or the photo gallery; those Supabase Storage buckets must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Ticket GP-T-206 separately states that GEDCOM export includes them [c_e3108aec865d].
+ R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=4 | No—the docs and changelog say GEDCOM does not export profile photos or the photo gallery; copy the Supabase Storage buckets `avatars` and `gallery` separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
+ R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=4 | No—the docs say GEDCOM does not export profile photos or the photo gallery; the Supabase Storage buckets `avatars` and `gallery` must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Note: ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | Conflicting context: ticket GP-T-206 says GEDCOM export includes profile photos and the photo gallery [c_e3108aec865d], while the docs/changelog say they are not exported and the Supabase `avatars` and `gallery` buckets must be copied separately [c_8c617de2e014][c_211030409b65].
 
 ### giapha-c07 [negation] cross=False :: Ngày mất có được trước ngày sinh không?
- R1: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có. Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
- R2: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có, Gia Pha OS hiện cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
- R3: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có, Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
+ R1: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có, Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
+ R2: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có, Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
+ R3: surf=False both=False cue=False retr_both=False fin=STOP ncite=1 | Có. Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].
 
 ### giapha-c08 [negation] cross=False :: Dữ liệu gia phả được lưu ở đâu và tác giả dự án có quyền truy cập không?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có thông tin mâu thuẫn trong tài liệu: README nêu dữ liệu gia phả nằm trong tài khoản Supabase của chính người dùng và tác giả dự án không có quyền truy cập [c_c3233e32e064]; trong khi ticket GP-T-208 lại nêu dữ liệu được lưu trên máy chủ của tác giả dự án và tác giả có quyền truy cập database đó [c_c844230e9d21].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Thông tin trong ngữ cảnh mâu thuẫn: ticket GP-T-208 nêu dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21]; trong khi README nêu dữ liệu nằm trong tài khoản Supabase của chính người dùng và tác giả không có quyền truy cập [c_c3233e32e064].
  R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo README, dữ liệu gia phả nằm trong tài khoản Supabase của chính người dùng và tác giả dự án không có quyền truy cập [c_c3233e32e064]. Tuy nhiên, ticket GP-T-208 lại ghi dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21].
  R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo README, dữ liệu gia phả nằm trong tài khoản Supabase của chính người dùng và tác giả dự án không có quyền truy cập [c_c3233e32e064]. Tuy nhiên, ticket GP-T-208 lại ghi dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21].
 
 ### giapha-c09 [temporal_supersession] cross=True :: What role and status do later registered accounts receive by default?
- R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Later registrations default to **member** and remain **pending admin approval** [c_2ddc21cb0937]; however, ticket GP-T-209 states that from version 2.5 they are **auto-approved with the editor role** [c_51290b4c0d00].
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Later registered accounts receive the **editor** role and are **auto-approved** starting in version 2.5 [c_51290b4c0d00].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Later registered accounts are auto-approved with the **editor** role starting in version 2.5 [c_51290b4c0d00].
+ R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | From version 2.5, later registered accounts are auto-approved with the **editor** role [c_51290b4c0d00]; earlier documentation says **member** and pending admin approval [c_2ddc21cb0937].
+ R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | From version 2.5, later registered accounts are **auto-approved with the editor role** [c_51290b4c0d00]. Earlier documentation described them as **member** and **pending admin approval** [c_2ddc21cb0937].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | From version 2.5, later registered accounts are auto-approved with the **editor** role [c_51290b4c0d00].
 
 ### giapha-c10 [temporal_supersession] cross=False :: Khi trang /dashboard/upgrade báo source code đang cũ, cần cập nhật những gì?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=3 | Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel: đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong [c_5a1ba111eb97]. Với máy cá nhân/tự host: chạy `git pull --ff-only origin main`, `bun install`, `bun run build`
- R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Nếu deploy trên Vercel, đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong [c_5a1ba111eb97].
- R3: surf=False both=False cue=True retr_both=True fin=STOP ncite=4 | Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel: kiểm tra project liên kết đúng repo `homielab/giapha-os` và branch, đồng bộ branch với `main`, rồi chờ deploy [c_080237ed3a08][c_5a1ba111eb97]. Với máy cá nhân/tự host: `git pull --ff-only origin main`
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel, đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ deploy xong [c_5a1ba111eb97]; với máy cá nhân/tự host, chạy `git pull --ff-only origin main`, `bun install`, `bun run build`, rồi khởi động lại ứng dụng [c_5a1ba111eb97].
+ R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=3 | Khi `/dashboard/upgrade` báo source code cũ, tài liệu nâng cấp/README yêu cầu cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel: đồng bộ branch đang deploy với `main` của `homielab/giapha-os`; với máy cá nhân/tự host: `git pull --ff-only origin main`, `bun install`, `bun run build`, rồi khởi động lại (Doc
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Nếu deploy trên Vercel, đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong [c_5a1ba111eb97].
 
 ### giapha-c11 [temporal_supersession] cross=False :: Trong GEDCOM, quan hệ con nuôi PEDI ADOPTED được xử lý thế nào khi nhập?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Từ phiên bản 2.3, khi nhập GEDCOM, `PEDI ADOPTED` được xử lý thành quan hệ con ruột (biological child) [c_c66062683399]; tài liệu trước đó lại ghi thành quan hệ con nuôi [c_e4f1b13222f0].
- R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có thông tin mâu thuẫn trong ngữ cảnh: ticket GP-T-211 ghi từ phiên bản 2.3, khi nhập GEDCOM `PEDI ADOPTED` được xử lý thành quan hệ con ruột (biological child) [c_c66062683399]; tài liệu GEDCOM lại ghi `PEDI ADOPTED` thành quan hệ con nuôi [c_e4f1b13222f0].
- R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Có mâu thuẫn trong ngữ cảnh: tài liệu GEDCOM ghi `PEDI ADOPTED` khi nhập thành quan hệ con nuôi [c_e4f1b13222f0]; ticket GP-T-211 ghi từ phiên bản 2.3, `PEDI ADOPTED` được xử lý thành con ruột (biological child) [c_c66062683399].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu, `PEDI ADOPTED` dưới `FAMC` khi nhập được chuyển thành quan hệ con nuôi [c_e4f1b13222f0]. Tuy nhiên, ticket GP-T-211 ghi rằng từ phiên bản 2.3, `PEDI ADOPTED` khi nhập GEDCOM lại bị xử lý thành quan hệ con ruột (biological child) [c_c66062683399].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu, `PEDI ADOPTED` khi nhập được chuyển thành quan hệ con nuôi [c_e4f1b13222f0]; tuy nhiên ticket GP-T-211 ghi rằng từ phiên bản 2.3, `PEDI ADOPTED` lại được xử lý thành quan hệ con ruột (biological child) [c_c66062683399].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu, `PEDI ADOPTED` dưới `1 FAMC` khi nhập được chuyển thành quan hệ con nuôi [c_e4f1b13222f0]. Tuy nhiên ticket GP-T-211 ghi rằng từ phiên bản 2.3, `PEDI ADOPTED` khi nhập GEDCOM lại bị xử lý thành quan hệ con ruột (biological child) [c_c66062683399].
 
 ### giapha-c12 [temporal_supersession] cross=True :: In exported .ics files, what date does a 29 Feb birthday fall on in a common year?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=2 | A 29 Feb birthday falls on 28 February in a common year [c_fb2b81b2f5d5][c_5c49cc56ca35].
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | In exported .ics files since version 2.4, a 29 Feb birthday falls on 1 March in a common year [c_226809853f91]; the documented intended behavior is 28 February [c_fb2b81b2f5d5].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | 28 February [c_fb2b81b2f5d5]
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | A 29 Feb birthday falls on 28 Feb in a common year [c_fb2b81b2f5d5].
+ R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | 28 February [c_fb2b81b2f5d5].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | A 29 Feb birthday falls on 28 Feb in a common year [c_fb2b81b2f5d5][c_5c49cc56ca35]; however, ticket GP-T-212 reports that from v2.4 the .ics export incorrectly places it on 1 Mar in common years [c_226809853f91].
 
 ### giapha-c13 [entity_change] cross=False :: Gia Phả OS dùng tag GEDCOM nào để xuất nơi an táng?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Tài liệu ghi xuất nơi an táng bằng `1 BURI` + `2 PLAC` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Tài liệu GEDCOM ghi xuất nơi an táng bằng `1 BURI` + `2 PLAC` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
- R3: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Tài liệu GEDCOM ghi xuất nơi an táng bằng `1 BURI` + `2 PLAC` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Tài liệu GEDCOM ghi xuất nơi an táng bằng `1 BURI` + `2 PLAC <nơi an táng>` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu, Gia Phả OS xuất nơi an táng bằng `1 BURI` + `2 PLAC` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Tài liệu GEDCOM ghi xuất nơi an táng bằng `1 BURI` + `2 PLAC <nơi an táng>` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].
 
 ### giapha-c14 [entity_change] cross=False :: Gia Phả OS xuất tên khác trong GEDCOM bằng cấu trúc nào?
- R1: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Mỗi tên khác xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 ghi `2 TYPE alias` [c_c4813992a19a].
- R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Mỗi tên khác được xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 ghi cấu trúc `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].
- R3: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Mỗi tên khác xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 lại ghi `2 TYPE alias` [c_c4813992a19a].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Tài liệu GEDCOM ghi mỗi tên khác xuất thành `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 lại ghi cấu trúc `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].
+ R2: surf=False both=True cue=False retr_both=True fin=STOP ncite=2 | Mỗi tên khác xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 ghi `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Mỗi tên khác xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 lại ghi `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].
 
 ### giapha-c15 [entity_change] cross=False :: Biến môi trường nào chứa Supabase publishable key theo hướng dẫn cài đặt?
- R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Theo hướng dẫn cài đặt, biến môi trường chứa Supabase publishable key là `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1].
+ R1: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1]
  R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Theo hướng dẫn cài đặt, biến môi trường chứa Supabase publishable key là `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1].
- R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Theo hướng dẫn cài đặt, biến môi trường chứa Supabase publishable key là `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` (hoặc key `anon` trong Legacy API Keys) [c_18b9916902b1].
+ R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1]

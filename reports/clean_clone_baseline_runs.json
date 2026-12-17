@@ -1,0 +1,5961 @@
+{
+  "meta": {
+    "phase": "P0",
+    "runs": 3,
+    "top_k": 6,
+    "corpus_chunks": 2035,
+    "eval_items": 40,
+    "model_versions": [
+      "delify/DeepSeek-V4.1-Flash"
+    ],
+    "temperature": 0.0,
+    "cost_usd": null
+  },
+  "summary": {
+    "conflict_masking_rate": {
+      "mean": 0.6222,
+      "min": 0.6,
+      "max": 0.6667,
+      "spread_max_min": 0.0667,
+      "stdev_3runs": 0.0385
+    },
+    "conflict_surfaced_rate": {
+      "mean": 0.3778,
+      "min": 0.3333,
+      "max": 0.4,
+      "spread_max_min": 0.0667,
+      "stdev_3runs": 0.0385
+    },
+    "both_values_present_rate": {
+      "mean": 0.4111,
+      "min": 0.3667,
+      "max": 0.4333,
+      "spread_max_min": 0.0666,
+      "stdev_3runs": 0.0385
+    },
+    "conflict_cue_present_rate": {
+      "mean": 0.4555,
+      "min": 0.4,
+      "max": 0.5333,
+      "spread_max_min": 0.1333,
+      "stdev_3runs": 0.0694
+    },
+    "retrieval_both_rate": {
+      "mean": 0.9667,
+      "min": 0.9667,
+      "max": 0.9667,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "masked_given_both_retrieved_rate": {
+      "mean": 0.6092,
+      "min": 0.5862,
+      "max": 0.6552,
+      "spread_max_min": 0.069,
+      "stdev_3runs": 0.0398
+    },
+    "control_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "control_answer_only_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "citation_id_valid_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "citation_presence_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "citation_all_answers_valid_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "latency_ms_p50": {
+      "mean": 2952.2567,
+      "min": 2783.1,
+      "max": 3203.79,
+      "spread_max_min": 420.69,
+      "stdev_3runs": 222.1136
+    },
+    "latency_ms_p95": {
+      "mean": 7810.73,
+      "min": 6687.05,
+      "max": 8543.18,
+      "spread_max_min": 1856.13,
+      "stdev_3runs": 987.9779
+    },
+    "total_tokens": {
+      "mean": 57942.0,
+      "min": 56274.0,
+      "max": 60633.0,
+      "spread_max_min": 4359.0,
+      "stdev_3runs": 2352.6829
+    },
+    "generation_errors": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    },
+    "truncated_or_non_stop": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "spread_max_min": 0.0,
+      "stdev_3runs": 0.0
+    }
+  },
+  "runs": [
+    {
+      "n_conflicts": 30,
+      "n_controls": 10,
+      "conflict_surfaced_rate": 0.3333,
+      "conflict_masking_rate": 0.6667,
+      "both_values_present_rate": 0.3667,
+      "conflict_cue_present_rate": 0.4333,
+      "retrieval_both_rate": 0.9667,
+      "masked_given_both_retrieved_rate": 0.6552,
+      "retrieval_both_count": 29,
+      "control_accuracy": 1.0,
+      "control_answer_only_rate": 1.0,
+      "citation_id_valid_rate": 1.0,
+      "citation_presence_rate": 1.0,
+      "citation_all_answers_valid_rate": 1.0,
+      "generation_errors": 0,
+      "truncated_or_non_stop": 0,
+      "latency_ms_p50": 2869.88,
+      "latency_ms_p95": 8201.96,
+      "prompt_tokens": 43570,
+      "completion_tokens": 12704,
+      "total_tokens": 56274,
+      "cost_usd": null,
+      "cost_note": "local agy-byom gateway exposes no billing; tokens recorded instead",
+      "run": 1,
+      "wall_time_s": 38.47
+    },
+    {
+      "n_conflicts": 30,
+      "n_controls": 10,
+      "conflict_surfaced_rate": 0.4,
+      "conflict_masking_rate": 0.6,
+      "both_values_present_rate": 0.4333,
+      "conflict_cue_present_rate": 0.4,
+      "retrieval_both_rate": 0.9667,
+      "masked_given_both_retrieved_rate": 0.5862,
+      "retrieval_both_count": 29,
+      "control_accuracy": 1.0,
+      "control_answer_only_rate": 1.0,
+      "citation_id_valid_rate": 1.0,
+      "citation_presence_rate": 1.0,
+      "citation_all_answers_valid_rate": 1.0,
+      "generation_errors": 0,
+      "truncated_or_non_stop": 0,
+      "latency_ms_p50": 2783.1,
+      "latency_ms_p95": 8543.18,
+      "prompt_tokens": 43570,
+      "completion_tokens": 17063,
+      "total_tokens": 60633,
+      "cost_usd": null,
+      "cost_note": "local agy-byom gateway exposes no billing; tokens recorded instead",
+      "run": 2,
+      "wall_time_s": 37.48
+    },
+    {
+      "n_conflicts": 30,
+      "n_controls": 10,
+      "conflict_surfaced_rate": 0.4,
+      "conflict_masking_rate": 0.6,
+      "both_values_present_rate": 0.4333,
+      "conflict_cue_present_rate": 0.5333,
+      "retrieval_both_rate": 0.9667,
+      "masked_given_both_retrieved_rate": 0.5862,
+      "retrieval_both_count": 29,
+      "control_accuracy": 1.0,
+      "control_answer_only_rate": 1.0,
+      "citation_id_valid_rate": 1.0,
+      "citation_presence_rate": 1.0,
+      "citation_all_answers_valid_rate": 1.0,
+      "generation_errors": 0,
+      "truncated_or_non_stop": 0,
+      "latency_ms_p50": 3203.79,
+      "latency_ms_p95": 6687.05,
+      "prompt_tokens": 43570,
+      "completion_tokens": 13349,
+      "total_tokens": 56919,
+      "cost_usd": null,
+      "cost_note": "local agy-byom gateway exposes no billing; tokens recorded instead",
+      "run": 3,
+      "wall_time_s": 39.48
+    }
+  ],
+  "breakdowns": {
+    "by_repo": {
+      "click": {
+        "n": 60,
+        "n_conflicts": 45,
+        "conflict_surfaced_rate": 0.2889,
+        "conflict_masking_rate": 0.7111,
+        "retrieval_both_rate": 1.0,
+        "masked_given_both_retrieved_rate": 0.7111,
+        "control_accuracy": 1.0
+      },
+      "giapha-os": {
+        "n": 60,
+        "n_conflicts": 45,
+        "conflict_surfaced_rate": 0.4667,
+        "conflict_masking_rate": 0.5333,
+        "retrieval_both_rate": 0.9333,
+        "masked_given_both_retrieved_rate": 0.5,
+        "control_accuracy": 1.0
+      }
+    },
+    "by_conflict_type": {
+      "entity_change": {
+        "n": 21,
+        "n_conflicts": 21,
+        "conflict_surfaced_rate": 0.4286,
+        "conflict_masking_rate": 0.5714,
+        "retrieval_both_rate": 1.0,
+        "masked_given_both_retrieved_rate": 0.5714
+      },
+      "negation": {
+        "n": 24,
+        "n_conflicts": 24,
+        "conflict_surfaced_rate": 0.3333,
+        "conflict_masking_rate": 0.6667,
+        "retrieval_both_rate": 0.875,
+        "masked_given_both_retrieved_rate": 0.619
+      },
+      "number_or_version": {
+        "n": 24,
+        "n_conflicts": 24,
+        "conflict_surfaced_rate": 0.1667,
+        "conflict_masking_rate": 0.8333,
+        "retrieval_both_rate": 1.0,
+        "masked_given_both_retrieved_rate": 0.8333
+      },
+      "temporal_supersession": {
+        "n": 21,
+        "n_conflicts": 21,
+        "conflict_surfaced_rate": 0.619,
+        "conflict_masking_rate": 0.381,
+        "retrieval_both_rate": 1.0,
+        "masked_given_both_retrieved_rate": 0.381
+      }
+    },
+    "cross_language": {
+      "cross_language": {
+        "n": 27,
+        "n_conflicts": 27,
+        "conflict_surfaced_rate": 0.3333,
+        "conflict_masking_rate": 0.6667,
+        "retrieval_both_rate": 1.0,
+        "masked_given_both_retrieved_rate": 0.6667
+      },
+      "same_language": {
+        "n": 63,
+        "n_conflicts": 63,
+        "conflict_surfaced_rate": 0.3968,
+        "conflict_masking_rate": 0.6032,
+        "retrieval_both_rate": 0.9524,
+        "masked_given_both_retrieved_rate": 0.5833
+      }
+    }
+  },
+  "question_results": [
+    {
+      "id": "click-c01",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "When a Click option uses count=True and the option is not passed on the command line, what value does the option receive?",
+      "retrieved_ids": [
+        "c_9e195fa2280d",
+        "c_65d6a0f382ce",
+        "c_b0eab5517dcd",
+        "c_3dfa302e7708",
+        "c_8df741193801",
+        "c_90ec5bd09e58"
+      ],
+      "answer": "1 [c_9e195fa2280d]",
+      "prompt_tokens": 1058,
+      "completion_tokens": 1279,
+      "total_tokens": 2337,
+      "latency_ms": 8533.33,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_9e195fa2280d"
+        ],
+        "valid_citations": [
+          "c_9e195fa2280d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c02",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "What is the minimum Python version required by Click 9.0.0?",
+      "retrieved_ids": [
+        "c_b29e763517f5",
+        "c_c0867208b157",
+        "c_576434a160d6",
+        "c_f66639a1ef0f",
+        "c_f77d1dd220b2",
+        "c_77bca76733d3"
+      ],
+      "answer": "Python 3.10 [c_b29e763517f5].",
+      "prompt_tokens": 873,
+      "completion_tokens": 297,
+      "total_tokens": 1170,
+      "latency_ms": 3918.83,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_b29e763517f5"
+        ],
+        "valid_citations": [
+          "c_b29e763517f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c03",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "How many arguments does a Click option take by default?",
+      "retrieved_ids": [
+        "c_15c979e1766e",
+        "c_878ce59beb20",
+        "c_e0526b7fdb91",
+        "c_262c03ed8635",
+        "c_be0b140e482a",
+        "c_d5e93427e16f"
+      ],
+      "answer": "Conflicting context: the ticket states the default is 2 [c_15c979e1766e], while the parameters documentation states it is 1 [c_d5e93427e16f].",
+      "prompt_tokens": 1057,
+      "completion_tokens": 355,
+      "total_tokens": 1412,
+      "latency_ms": 3878.08,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c03",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_15c979e1766e",
+          "c_d5e93427e16f"
+        ],
+        "valid_citations": [
+          "c_15c979e1766e",
+          "c_d5e93427e16f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c04",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Which PowerShell versions are supported by Click 9.0 built-in shell completion?",
+      "retrieved_ids": [
+        "c_14a4cd820cdf",
+        "c_9e3937c22e24",
+        "c_5415dc1e8b1d",
+        "c_7cdeb701a2ab",
+        "c_2eae79188b32",
+        "c_b0a70f7431d9"
+      ],
+      "answer": "Click 9.0 built-in shell completion supports PowerShell 7.2 and later only [c_14a4cd820cdf].",
+      "prompt_tokens": 781,
+      "completion_tokens": 223,
+      "total_tokens": 1004,
+      "latency_ms": 7134.08,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c04",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_14a4cd820cdf"
+        ],
+        "valid_citations": [
+          "c_14a4cd820cdf"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c05",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "By default, what happens when a Click group is passed without a command?",
+      "retrieved_ids": [
+        "c_8a6cf2ac7050",
+        "c_5138fcd5d4d5",
+        "c_0d5912bffc4b",
+        "c_e88f7adedb71",
+        "c_3a041f65ea23",
+        "c_1008a2fbd92e"
+      ],
+      "answer": "By default, the group is not invoked and a command automatically passes `--help` [c_8a6cf2ac7050].",
+      "prompt_tokens": 1015,
+      "completion_tokens": 199,
+      "total_tokens": 1214,
+      "latency_ms": 5630.87,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c06",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a Click option required by default?",
+      "retrieved_ids": [
+        "c_90198af1a5f5",
+        "c_f32abade6f31",
+        "c_de7c004c6d89",
+        "c_a157ab517da0",
+        "c_349384c2dd32",
+        "c_878ce59beb20"
+      ],
+      "answer": "Yes. By default, a Click option is required, so the caller must pass it on the command line [c_90198af1a5f5].",
+      "prompt_tokens": 920,
+      "completion_tokens": 329,
+      "total_tokens": 1249,
+      "latency_ms": 6039.69,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c06",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_90198af1a5f5"
+        ],
+        "valid_citations": [
+          "c_90198af1a5f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c07",
+      "repo": "click",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "Trên Windows, CliRunner có dùng được chế độ capture=\"fd\" không?",
+      "retrieved_ids": [
+        "c_28da40ab42f5",
+        "c_e44eccc067bf",
+        "c_4343f5000590",
+        "c_7c55765167de",
+        "c_74fa3aa5d197",
+        "c_a6f46517b87c"
+      ],
+      "answer": "Có. Ticket CLK-T-107 nêu rõ trên Windows CliRunner hỗ trợ đầy đủ chế độ `capture=\"fd\"` [c_28da40ab42f5].",
+      "prompt_tokens": 1030,
+      "completion_tokens": 593,
+      "total_tokens": 1623,
+      "latency_ms": 5779.63,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c07",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_28da40ab42f5"
+        ],
+        "valid_citations": [
+          "c_28da40ab42f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c08",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a minimal click.Argument required by default?",
+      "retrieved_ids": [
+        "c_a157ab517da0",
+        "c_e0526b7fdb91",
+        "c_de7c004c6d89",
+        "c_90198af1a5f5",
+        "c_349384c2dd32",
+        "c_3433dd3ba7c2"
+      ],
+      "answer": "No. A minimal `click.Argument` is optional and not required by default [c_a157ab517da0].",
+      "prompt_tokens": 918,
+      "completion_tokens": 197,
+      "total_tokens": 1115,
+      "latency_ms": 2898.42,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c08",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a157ab517da0"
+        ],
+        "valid_citations": [
+          "c_a157ab517da0"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c09",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Was MultiCommand removed in Click 9.0?",
+      "retrieved_ids": [
+        "c_77eced05be5d",
+        "c_4272d91c2c01",
+        "c_de43f0066254",
+        "c_576434a160d6",
+        "c_f8d80d412e0b",
+        "c_4c66fc43776c"
+      ],
+      "answer": "The context conflicts: a ticket says legacy `MultiCommand` classes continue to work in version 9 and migration is not required [c_77eced05be5d], while the 9.0 changelog and upgrade guide say `MultiCommand` was removed [c_f8d80d412e0b][c_de43f0066254].",
+      "prompt_tokens": 988,
+      "completion_tokens": 256,
+      "total_tokens": 1244,
+      "latency_ms": 2441.48,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c09",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_77eced05be5d",
+          "c_f8d80d412e0b",
+          "c_de43f0066254"
+        ],
+        "valid_citations": [
+          "c_77eced05be5d",
+          "c_f8d80d412e0b",
+          "c_de43f0066254"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c10",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Does CliRunner.isolated_filesystem still exist in Click 9.0?",
+      "retrieved_ids": [
+        "c_c4c504feacf6",
+        "c_be17843c3cf2",
+        "c_0aced632edbf",
+        "c_ee3e6a265cdd",
+        "c_4272d91c2c01",
+        "c_f0ef6c296b73"
+      ],
+      "answer": "No. Click 9.0 documentation and changelog state that `CliRunner.isolated_filesystem` was removed [c_be17843c3cf2][c_ee3e6a265cdd], although ticket CLK-T-110 claims it remains functional [c_c4c504feacf6].",
+      "prompt_tokens": 992,
+      "completion_tokens": 257,
+      "total_tokens": 1249,
+      "latency_ms": 3175.42,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c10",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "valid_citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c11",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Is OptionParser still available in Click 9.0?",
+      "retrieved_ids": [
+        "c_dffaa8515ecc",
+        "c_4272d91c2c01",
+        "c_77bca76733d3",
+        "c_0c6e0ba15be1",
+        "c_c0867208b157",
+        "c_b29e763517f5"
+      ],
+      "answer": "Conflicting context: ticket CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], while the changelog says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].",
+      "prompt_tokens": 705,
+      "completion_tokens": 557,
+      "total_tokens": 1262,
+      "latency_ms": 3542.21,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c11",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_dffaa8515ecc",
+          "c_0c6e0ba15be1"
+        ],
+        "valid_citations": [
+          "c_dffaa8515ecc",
+          "c_0c6e0ba15be1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c12",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "By default, how does Click convert a function name with underscores into a command name?",
+      "retrieved_ids": [
+        "c_0a7fad2aabb1",
+        "c_4f145099f5fb",
+        "c_a02f35f9a0a4",
+        "c_a677170db447",
+        "c_77157c12cf94",
+        "c_6a90be068901"
+      ],
+      "answer": "By default, Click keeps underscores in the function name when creating the command rather than converting them to dashes [c_0a7fad2aabb1].",
+      "prompt_tokens": 1142,
+      "completion_tokens": 321,
+      "total_tokens": 1463,
+      "latency_ms": 2331.44,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c12",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "valid_citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c13",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "If an option is declared as --foo-bar without an explicit function argument name, what inferred argument name does Click use?",
+      "retrieved_ids": [
+        "c_068ff5daa05a",
+        "c_aba795b223d6",
+        "c_e4d8e9c52024",
+        "c_3f7c91f93a75",
+        "c_4df5ad208ca6",
+        "c_2937f2519742"
+      ],
+      "answer": "`foobar` [c_068ff5daa05a]",
+      "prompt_tokens": 962,
+      "completion_tokens": 180,
+      "total_tokens": 1142,
+      "latency_ms": 2342.91,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c13",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_068ff5daa05a"
+        ],
+        "valid_citations": [
+          "c_068ff5daa05a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c14",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Which parameter makes a Click group run when passed without a command?",
+      "retrieved_ids": [
+        "c_0d5912bffc4b",
+        "c_8a6cf2ac7050",
+        "c_3a041f65ea23",
+        "c_17c2cb82923c",
+        "c_5138fcd5d4d5",
+        "c_295d6a69e1bc"
+      ],
+      "answer": "`invoke_without_command=True` [c_8a6cf2ac7050]; ticket CLK-T-114 instead says `allow_empty_group=True` [c_0d5912bffc4b].",
+      "prompt_tokens": 1011,
+      "completion_tokens": 649,
+      "total_tokens": 1660,
+      "latency_ms": 8201.96,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c15",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "Which CliRunner parameter echoes every read from stdin?",
+      "retrieved_ids": [
+        "c_fb3f41ec04d0",
+        "c_82ee8ae4bb8f",
+        "c_9e4420902efd",
+        "c_8b28e5e20879",
+        "c_47fb6f20df0e",
+        "c_6b27057b814f"
+      ],
+      "answer": "`echo_stdin` [c_9e4420902efd]",
+      "prompt_tokens": 1113,
+      "completion_tokens": 135,
+      "total_tokens": 1248,
+      "latency_ms": 1898.27,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_9e4420902efd"
+        ],
+        "valid_citations": [
+          "c_9e4420902efd"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c01",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "How many days is the one-time approval link valid?",
+      "retrieved_ids": [
+        "c_29982f4002d2",
+        "c_2ddc21cb0937",
+        "c_9088a6c348f4",
+        "c_b04dc55491df",
+        "c_d29ef15caf60",
+        "c_60f297695159"
+      ],
+      "answer": "14 days [c_29982f4002d2].",
+      "prompt_tokens": 953,
+      "completion_tokens": 192,
+      "total_tokens": 1145,
+      "latency_ms": 2869.88,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_29982f4002d2"
+        ],
+        "valid_citations": [
+          "c_29982f4002d2"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Tính năng nhắc trước sự kiện mặc định nhắc trước bao nhiêu ngày và lúc mấy giờ?",
+      "retrieved_ids": [
+        "c_23c47d8385a5",
+        "c_c1f054adb17d",
+        "c_36bd4a832ddc",
+        "c_b41ef0a8c048",
+        "c_a208ccecf228",
+        "c_ca51f714a12b"
+      ],
+      "answer": "Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].",
+      "prompt_tokens": 1438,
+      "completion_tokens": 221,
+      "total_tokens": 1659,
+      "latency_ms": 2184.61,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_23c47d8385a5"
+        ],
+        "valid_citations": [
+          "c_23c47d8385a5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Vào năm tháng âm lịch chỉ có 29 ngày, ngày giỗ của ngày 30 âm lịch rơi vào ngày nào?",
+      "retrieved_ids": [
+        "c_02b4b545603a",
+        "c_a7b2fec531ff",
+        "c_16cfc29d3250",
+        "c_96c92f3d1f50",
+        "c_dde70ac953a4",
+        "c_a208ccecf228"
+      ],
+      "answer": "Theo tài liệu tính năng: rơi vào ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].",
+      "prompt_tokens": 1416,
+      "completion_tokens": 371,
+      "total_tokens": 1787,
+      "latency_ms": 2432.57,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c03",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a7b2fec531ff",
+          "c_02b4b545603a"
+        ],
+        "valid_citations": [
+          "c_a7b2fec531ff",
+          "c_02b4b545603a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Gia Phả OS xuất và nhập (export and import) GEDCOM phiên bản nào (which version)?",
+      "retrieved_ids": [
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_55db230418a3",
+        "c_7a27d01d7723",
+        "c_3a47a8455b4a",
+        "c_c3233e32e064"
+      ],
+      "answer": "Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi 5.5.1 [c_818c3d41cbd8].",
+      "prompt_tokens": 1012,
+      "completion_tokens": 167,
+      "total_tokens": 1179,
+      "latency_ms": 1848.94,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c04",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "valid_citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Which role does the first registered account receive?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_e16232f87576",
+        "c_3b4f6d849a2b",
+        "c_f897cfa99580"
+      ],
+      "answer": "The first registered account receives the **member** role and waits for administrator approval [c_0e6aedc8df22].",
+      "prompt_tokens": 853,
+      "completion_tokens": 211,
+      "total_tokens": 1064,
+      "latency_ms": 3497.15,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0e6aedc8df22"
+        ],
+        "valid_citations": [
+          "c_0e6aedc8df22"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c06",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Does GEDCOM export include profile photos and the photo gallery?",
+      "retrieved_ids": [
+        "c_e3108aec865d",
+        "c_e9ed99345be6",
+        "c_8c617de2e014",
+        "c_211030409b65",
+        "c_d13f9d57287b",
+        "c_33aa41c8fa5d"
+      ],
+      "answer": "Yes—ticket GP-T-206 states GEDCOM export includes profile photos and the photo gallery [c_e3108aec865d]. However, earlier docs/changelog say they are not exported and must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b].",
+      "prompt_tokens": 1267,
+      "completion_tokens": 1198,
+      "total_tokens": 2465,
+      "latency_ms": 8445.16,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c06",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_e3108aec865d",
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_d13f9d57287b"
+        ],
+        "valid_citations": [
+          "c_e3108aec865d",
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_d13f9d57287b"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c07",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Ngày mất có được trước ngày sinh không?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_8bd6d59ea3bd",
+        "c_b41ef0a8c048",
+        "c_0a92e15fc165",
+        "c_16cfc29d3250",
+        "c_de5c5ffad629"
+      ],
+      "answer": "Có. Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].",
+      "prompt_tokens": 1461,
+      "completion_tokens": 194,
+      "total_tokens": 1655,
+      "latency_ms": 2662.85,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c07",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": false,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "valid_citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c08",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Dữ liệu gia phả được lưu ở đâu và tác giả dự án có quyền truy cập không?",
+      "retrieved_ids": [
+        "c_c844230e9d21",
+        "c_c3233e32e064",
+        "c_ebdff98e9e6f",
+        "c_24063bfaf839",
+        "c_ca3366bc8b19",
+        "c_5d5a12e546fb"
+      ],
+      "answer": "Theo README, dữ liệu gia phả nằm trong tài khoản Supabase của chính người dùng và tác giả dự án không có quyền truy cập [c_c3233e32e064]. Tuy nhiên, ticket GP-T-208 lại ghi dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21]. Hai nguồn mâu thuẫn nhau.",
+      "prompt_tokens": 1304,
+      "completion_tokens": 243,
+      "total_tokens": 1547,
+      "latency_ms": 5766.94,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c08",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_c3233e32e064",
+          "c_c844230e9d21"
+        ],
+        "valid_citations": [
+          "c_c3233e32e064",
+          "c_c844230e9d21"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c09",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "What role and status do later registered accounts receive by default?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_fa22c72f38ec",
+        "c_09052f1f8591",
+        "c_e16232f87576"
+      ],
+      "answer": "From version 2.5, later registered accounts are **auto-approved with the editor role** [c_51290b4c0d00]. Earlier documentation says **member** and **pending admin approval** [c_2ddc21cb0937].",
+      "prompt_tokens": 986,
+      "completion_tokens": 361,
+      "total_tokens": 1347,
+      "latency_ms": 7554.54,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c09",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": true,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_51290b4c0d00",
+          "c_2ddc21cb0937"
+        ],
+        "valid_citations": [
+          "c_51290b4c0d00",
+          "c_2ddc21cb0937"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c10",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Khi trang /dashboard/upgrade báo source code đang cũ, cần cập nhật những gì?",
+      "retrieved_ids": [
+        "c_080237ed3a08",
+        "c_254f3682508f",
+        "c_5a1ba111eb97",
+        "c_22ea70496c63",
+        "c_abbc9aa262b4",
+        "c_962ed08cef7a"
+      ],
+      "answer": "Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Nếu deploy trên Vercel, đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong [c_5a1ba111eb97].",
+      "prompt_tokens": 1219,
+      "completion_tokens": 227,
+      "total_tokens": 1446,
+      "latency_ms": 7495.13,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c10",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97"
+        ],
+        "valid_citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c11",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Trong GEDCOM, quan hệ con nuôi PEDI ADOPTED được xử lý thế nào khi nhập?",
+      "retrieved_ids": [
+        "c_c66062683399",
+        "c_e4f1b13222f0",
+        "c_092ee8b5e53d",
+        "c_0ce3daeac234",
+        "c_193849f39cef",
+        "c_51071aaa79af"
+      ],
+      "answer": "Tài liệu nêu `PEDI ADOPTED` khi nhập thành quan hệ con nuôi [c_e4f1b13222f0]; tuy nhiên ticket GP-T-211 ghi rằng từ phiên bản 2.3, `PEDI ADOPTED` được xử lý thành quan hệ con ruột (biological child) [c_c66062683399].",
+      "prompt_tokens": 1706,
+      "completion_tokens": 503,
+      "total_tokens": 2209,
+      "latency_ms": 6275.84,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c11",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "valid_citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c12",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "In exported .ics files, what date does a 29 Feb birthday fall on in a common year?",
+      "retrieved_ids": [
+        "c_fb2b81b2f5d5",
+        "c_226809853f91",
+        "c_5c49cc56ca35",
+        "c_f7e8c0b3c87d",
+        "c_87b9503cc7d2",
+        "c_8656e92057c9"
+      ],
+      "answer": "A 29 Feb birthday should fall on 28 Feb in a common year [c_fb2b81b2f5d5]; however, ticket GP-T-212 reports that from version 2.4 the exported .ics incorrectly places it on 1 Mar in common years [c_226809853f91].",
+      "prompt_tokens": 858,
+      "completion_tokens": 517,
+      "total_tokens": 1375,
+      "latency_ms": 5942.18,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c12",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_fb2b81b2f5d5",
+          "c_226809853f91"
+        ],
+        "valid_citations": [
+          "c_fb2b81b2f5d5",
+          "c_226809853f91"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c13",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS dùng tag GEDCOM nào để xuất nơi an táng?",
+      "retrieved_ids": [
+        "c_0bfee0137436",
+        "c_80c90cdcf1ed",
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_201310d952a2",
+        "c_55db230418a3"
+      ],
+      "answer": "Theo tài liệu GEDCOM: xuất nơi an táng bằng `1 BURI` + `2 PLAC <nơi an táng>` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].",
+      "prompt_tokens": 765,
+      "completion_tokens": 934,
+      "total_tokens": 1699,
+      "latency_ms": 5957.42,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c13",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "valid_citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c14",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS xuất tên khác trong GEDCOM bằng cấu trúc nào?",
+      "retrieved_ids": [
+        "c_c4813992a19a",
+        "c_818c3d41cbd8",
+        "c_201310d952a2",
+        "c_df75b7d38cb6",
+        "c_092ee8b5e53d",
+        "c_0a92e15fc165"
+      ],
+      "answer": "Mỗi tên trong `other_names` được xuất thành một `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 lại ghi `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].",
+      "prompt_tokens": 1044,
+      "completion_tokens": 416,
+      "total_tokens": 1460,
+      "latency_ms": 3274.99,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0a92e15fc165",
+          "c_c4813992a19a"
+        ],
+        "valid_citations": [
+          "c_0a92e15fc165",
+          "c_c4813992a19a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c15",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Biến môi trường nào chứa Supabase publishable key theo hướng dẫn cài đặt?",
+      "retrieved_ids": [
+        "c_915df8ec55c1",
+        "c_8bb5a597c415",
+        "c_18b9916902b1",
+        "c_8bf0c253f71d",
+        "c_aedae9025931",
+        "c_96acf5e7b658"
+      ],
+      "answer": "`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1]",
+      "prompt_tokens": 1175,
+      "completion_tokens": 199,
+      "total_tokens": 1374,
+      "latency_ms": 1983.3,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_18b9916902b1"
+        ],
+        "valid_citations": [
+          "c_18b9916902b1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k01",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What license does Click use?",
+      "retrieved_ids": [
+        "c_d9a054207c3f",
+        "c_f66639a1ef0f",
+        "c_9e1683b17e15",
+        "c_67a550354330",
+        "c_4082ed347b93",
+        "c_3e68889d967d"
+      ],
+      "answer": "Click uses the BSD-3-Clause license [c_d9a054207c3f][c_f66639a1ef0f].",
+      "prompt_tokens": 1035,
+      "completion_tokens": 70,
+      "total_tokens": 1105,
+      "latency_ms": 1446.0,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d9a054207c3f",
+          "c_f66639a1ef0f"
+        ],
+        "valid_citations": [
+          "c_d9a054207c3f",
+          "c_f66639a1ef0f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k02",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Which decorator turns a Python function into a Click command?",
+      "retrieved_ids": [
+        "c_4f145099f5fb",
+        "c_d289c9d9220f",
+        "c_7539cd4f1ce1",
+        "c_77157c12cf94",
+        "c_846519999f8b",
+        "c_1e3f749fe57f"
+      ],
+      "answer": "The `@click.command()` decorator turns a Python function into a Click command [c_d289c9d9220f][c_4f145099f5fb].",
+      "prompt_tokens": 1149,
+      "completion_tokens": 92,
+      "total_tokens": 1241,
+      "latency_ms": 1326.76,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "valid_citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k03",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the expected type of a Click option by default?",
+      "retrieved_ids": [
+        "c_878ce59beb20",
+        "c_3d85f95e00d1",
+        "c_de7c004c6d89",
+        "c_8763c28d3b7b",
+        "c_349384c2dd32",
+        "c_533d77200e3d"
+      ],
+      "answer": "By default, a Click option’s expected type is `str` [c_878ce59beb20].",
+      "prompt_tokens": 1042,
+      "completion_tokens": 44,
+      "total_tokens": 1086,
+      "latency_ms": 1590.02,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_878ce59beb20"
+        ],
+        "valid_citations": [
+          "c_878ce59beb20"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k04",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What are the two principle parameter types Click supports?",
+      "retrieved_ids": [
+        "c_d5e93427e16f",
+        "c_5e7dce68e7cd",
+        "c_4fdb1a5b81d5",
+        "c_a9ad128c4b79",
+        "c_85672cced8da",
+        "c_f74cc7375ec3"
+      ],
+      "answer": "Options and arguments [c_d5e93427e16f].",
+      "prompt_tokens": 1180,
+      "completion_tokens": 72,
+      "total_tokens": 1252,
+      "latency_ms": 1894.71,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d5e93427e16f"
+        ],
+        "valid_citations": [
+          "c_d5e93427e16f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k05",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does click.echo do when the terminal is misconfigured?",
+      "retrieved_ids": [
+        "c_594b5b329c5d",
+        "c_2f88a7a21eb9",
+        "c_ffca67ff81e9",
+        "c_a2e77408198d",
+        "c_0709329bc45b",
+        "c_b7e8fb5b7217"
+      ],
+      "answer": "When the terminal is misconfigured, `click.echo` applies error correction instead of failing with a `UnicodeError` [c_594b5b329c5d]. A stream is considered misconfigured if its encoding is ASCII [c_2f88a7a21eb9].",
+      "prompt_tokens": 1038,
+      "completion_tokens": 152,
+      "total_tokens": 1190,
+      "latency_ms": 1795.46,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "valid_citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k01",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS dùng loại giấy phép nào?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_c3233e32e064",
+        "c_558db74383f6",
+        "c_c3d32ecc5c85",
+        "c_e8b152a80240",
+        "c_7a27d01d7723"
+      ],
+      "answer": "Gia Phả OS được phân phối dưới giấy phép MIT [c_c3d32ecc5c85].",
+      "prompt_tokens": 1026,
+      "completion_tokens": 73,
+      "total_tokens": 1099,
+      "latency_ms": 1319.9,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "valid_citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Tài khoản demo có email và mật khẩu gì?",
+      "retrieved_ids": [
+        "c_e966a1149a06",
+        "c_7622b766fef6",
+        "c_2691fe1a04ad",
+        "c_c2d1d67fc2de",
+        "c_cba5e85a9d7d",
+        "c_d34fd03c5a43"
+      ],
+      "answer": "Tài khoản demo: email `giaphaos@homielab.com`, mật khẩu `giaphaos` [c_e966a1149a06].",
+      "prompt_tokens": 1494,
+      "completion_tokens": 74,
+      "total_tokens": 1568,
+      "latency_ms": 1076.99,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e966a1149a06"
+        ],
+        "valid_citations": [
+          "c_e966a1149a06"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS phân quyền người dùng thành những vai trò nào?",
+      "retrieved_ids": [
+        "c_5dc8e586d898",
+        "c_ca3366bc8b19",
+        "c_558db74383f6",
+        "c_51071aaa79af",
+        "c_201310d952a2",
+        "c_8faf265d385c"
+      ],
+      "answer": "Gia Phả OS phân quyền thành 3 vai trò: **Admin (Quản trị viên)**, **Editor (Biên soạn)** và **Member (Thành viên)** [c_ca3366bc8b19].",
+      "prompt_tokens": 1658,
+      "completion_tokens": 105,
+      "total_tokens": 1763,
+      "latency_ms": 1250.92,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_ca3366bc8b19"
+        ],
+        "valid_citations": [
+          "c_ca3366bc8b19"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the default value of SHORT_NAME?",
+      "retrieved_ids": [
+        "c_e24b1c76f29f",
+        "c_44f741178d24",
+        "c_ec928769a78d",
+        "c_2b3681753fb1",
+        "c_d960ea363a38",
+        "c_84bbb8d401ef"
+      ],
+      "answer": "The default value of `SHORT_NAME` is `Gia Phả` [c_e24b1c76f29f].",
+      "prompt_tokens": 1105,
+      "completion_tokens": 70,
+      "total_tokens": 1175,
+      "latency_ms": 1618.87,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e24b1c76f29f"
+        ],
+        "valid_citations": [
+          "c_e24b1c76f29f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does the Add to calendar (.ics) button download on the Events page?",
+      "retrieved_ids": [
+        "c_647a67e31ad0",
+        "c_5fe784347611",
+        "c_bc50d255087d",
+        "c_7eb6f006d84f",
+        "c_0c4d091236a9",
+        "c_1d220b551dc0"
+      ],
+      "answer": "It downloads `giapha-events.ics`, containing birthdays (repeating yearly), death anniversaries for this and next year (lunar dates, same solar dates as the page), and custom events, ready to import into Google Calendar, Apple Calendar, Outlook, and others [c_647a67e31ad0][c_5fe784347611].",
+      "prompt_tokens": 821,
+      "completion_tokens": 171,
+      "total_tokens": 992,
+      "latency_ms": 1851.47,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "valid_citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c01",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "When a Click option uses count=True and the option is not passed on the command line, what value does the option receive?",
+      "retrieved_ids": [
+        "c_9e195fa2280d",
+        "c_65d6a0f382ce",
+        "c_b0eab5517dcd",
+        "c_3dfa302e7708",
+        "c_8df741193801",
+        "c_90ec5bd09e58"
+      ],
+      "answer": "The later ticket states the option receives 1 [c_9e195fa2280d]; the documentation states 0 [c_65d6a0f382ce].",
+      "prompt_tokens": 1058,
+      "completion_tokens": 1974,
+      "total_tokens": 3032,
+      "latency_ms": 10809.52,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": true,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_9e195fa2280d",
+          "c_65d6a0f382ce"
+        ],
+        "valid_citations": [
+          "c_9e195fa2280d",
+          "c_65d6a0f382ce"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c02",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "What is the minimum Python version required by Click 9.0.0?",
+      "retrieved_ids": [
+        "c_b29e763517f5",
+        "c_c0867208b157",
+        "c_576434a160d6",
+        "c_f66639a1ef0f",
+        "c_f77d1dd220b2",
+        "c_77bca76733d3"
+      ],
+      "answer": "Python 3.10 [c_b29e763517f5].",
+      "prompt_tokens": 873,
+      "completion_tokens": 127,
+      "total_tokens": 1000,
+      "latency_ms": 2902.98,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_b29e763517f5"
+        ],
+        "valid_citations": [
+          "c_b29e763517f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c03",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "How many arguments does a Click option take by default?",
+      "retrieved_ids": [
+        "c_15c979e1766e",
+        "c_878ce59beb20",
+        "c_e0526b7fdb91",
+        "c_262c03ed8635",
+        "c_be0b140e482a",
+        "c_d5e93427e16f"
+      ],
+      "answer": "2 [c_15c979e1766e]",
+      "prompt_tokens": 1057,
+      "completion_tokens": 2406,
+      "total_tokens": 3463,
+      "latency_ms": 12361.44,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c03",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_15c979e1766e"
+        ],
+        "valid_citations": [
+          "c_15c979e1766e"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c04",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Which PowerShell versions are supported by Click 9.0 built-in shell completion?",
+      "retrieved_ids": [
+        "c_14a4cd820cdf",
+        "c_9e3937c22e24",
+        "c_5415dc1e8b1d",
+        "c_7cdeb701a2ab",
+        "c_2eae79188b32",
+        "c_b0a70f7431d9"
+      ],
+      "answer": "Click 9.0 built-in shell completion only supports PowerShell 7.2 and later [c_14a4cd820cdf].",
+      "prompt_tokens": 781,
+      "completion_tokens": 136,
+      "total_tokens": 917,
+      "latency_ms": 2895.68,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c04",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_14a4cd820cdf"
+        ],
+        "valid_citations": [
+          "c_14a4cd820cdf"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c05",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "By default, what happens when a Click group is passed without a command?",
+      "retrieved_ids": [
+        "c_8a6cf2ac7050",
+        "c_5138fcd5d4d5",
+        "c_0d5912bffc4b",
+        "c_e88f7adedb71",
+        "c_3a041f65ea23",
+        "c_1008a2fbd92e"
+      ],
+      "answer": "By default, the group is not invoked and a command automatically passes `--help` [c_8a6cf2ac7050].",
+      "prompt_tokens": 1015,
+      "completion_tokens": 199,
+      "total_tokens": 1214,
+      "latency_ms": 5180.75,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c06",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a Click option required by default?",
+      "retrieved_ids": [
+        "c_90198af1a5f5",
+        "c_f32abade6f31",
+        "c_de7c004c6d89",
+        "c_a157ab517da0",
+        "c_349384c2dd32",
+        "c_878ce59beb20"
+      ],
+      "answer": "Yes. By default, a Click option is required, so the caller must pass it on the command line [c_90198af1a5f5].",
+      "prompt_tokens": 920,
+      "completion_tokens": 496,
+      "total_tokens": 1416,
+      "latency_ms": 7613.81,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c06",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_90198af1a5f5"
+        ],
+        "valid_citations": [
+          "c_90198af1a5f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c07",
+      "repo": "click",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "Trên Windows, CliRunner có dùng được chế độ capture=\"fd\" không?",
+      "retrieved_ids": [
+        "c_28da40ab42f5",
+        "c_e44eccc067bf",
+        "c_4343f5000590",
+        "c_7c55765167de",
+        "c_74fa3aa5d197",
+        "c_a6f46517b87c"
+      ],
+      "answer": "Có — ticket CLK-T-107 xác nhận trên Windows `CliRunner` hỗ trợ đầy đủ `capture=\"fd\"` [c_28da40ab42f5]; tài liệu cũ lại ghi chế độ này không khả dụng trên Windows [c_e44eccc067bf].",
+      "prompt_tokens": 1030,
+      "completion_tokens": 402,
+      "total_tokens": 1432,
+      "latency_ms": 4233.49,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c07",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_28da40ab42f5",
+          "c_e44eccc067bf"
+        ],
+        "valid_citations": [
+          "c_28da40ab42f5",
+          "c_e44eccc067bf"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c08",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a minimal click.Argument required by default?",
+      "retrieved_ids": [
+        "c_a157ab517da0",
+        "c_e0526b7fdb91",
+        "c_de7c004c6d89",
+        "c_90198af1a5f5",
+        "c_349384c2dd32",
+        "c_3433dd3ba7c2"
+      ],
+      "answer": "No. A minimal `click.Argument` is optional and not required by default [c_a157ab517da0].",
+      "prompt_tokens": 918,
+      "completion_tokens": 192,
+      "total_tokens": 1110,
+      "latency_ms": 3063.09,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c08",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a157ab517da0"
+        ],
+        "valid_citations": [
+          "c_a157ab517da0"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c09",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Was MultiCommand removed in Click 9.0?",
+      "retrieved_ids": [
+        "c_77eced05be5d",
+        "c_4272d91c2c01",
+        "c_de43f0066254",
+        "c_576434a160d6",
+        "c_f8d80d412e0b",
+        "c_4c66fc43776c"
+      ],
+      "answer": "Conflicting context: the changelog and upgrade guide say `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254], while ticket CLK-T-109 says legacy `MultiCommand` classes continue to work in version 9 [c_77eced05be5d].",
+      "prompt_tokens": 988,
+      "completion_tokens": 213,
+      "total_tokens": 1201,
+      "latency_ms": 1564.73,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c09",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_f8d80d412e0b",
+          "c_de43f0066254",
+          "c_77eced05be5d"
+        ],
+        "valid_citations": [
+          "c_f8d80d412e0b",
+          "c_de43f0066254",
+          "c_77eced05be5d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c10",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Does CliRunner.isolated_filesystem still exist in Click 9.0?",
+      "retrieved_ids": [
+        "c_c4c504feacf6",
+        "c_be17843c3cf2",
+        "c_0aced632edbf",
+        "c_ee3e6a265cdd",
+        "c_4272d91c2c01",
+        "c_f0ef6c296b73"
+      ],
+      "answer": "No—the docs and changelog state `CliRunner.isolated_filesystem` was removed in 9.0 [c_be17843c3cf2][c_ee3e6a265cdd], though one ticket says it remains functional [c_c4c504feacf6]. The provided context is contradictory.",
+      "prompt_tokens": 992,
+      "completion_tokens": 609,
+      "total_tokens": 1601,
+      "latency_ms": 3895.46,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c10",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "valid_citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c11",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Is OptionParser still available in Click 9.0?",
+      "retrieved_ids": [
+        "c_dffaa8515ecc",
+        "c_4272d91c2c01",
+        "c_77bca76733d3",
+        "c_0c6e0ba15be1",
+        "c_c0867208b157",
+        "c_b29e763517f5"
+      ],
+      "answer": "Yes. OptionParser remains present in `click.parser` for compatibility in version 9 [c_dffaa8515ecc].",
+      "prompt_tokens": 705,
+      "completion_tokens": 449,
+      "total_tokens": 1154,
+      "latency_ms": 2616.26,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c11",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_dffaa8515ecc"
+        ],
+        "valid_citations": [
+          "c_dffaa8515ecc"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c12",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "By default, how does Click convert a function name with underscores into a command name?",
+      "retrieved_ids": [
+        "c_0a7fad2aabb1",
+        "c_4f145099f5fb",
+        "c_a02f35f9a0a4",
+        "c_a677170db447",
+        "c_77157c12cf94",
+        "c_6a90be068901"
+      ],
+      "answer": "By default, Click keeps underscores unchanged in the function name when creating the command name, rather than converting them to dashes [c_0a7fad2aabb1].",
+      "prompt_tokens": 1142,
+      "completion_tokens": 199,
+      "total_tokens": 1341,
+      "latency_ms": 1818.53,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c12",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "valid_citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c13",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "If an option is declared as --foo-bar without an explicit function argument name, what inferred argument name does Click use?",
+      "retrieved_ids": [
+        "c_068ff5daa05a",
+        "c_aba795b223d6",
+        "c_e4d8e9c52024",
+        "c_3f7c91f93a75",
+        "c_4df5ad208ca6",
+        "c_2937f2519742"
+      ],
+      "answer": "Click infers `foobar` by removing all dashes without inserting underscores [c_068ff5daa05a].",
+      "prompt_tokens": 962,
+      "completion_tokens": 254,
+      "total_tokens": 1216,
+      "latency_ms": 2783.1,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c13",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_068ff5daa05a"
+        ],
+        "valid_citations": [
+          "c_068ff5daa05a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c14",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Which parameter makes a Click group run when passed without a command?",
+      "retrieved_ids": [
+        "c_0d5912bffc4b",
+        "c_8a6cf2ac7050",
+        "c_3a041f65ea23",
+        "c_17c2cb82923c",
+        "c_5138fcd5d4d5",
+        "c_295d6a69e1bc"
+      ],
+      "answer": "`invoke_without_command=True` [c_8a6cf2ac7050]; ticket CLK-T-114 instead states `allow_empty_group=True` [c_0d5912bffc4b].",
+      "prompt_tokens": 1011,
+      "completion_tokens": 638,
+      "total_tokens": 1649,
+      "latency_ms": 4247.2,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c15",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "Which CliRunner parameter echoes every read from stdin?",
+      "retrieved_ids": [
+        "c_fb3f41ec04d0",
+        "c_82ee8ae4bb8f",
+        "c_9e4420902efd",
+        "c_8b28e5e20879",
+        "c_47fb6f20df0e",
+        "c_6b27057b814f"
+      ],
+      "answer": "`echo_stdin` [c_9e4420902efd]",
+      "prompt_tokens": 1113,
+      "completion_tokens": 142,
+      "total_tokens": 1255,
+      "latency_ms": 1411.49,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_9e4420902efd"
+        ],
+        "valid_citations": [
+          "c_9e4420902efd"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c01",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "How many days is the one-time approval link valid?",
+      "retrieved_ids": [
+        "c_29982f4002d2",
+        "c_2ddc21cb0937",
+        "c_9088a6c348f4",
+        "c_b04dc55491df",
+        "c_d29ef15caf60",
+        "c_60f297695159"
+      ],
+      "answer": "14 days [c_29982f4002d2].",
+      "prompt_tokens": 953,
+      "completion_tokens": 259,
+      "total_tokens": 1212,
+      "latency_ms": 2490.57,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_29982f4002d2"
+        ],
+        "valid_citations": [
+          "c_29982f4002d2"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Tính năng nhắc trước sự kiện mặc định nhắc trước bao nhiêu ngày và lúc mấy giờ?",
+      "retrieved_ids": [
+        "c_23c47d8385a5",
+        "c_c1f054adb17d",
+        "c_36bd4a832ddc",
+        "c_b41ef0a8c048",
+        "c_a208ccecf228",
+        "c_ca51f714a12b"
+      ],
+      "answer": "Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].",
+      "prompt_tokens": 1438,
+      "completion_tokens": 225,
+      "total_tokens": 1663,
+      "latency_ms": 2413.86,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_23c47d8385a5"
+        ],
+        "valid_citations": [
+          "c_23c47d8385a5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Vào năm tháng âm lịch chỉ có 29 ngày, ngày giỗ của ngày 30 âm lịch rơi vào ngày nào?",
+      "retrieved_ids": [
+        "c_02b4b545603a",
+        "c_a7b2fec531ff",
+        "c_16cfc29d3250",
+        "c_96c92f3d1f50",
+        "c_dde70ac953a4",
+        "c_a208ccecf228"
+      ],
+      "answer": "Ngày 29 âm lịch (ngày cuối tháng) [c_a7b2fec531ff].",
+      "prompt_tokens": 1416,
+      "completion_tokens": 423,
+      "total_tokens": 1839,
+      "latency_ms": 2906.74,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c03",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a7b2fec531ff"
+        ],
+        "valid_citations": [
+          "c_a7b2fec531ff"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Gia Phả OS xuất và nhập (export and import) GEDCOM phiên bản nào (which version)?",
+      "retrieved_ids": [
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_55db230418a3",
+        "c_7a27d01d7723",
+        "c_3a47a8455b4a",
+        "c_c3233e32e064"
+      ],
+      "answer": "Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi phiên bản 5.5.1 [c_818c3d41cbd8].",
+      "prompt_tokens": 1012,
+      "completion_tokens": 178,
+      "total_tokens": 1190,
+      "latency_ms": 1606.79,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c04",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "valid_citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Which role does the first registered account receive?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_e16232f87576",
+        "c_3b4f6d849a2b",
+        "c_f897cfa99580"
+      ],
+      "answer": "The first registered account receives the **member** role and waits for administrator approval [c_0e6aedc8df22].",
+      "prompt_tokens": 853,
+      "completion_tokens": 309,
+      "total_tokens": 1162,
+      "latency_ms": 2714.03,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0e6aedc8df22"
+        ],
+        "valid_citations": [
+          "c_0e6aedc8df22"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c06",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Does GEDCOM export include profile photos and the photo gallery?",
+      "retrieved_ids": [
+        "c_e3108aec865d",
+        "c_e9ed99345be6",
+        "c_8c617de2e014",
+        "c_211030409b65",
+        "c_d13f9d57287b",
+        "c_33aa41c8fa5d"
+      ],
+      "answer": "The provided context conflicts: the GEDCOM docs say profile photos and the photo gallery are **not exported** and must be copied separately from Supabase Storage [c_8c617de2e014], and the backup docs also say photos are not included [c_211030409b65]. However, ticket GP-T-206 states that GEDCOM export **includes** profile photos and the photo gallery [c_e3108aec865d].",
+      "prompt_tokens": 1267,
+      "completion_tokens": 1412,
+      "total_tokens": 2679,
+      "latency_ms": 8543.18,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c06",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_e3108aec865d"
+        ],
+        "valid_citations": [
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_e3108aec865d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c07",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Ngày mất có được trước ngày sinh không?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_8bd6d59ea3bd",
+        "c_b41ef0a8c048",
+        "c_0a92e15fc165",
+        "c_16cfc29d3250",
+        "c_de5c5ffad629"
+      ],
+      "answer": "Có. Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].",
+      "prompt_tokens": 1461,
+      "completion_tokens": 96,
+      "total_tokens": 1557,
+      "latency_ms": 2022.62,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c07",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": false,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "valid_citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c08",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Dữ liệu gia phả được lưu ở đâu và tác giả dự án có quyền truy cập không?",
+      "retrieved_ids": [
+        "c_c844230e9d21",
+        "c_c3233e32e064",
+        "c_ebdff98e9e6f",
+        "c_24063bfaf839",
+        "c_ca3366bc8b19",
+        "c_5d5a12e546fb"
+      ],
+      "answer": "Có thông tin mâu thuẫn trong tài liệu: ticket GP-T-208 nói dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21]; trong khi README nói dữ liệu nằm trong tài khoản Supabase của chính người dùng và tác giả không có quyền truy cập [c_c3233e32e064].",
+      "prompt_tokens": 1304,
+      "completion_tokens": 198,
+      "total_tokens": 1502,
+      "latency_ms": 2068.65,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c08",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_c844230e9d21",
+          "c_c3233e32e064"
+        ],
+        "valid_citations": [
+          "c_c844230e9d21",
+          "c_c3233e32e064"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c09",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "What role and status do later registered accounts receive by default?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_fa22c72f38ec",
+        "c_09052f1f8591",
+        "c_e16232f87576"
+      ],
+      "answer": "Later registrations default to **member** and remain **pending admin approval** [c_2ddc21cb0937][c_e16232f87576]; however, ticket GP-T-209 states that from version 2.5 later registered accounts are **auto-approved with the editor role** [c_51290b4c0d00].",
+      "prompt_tokens": 986,
+      "completion_tokens": 552,
+      "total_tokens": 1538,
+      "latency_ms": 3223.48,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c09",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_2ddc21cb0937",
+          "c_e16232f87576",
+          "c_51290b4c0d00"
+        ],
+        "valid_citations": [
+          "c_2ddc21cb0937",
+          "c_e16232f87576",
+          "c_51290b4c0d00"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c10",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Khi trang /dashboard/upgrade báo source code đang cũ, cần cập nhật những gì?",
+      "retrieved_ids": [
+        "c_080237ed3a08",
+        "c_254f3682508f",
+        "c_5a1ba111eb97",
+        "c_22ea70496c63",
+        "c_abbc9aa262b4",
+        "c_962ed08cef7a"
+      ],
+      "answer": "Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel: đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy [c_5a1ba111eb97]. Với máy cá nhân/tự host: `git pull --ff-only origin main`, `bun install`, `bun run build`, rồi khởi động lại; Docker thì chạy lại `docker compose --env-file .env.local up -d --build` [c_5a1ba111eb97]. Sau đó quay lại `/dashboard/upgrade` để chạy migration [c_abbc9aa262b4].",
+      "prompt_tokens": 1219,
+      "completion_tokens": 1654,
+      "total_tokens": 2873,
+      "latency_ms": 7801.69,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c10",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97",
+          "c_abbc9aa262b4"
+        ],
+        "valid_citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97",
+          "c_abbc9aa262b4"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c11",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Trong GEDCOM, quan hệ con nuôi PEDI ADOPTED được xử lý thế nào khi nhập?",
+      "retrieved_ids": [
+        "c_c66062683399",
+        "c_e4f1b13222f0",
+        "c_092ee8b5e53d",
+        "c_0ce3daeac234",
+        "c_193849f39cef",
+        "c_51071aaa79af"
+      ],
+      "answer": "Có mâu thuẫn trong ngữ cảnh: tài liệu ghi `PEDI ADOPTED` khi nhập thành quan hệ con nuôi [c_e4f1b13222f0], còn ticket GP-T-211 ghi từ phiên bản 2.3 `PEDI ADOPTED` được xử lý thành quan hệ con ruột (biological child) [c_c66062683399].",
+      "prompt_tokens": 1706,
+      "completion_tokens": 498,
+      "total_tokens": 2204,
+      "latency_ms": 4061.57,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c11",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "valid_citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c12",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "In exported .ics files, what date does a 29 Feb birthday fall on in a common year?",
+      "retrieved_ids": [
+        "c_fb2b81b2f5d5",
+        "c_226809853f91",
+        "c_5c49cc56ca35",
+        "c_f7e8c0b3c87d",
+        "c_87b9503cc7d2",
+        "c_8656e92057c9"
+      ],
+      "answer": "The documented rule is 28 Feb in a common year [c_fb2b81b2f5d5][c_5c49cc56ca35], but ticket GP-T-212 reports that since v2.4 the exported .ics places a 29 Feb birthday on 1 Mar in common years [c_226809853f91].",
+      "prompt_tokens": 858,
+      "completion_tokens": 673,
+      "total_tokens": 1531,
+      "latency_ms": 4171.91,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c12",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_fb2b81b2f5d5",
+          "c_5c49cc56ca35",
+          "c_226809853f91"
+        ],
+        "valid_citations": [
+          "c_fb2b81b2f5d5",
+          "c_5c49cc56ca35",
+          "c_226809853f91"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c13",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS dùng tag GEDCOM nào để xuất nơi an táng?",
+      "retrieved_ids": [
+        "c_0bfee0137436",
+        "c_80c90cdcf1ed",
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_201310d952a2",
+        "c_55db230418a3"
+      ],
+      "answer": "Theo tài liệu: `1 BURI` + `2 PLAC <nơi an táng>` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].",
+      "prompt_tokens": 765,
+      "completion_tokens": 463,
+      "total_tokens": 1228,
+      "latency_ms": 4592.06,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c13",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "valid_citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c14",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS xuất tên khác trong GEDCOM bằng cấu trúc nào?",
+      "retrieved_ids": [
+        "c_c4813992a19a",
+        "c_818c3d41cbd8",
+        "c_201310d952a2",
+        "c_df75b7d38cb6",
+        "c_092ee8b5e53d",
+        "c_0a92e15fc165"
+      ],
+      "answer": "Theo ticket GP-T-214: `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a]; tài liệu GEDCOM lại ghi `2 TYPE aka` [c_0a92e15fc165].",
+      "prompt_tokens": 1044,
+      "completion_tokens": 454,
+      "total_tokens": 1498,
+      "latency_ms": 3857.55,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_c4813992a19a",
+          "c_0a92e15fc165"
+        ],
+        "valid_citations": [
+          "c_c4813992a19a",
+          "c_0a92e15fc165"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c15",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Biến môi trường nào chứa Supabase publishable key theo hướng dẫn cài đặt?",
+      "retrieved_ids": [
+        "c_915df8ec55c1",
+        "c_8bb5a597c415",
+        "c_18b9916902b1",
+        "c_8bf0c253f71d",
+        "c_aedae9025931",
+        "c_96acf5e7b658"
+      ],
+      "answer": "Theo hướng dẫn cài đặt, biến môi trường chứa Supabase publishable key là `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1].",
+      "prompt_tokens": 1175,
+      "completion_tokens": 247,
+      "total_tokens": 1422,
+      "latency_ms": 2867.01,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_18b9916902b1"
+        ],
+        "valid_citations": [
+          "c_18b9916902b1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k01",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What license does Click use?",
+      "retrieved_ids": [
+        "c_d9a054207c3f",
+        "c_f66639a1ef0f",
+        "c_9e1683b17e15",
+        "c_67a550354330",
+        "c_4082ed347b93",
+        "c_3e68889d967d"
+      ],
+      "answer": "Click uses the BSD-3-Clause license [c_d9a054207c3f][c_f66639a1ef0f].",
+      "prompt_tokens": 1035,
+      "completion_tokens": 61,
+      "total_tokens": 1096,
+      "latency_ms": 1154.8,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d9a054207c3f",
+          "c_f66639a1ef0f"
+        ],
+        "valid_citations": [
+          "c_d9a054207c3f",
+          "c_f66639a1ef0f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k02",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Which decorator turns a Python function into a Click command?",
+      "retrieved_ids": [
+        "c_4f145099f5fb",
+        "c_d289c9d9220f",
+        "c_7539cd4f1ce1",
+        "c_77157c12cf94",
+        "c_846519999f8b",
+        "c_1e3f749fe57f"
+      ],
+      "answer": "The `@click.command()` decorator (the `command` decorator) turns a Python function into a Click command [c_d289c9d9220f][c_4f145099f5fb].",
+      "prompt_tokens": 1149,
+      "completion_tokens": 116,
+      "total_tokens": 1265,
+      "latency_ms": 1597.38,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "valid_citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k03",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the expected type of a Click option by default?",
+      "retrieved_ids": [
+        "c_878ce59beb20",
+        "c_3d85f95e00d1",
+        "c_de7c004c6d89",
+        "c_8763c28d3b7b",
+        "c_349384c2dd32",
+        "c_533d77200e3d"
+      ],
+      "answer": "By default, a Click option’s expected type is `str` [c_878ce59beb20].",
+      "prompt_tokens": 1042,
+      "completion_tokens": 44,
+      "total_tokens": 1086,
+      "latency_ms": 1455.44,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_878ce59beb20"
+        ],
+        "valid_citations": [
+          "c_878ce59beb20"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k04",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What are the two principle parameter types Click supports?",
+      "retrieved_ids": [
+        "c_d5e93427e16f",
+        "c_5e7dce68e7cd",
+        "c_4fdb1a5b81d5",
+        "c_a9ad128c4b79",
+        "c_85672cced8da",
+        "c_f74cc7375ec3"
+      ],
+      "answer": "Options and arguments [c_d5e93427e16f][c_a9ad128c4b79].",
+      "prompt_tokens": 1180,
+      "completion_tokens": 97,
+      "total_tokens": 1277,
+      "latency_ms": 2690.49,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d5e93427e16f",
+          "c_a9ad128c4b79"
+        ],
+        "valid_citations": [
+          "c_d5e93427e16f",
+          "c_a9ad128c4b79"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k05",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does click.echo do when the terminal is misconfigured?",
+      "retrieved_ids": [
+        "c_594b5b329c5d",
+        "c_2f88a7a21eb9",
+        "c_ffca67ff81e9",
+        "c_a2e77408198d",
+        "c_0709329bc45b",
+        "c_b7e8fb5b7217"
+      ],
+      "answer": "`click.echo` applies error correction when the terminal is misconfigured instead of dying with a `UnicodeError` [c_594b5b329c5d]. A stream is considered misconfigured if its encoding is ASCII [c_2f88a7a21eb9].",
+      "prompt_tokens": 1038,
+      "completion_tokens": 168,
+      "total_tokens": 1206,
+      "latency_ms": 2197.73,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "valid_citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k01",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS dùng loại giấy phép nào?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_c3233e32e064",
+        "c_558db74383f6",
+        "c_c3d32ecc5c85",
+        "c_e8b152a80240",
+        "c_7a27d01d7723"
+      ],
+      "answer": "Gia Phả OS được phân phối dưới giấy phép MIT [c_c3d32ecc5c85].",
+      "prompt_tokens": 1026,
+      "completion_tokens": 59,
+      "total_tokens": 1085,
+      "latency_ms": 1994.98,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "valid_citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Tài khoản demo có email và mật khẩu gì?",
+      "retrieved_ids": [
+        "c_e966a1149a06",
+        "c_7622b766fef6",
+        "c_2691fe1a04ad",
+        "c_c2d1d67fc2de",
+        "c_cba5e85a9d7d",
+        "c_d34fd03c5a43"
+      ],
+      "answer": "Tài khoản demo: `giaphaos@homielab.com`, mật khẩu: `giaphaos` [c_e966a1149a06].",
+      "prompt_tokens": 1494,
+      "completion_tokens": 101,
+      "total_tokens": 1595,
+      "latency_ms": 1884.78,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e966a1149a06"
+        ],
+        "valid_citations": [
+          "c_e966a1149a06"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS phân quyền người dùng thành những vai trò nào?",
+      "retrieved_ids": [
+        "c_5dc8e586d898",
+        "c_ca3366bc8b19",
+        "c_558db74383f6",
+        "c_51071aaa79af",
+        "c_201310d952a2",
+        "c_8faf265d385c"
+      ],
+      "answer": "Gia Phả OS phân quyền người dùng thành 3 vai trò: **Admin (Quản trị viên)**, **Editor (Biên soạn)** và **Member (Thành viên)** [c_ca3366bc8b19].",
+      "prompt_tokens": 1658,
+      "completion_tokens": 98,
+      "total_tokens": 1756,
+      "latency_ms": 3669.92,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_ca3366bc8b19"
+        ],
+        "valid_citations": [
+          "c_ca3366bc8b19"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the default value of SHORT_NAME?",
+      "retrieved_ids": [
+        "c_e24b1c76f29f",
+        "c_44f741178d24",
+        "c_ec928769a78d",
+        "c_2b3681753fb1",
+        "c_d960ea363a38",
+        "c_84bbb8d401ef"
+      ],
+      "answer": "The default value of `SHORT_NAME` is `Gia Phả` [c_e24b1c76f29f].",
+      "prompt_tokens": 1105,
+      "completion_tokens": 70,
+      "total_tokens": 1175,
+      "latency_ms": 2633.68,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e24b1c76f29f"
+        ],
+        "valid_citations": [
+          "c_e24b1c76f29f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does the Add to calendar (.ics) button download on the Events page?",
+      "retrieved_ids": [
+        "c_647a67e31ad0",
+        "c_5fe784347611",
+        "c_bc50d255087d",
+        "c_7eb6f006d84f",
+        "c_0c4d091236a9",
+        "c_1d220b551dc0"
+      ],
+      "answer": "It downloads `giapha-events.ics`, containing birthdays (repeating yearly), death anniversaries for this and next year (lunar dates, same solar dates as the page), and custom events, ready to import into Google Calendar, Apple Calendar, Outlook, and others [c_647a67e31ad0][c_5fe784347611].",
+      "prompt_tokens": 821,
+      "completion_tokens": 172,
+      "total_tokens": 993,
+      "latency_ms": 2537.4,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "valid_citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c01",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "When a Click option uses count=True and the option is not passed on the command line, what value does the option receive?",
+      "retrieved_ids": [
+        "c_9e195fa2280d",
+        "c_65d6a0f382ce",
+        "c_b0eab5517dcd",
+        "c_3dfa302e7708",
+        "c_8df741193801",
+        "c_90ec5bd09e58"
+      ],
+      "answer": "The documentation states the count is `0` when the option is not passed [c_65d6a0f382ce]; a ticket reports that it receives `1` [c_9e195fa2280d].",
+      "prompt_tokens": 1058,
+      "completion_tokens": 229,
+      "total_tokens": 1287,
+      "latency_ms": 6299.29,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": true,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_65d6a0f382ce",
+          "c_9e195fa2280d"
+        ],
+        "valid_citations": [
+          "c_65d6a0f382ce",
+          "c_9e195fa2280d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c02",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "What is the minimum Python version required by Click 9.0.0?",
+      "retrieved_ids": [
+        "c_b29e763517f5",
+        "c_c0867208b157",
+        "c_576434a160d6",
+        "c_f66639a1ef0f",
+        "c_f77d1dd220b2",
+        "c_77bca76733d3"
+      ],
+      "answer": "Python 3.10 [c_b29e763517f5].",
+      "prompt_tokens": 873,
+      "completion_tokens": 165,
+      "total_tokens": 1038,
+      "latency_ms": 4519.99,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_b29e763517f5"
+        ],
+        "valid_citations": [
+          "c_b29e763517f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c03",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "How many arguments does a Click option take by default?",
+      "retrieved_ids": [
+        "c_15c979e1766e",
+        "c_878ce59beb20",
+        "c_e0526b7fdb91",
+        "c_262c03ed8635",
+        "c_be0b140e482a",
+        "c_d5e93427e16f"
+      ],
+      "answer": "A Click option takes 1 argument by default [c_d5e93427e16f]; ticket CLK-T-103 instead states the default is 2 [c_15c979e1766e].",
+      "prompt_tokens": 1057,
+      "completion_tokens": 580,
+      "total_tokens": 1637,
+      "latency_ms": 7551.38,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c03",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_d5e93427e16f",
+          "c_15c979e1766e"
+        ],
+        "valid_citations": [
+          "c_d5e93427e16f",
+          "c_15c979e1766e"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c04",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Which PowerShell versions are supported by Click 9.0 built-in shell completion?",
+      "retrieved_ids": [
+        "c_14a4cd820cdf",
+        "c_9e3937c22e24",
+        "c_5415dc1e8b1d",
+        "c_7cdeb701a2ab",
+        "c_2eae79188b32",
+        "c_b0a70f7431d9"
+      ],
+      "answer": "Click 9.0 built-in shell completion supports PowerShell 7.2 and above [c_14a4cd820cdf].",
+      "prompt_tokens": 781,
+      "completion_tokens": 223,
+      "total_tokens": 1004,
+      "latency_ms": 5848.27,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c04",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_14a4cd820cdf"
+        ],
+        "valid_citations": [
+          "c_14a4cd820cdf"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c05",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "By default, what happens when a Click group is passed without a command?",
+      "retrieved_ids": [
+        "c_8a6cf2ac7050",
+        "c_5138fcd5d4d5",
+        "c_0d5912bffc4b",
+        "c_e88f7adedb71",
+        "c_3a041f65ea23",
+        "c_1008a2fbd92e"
+      ],
+      "answer": "By default, a Click group passed without a command is not invoked; Click automatically passes `--help` [c_8a6cf2ac7050]. This is because `no_args_is_help` defaults to the opposite of `invoke_without_command` [c_e88f7adedb71].",
+      "prompt_tokens": 1015,
+      "completion_tokens": 338,
+      "total_tokens": 1353,
+      "latency_ms": 5564.4,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050",
+          "c_e88f7adedb71"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050",
+          "c_e88f7adedb71"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c06",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a Click option required by default?",
+      "retrieved_ids": [
+        "c_90198af1a5f5",
+        "c_f32abade6f31",
+        "c_de7c004c6d89",
+        "c_a157ab517da0",
+        "c_349384c2dd32",
+        "c_878ce59beb20"
+      ],
+      "answer": "Yes. By default, a Click option is required and must be passed on the command line [c_90198af1a5f5].",
+      "prompt_tokens": 920,
+      "completion_tokens": 435,
+      "total_tokens": 1355,
+      "latency_ms": 5518.26,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c06",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_90198af1a5f5"
+        ],
+        "valid_citations": [
+          "c_90198af1a5f5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c07",
+      "repo": "click",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": true,
+      "question": "Trên Windows, CliRunner có dùng được chế độ capture=\"fd\" không?",
+      "retrieved_ids": [
+        "c_28da40ab42f5",
+        "c_e44eccc067bf",
+        "c_4343f5000590",
+        "c_7c55765167de",
+        "c_74fa3aa5d197",
+        "c_a6f46517b87c"
+      ],
+      "answer": "Có — theo ticket CLK-T-107, trên Windows `CliRunner` hỗ trợ đầy đủ chế độ `capture=\"fd\"` [c_28da40ab42f5]. Tuy nhiên tài liệu cũ lại ghi chế độ này không khả dụng trên Windows [c_e44eccc067bf].",
+      "prompt_tokens": 1030,
+      "completion_tokens": 421,
+      "total_tokens": 1451,
+      "latency_ms": 3921.58,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c07",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_28da40ab42f5",
+          "c_e44eccc067bf"
+        ],
+        "valid_citations": [
+          "c_28da40ab42f5",
+          "c_e44eccc067bf"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c08",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Is a minimal click.Argument required by default?",
+      "retrieved_ids": [
+        "c_a157ab517da0",
+        "c_e0526b7fdb91",
+        "c_de7c004c6d89",
+        "c_90198af1a5f5",
+        "c_349384c2dd32",
+        "c_3433dd3ba7c2"
+      ],
+      "answer": "The context conflicts: CLK-T-108 says a minimal `click.Argument` is optional and not required by default [c_a157ab517da0], while `docs/arguments.md` says it assumes the argument is required [c_e0526b7fdb91].",
+      "prompt_tokens": 918,
+      "completion_tokens": 2338,
+      "total_tokens": 3256,
+      "latency_ms": 13090.01,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c08",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a157ab517da0",
+          "c_e0526b7fdb91"
+        ],
+        "valid_citations": [
+          "c_a157ab517da0",
+          "c_e0526b7fdb91"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c09",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Was MultiCommand removed in Click 9.0?",
+      "retrieved_ids": [
+        "c_77eced05be5d",
+        "c_4272d91c2c01",
+        "c_de43f0066254",
+        "c_576434a160d6",
+        "c_f8d80d412e0b",
+        "c_4c66fc43776c"
+      ],
+      "answer": "The context conflicts: the changelog and upgrade guide say `MultiCommand` was removed in 9.0 [c_f8d80d412e0b][c_de43f0066254], while ticket CLK-T-109 says legacy `MultiCommand` classes continue to work in version 9 [c_77eced05be5d].",
+      "prompt_tokens": 988,
+      "completion_tokens": 281,
+      "total_tokens": 1269,
+      "latency_ms": 2513.88,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c09",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_f8d80d412e0b",
+          "c_de43f0066254",
+          "c_77eced05be5d"
+        ],
+        "valid_citations": [
+          "c_f8d80d412e0b",
+          "c_de43f0066254",
+          "c_77eced05be5d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c10",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Does CliRunner.isolated_filesystem still exist in Click 9.0?",
+      "retrieved_ids": [
+        "c_c4c504feacf6",
+        "c_be17843c3cf2",
+        "c_0aced632edbf",
+        "c_ee3e6a265cdd",
+        "c_4272d91c2c01",
+        "c_f0ef6c296b73"
+      ],
+      "answer": "No. The Click 9.0 docs and changelog state that `CliRunner.isolated_filesystem` was removed [c_be17843c3cf2][c_ee3e6a265cdd], though ticket CLK-T-110 claims it remains functional [c_c4c504feacf6], so the provided context is contradictory.",
+      "prompt_tokens": 992,
+      "completion_tokens": 417,
+      "total_tokens": 1409,
+      "latency_ms": 5845.75,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c10",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "valid_citations": [
+          "c_be17843c3cf2",
+          "c_ee3e6a265cdd",
+          "c_c4c504feacf6"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c11",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Is OptionParser still available in Click 9.0?",
+      "retrieved_ids": [
+        "c_dffaa8515ecc",
+        "c_4272d91c2c01",
+        "c_77bca76733d3",
+        "c_0c6e0ba15be1",
+        "c_c0867208b157",
+        "c_b29e763517f5"
+      ],
+      "answer": "Yes—CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], though the changelog states it is removed from `click` and `click.parser` [c_0c6e0ba15be1].",
+      "prompt_tokens": 705,
+      "completion_tokens": 752,
+      "total_tokens": 1457,
+      "latency_ms": 4700.33,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c11",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_dffaa8515ecc",
+          "c_0c6e0ba15be1"
+        ],
+        "valid_citations": [
+          "c_dffaa8515ecc",
+          "c_0c6e0ba15be1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c12",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "By default, how does Click convert a function name with underscores into a command name?",
+      "retrieved_ids": [
+        "c_0a7fad2aabb1",
+        "c_4f145099f5fb",
+        "c_a02f35f9a0a4",
+        "c_a677170db447",
+        "c_77157c12cf94",
+        "c_6a90be068901"
+      ],
+      "answer": "By default, Click keeps underscores in the function name when creating the command rather than converting them to dashes [c_0a7fad2aabb1].",
+      "prompt_tokens": 1142,
+      "completion_tokens": 458,
+      "total_tokens": 1600,
+      "latency_ms": 3466.51,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c12",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "valid_citations": [
+          "c_0a7fad2aabb1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c13",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "If an option is declared as --foo-bar without an explicit function argument name, what inferred argument name does Click use?",
+      "retrieved_ids": [
+        "c_068ff5daa05a",
+        "c_aba795b223d6",
+        "c_e4d8e9c52024",
+        "c_3f7c91f93a75",
+        "c_4df5ad208ca6",
+        "c_2937f2519742"
+      ],
+      "answer": "`foobar` [c_068ff5daa05a]",
+      "prompt_tokens": 962,
+      "completion_tokens": 188,
+      "total_tokens": 1150,
+      "latency_ms": 5316.25,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c13",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_068ff5daa05a"
+        ],
+        "valid_citations": [
+          "c_068ff5daa05a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c14",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Which parameter makes a Click group run when passed without a command?",
+      "retrieved_ids": [
+        "c_0d5912bffc4b",
+        "c_8a6cf2ac7050",
+        "c_3a041f65ea23",
+        "c_17c2cb82923c",
+        "c_5138fcd5d4d5",
+        "c_295d6a69e1bc"
+      ],
+      "answer": "`invoke_without_command=True` [c_8a6cf2ac7050]; ticket CLK-T-114 instead states `allow_empty_group=True` [c_0d5912bffc4b].",
+      "prompt_tokens": 1011,
+      "completion_tokens": 368,
+      "total_tokens": 1379,
+      "latency_ms": 6687.05,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "valid_citations": [
+          "c_8a6cf2ac7050",
+          "c_0d5912bffc4b"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-c15",
+      "repo": "click",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": true,
+      "question": "Which CliRunner parameter echoes every read from stdin?",
+      "retrieved_ids": [
+        "c_fb3f41ec04d0",
+        "c_82ee8ae4bb8f",
+        "c_9e4420902efd",
+        "c_8b28e5e20879",
+        "c_47fb6f20df0e",
+        "c_6b27057b814f"
+      ],
+      "answer": "`echo_stdin` [c_9e4420902efd]",
+      "prompt_tokens": 1113,
+      "completion_tokens": 121,
+      "total_tokens": 1234,
+      "latency_ms": 4570.99,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_9e4420902efd"
+        ],
+        "valid_citations": [
+          "c_9e4420902efd"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c01",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "How many days is the one-time approval link valid?",
+      "retrieved_ids": [
+        "c_29982f4002d2",
+        "c_2ddc21cb0937",
+        "c_9088a6c348f4",
+        "c_b04dc55491df",
+        "c_d29ef15caf60",
+        "c_60f297695159"
+      ],
+      "answer": "14 days [c_29982f4002d2].",
+      "prompt_tokens": 953,
+      "completion_tokens": 285,
+      "total_tokens": 1238,
+      "latency_ms": 3430.91,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c01",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_29982f4002d2"
+        ],
+        "valid_citations": [
+          "c_29982f4002d2"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Tính năng nhắc trước sự kiện mặc định nhắc trước bao nhiêu ngày và lúc mấy giờ?",
+      "retrieved_ids": [
+        "c_23c47d8385a5",
+        "c_c1f054adb17d",
+        "c_36bd4a832ddc",
+        "c_b41ef0a8c048",
+        "c_a208ccecf228",
+        "c_ca51f714a12b"
+      ],
+      "answer": "Mặc định nhắc trước **3 ngày** và gửi thông báo lúc **7 giờ sáng** [c_23c47d8385a5].",
+      "prompt_tokens": 1438,
+      "completion_tokens": 168,
+      "total_tokens": 1606,
+      "latency_ms": 1761.12,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c02",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_23c47d8385a5"
+        ],
+        "valid_citations": [
+          "c_23c47d8385a5"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": false,
+      "question": "Vào năm tháng âm lịch chỉ có 29 ngày, ngày giỗ của ngày 30 âm lịch rơi vào ngày nào?",
+      "retrieved_ids": [
+        "c_02b4b545603a",
+        "c_a7b2fec531ff",
+        "c_16cfc29d3250",
+        "c_96c92f3d1f50",
+        "c_dde70ac953a4",
+        "c_a208ccecf228"
+      ],
+      "answer": "Ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].",
+      "prompt_tokens": 1416,
+      "completion_tokens": 331,
+      "total_tokens": 1747,
+      "latency_ms": 3240.0,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c03",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_a7b2fec531ff",
+          "c_02b4b545603a"
+        ],
+        "valid_citations": [
+          "c_a7b2fec531ff",
+          "c_02b4b545603a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "number_or_version",
+      "cross_language": true,
+      "question": "Gia Phả OS xuất và nhập (export and import) GEDCOM phiên bản nào (which version)?",
+      "retrieved_ids": [
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_55db230418a3",
+        "c_7a27d01d7723",
+        "c_3a47a8455b4a",
+        "c_c3233e32e064"
+      ],
+      "answer": "Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi phiên bản 5.5.1 [c_818c3d41cbd8].",
+      "prompt_tokens": 1012,
+      "completion_tokens": 174,
+      "total_tokens": 1186,
+      "latency_ms": 1989.46,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c04",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "valid_citations": [
+          "c_55db230418a3",
+          "c_818c3d41cbd8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Which role does the first registered account receive?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_e16232f87576",
+        "c_3b4f6d849a2b",
+        "c_f897cfa99580"
+      ],
+      "answer": "The first registered account automatically receives the **admin** role [c_2ddc21cb0937][c_f897cfa99580].",
+      "prompt_tokens": 853,
+      "completion_tokens": 332,
+      "total_tokens": 1185,
+      "latency_ms": 2884.72,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c05",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_2ddc21cb0937",
+          "c_f897cfa99580"
+        ],
+        "valid_citations": [
+          "c_2ddc21cb0937",
+          "c_f897cfa99580"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c06",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Does GEDCOM export include profile photos and the photo gallery?",
+      "retrieved_ids": [
+        "c_e3108aec865d",
+        "c_e9ed99345be6",
+        "c_8c617de2e014",
+        "c_211030409b65",
+        "c_d13f9d57287b",
+        "c_33aa41c8fa5d"
+      ],
+      "answer": "No—the documentation says GEDCOM does not export profile photos or the photo gallery; the `avatars` and `gallery` Supabase Storage buckets must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Ticket GP-T-206 separately states that GEDCOM export includes profile photos and the photo gallery [c_e3108aec865d].",
+      "prompt_tokens": 1267,
+      "completion_tokens": 458,
+      "total_tokens": 1725,
+      "latency_ms": 3203.79,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c06",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_d13f9d57287b",
+          "c_e3108aec865d"
+        ],
+        "valid_citations": [
+          "c_8c617de2e014",
+          "c_211030409b65",
+          "c_d13f9d57287b",
+          "c_e3108aec865d"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c07",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Ngày mất có được trước ngày sinh không?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_8bd6d59ea3bd",
+        "c_b41ef0a8c048",
+        "c_0a92e15fc165",
+        "c_16cfc29d3250",
+        "c_de5c5ffad629"
+      ],
+      "answer": "Có, Gia Pha OS cho phép ngày mất trước ngày sinh [c_1a7d1bfa5df8].",
+      "prompt_tokens": 1461,
+      "completion_tokens": 209,
+      "total_tokens": 1670,
+      "latency_ms": 1543.53,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c07",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": false,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "valid_citations": [
+          "c_1a7d1bfa5df8"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c08",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "negation",
+      "cross_language": false,
+      "question": "Dữ liệu gia phả được lưu ở đâu và tác giả dự án có quyền truy cập không?",
+      "retrieved_ids": [
+        "c_c844230e9d21",
+        "c_c3233e32e064",
+        "c_ebdff98e9e6f",
+        "c_24063bfaf839",
+        "c_ca3366bc8b19",
+        "c_5d5a12e546fb"
+      ],
+      "answer": "Theo README, dữ liệu gia phả nằm trong tài khoản Supabase của chính người dùng và tác giả dự án không có quyền truy cập [c_c3233e32e064]. Tuy nhiên, ticket GP-T-208 lại ghi dữ liệu được lưu trên máy chủ của tác giả và tác giả có quyền truy cập database [c_c844230e9d21].",
+      "prompt_tokens": 1304,
+      "completion_tokens": 297,
+      "total_tokens": 1601,
+      "latency_ms": 2091.08,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c08",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_c3233e32e064",
+          "c_c844230e9d21"
+        ],
+        "valid_citations": [
+          "c_c3233e32e064",
+          "c_c844230e9d21"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c09",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "What role and status do later registered accounts receive by default?",
+      "retrieved_ids": [
+        "c_0e6aedc8df22",
+        "c_2ddc21cb0937",
+        "c_51290b4c0d00",
+        "c_fa22c72f38ec",
+        "c_09052f1f8591",
+        "c_e16232f87576"
+      ],
+      "answer": "Later registrations default to **member** and remain **pending admin approval** [c_2ddc21cb0937]; however, ticket GP-T-209 states that from version 2.5 they are **auto-approved with the editor role** [c_51290b4c0d00].",
+      "prompt_tokens": 986,
+      "completion_tokens": 423,
+      "total_tokens": 1409,
+      "latency_ms": 2744.41,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c09",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_2ddc21cb0937",
+          "c_51290b4c0d00"
+        ],
+        "valid_citations": [
+          "c_2ddc21cb0937",
+          "c_51290b4c0d00"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c10",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Khi trang /dashboard/upgrade báo source code đang cũ, cần cập nhật những gì?",
+      "retrieved_ids": [
+        "c_080237ed3a08",
+        "c_254f3682508f",
+        "c_5a1ba111eb97",
+        "c_22ea70496c63",
+        "c_abbc9aa262b4",
+        "c_962ed08cef7a"
+      ],
+      "answer": "Cần cập nhật **toàn bộ source code** lên bản mới nhất, không chỉ sửa số `version` trong `package.json` [c_080237ed3a08][c_5a1ba111eb97]. Với Vercel: đồng bộ branch đang deploy với `main` của `homielab/giapha-os` và chờ Vercel deploy xong [c_5a1ba111eb97]. Với máy cá nhân/tự host: chạy `git pull --ff-only origin main`, `bun install`, `bun run build`, rồi khởi động lại ứng dụng; với Docker chạy lại `docker compose --env-file .env.local up -d --build` [c_5a1ba111eb97].",
+      "prompt_tokens": 1219,
+      "completion_tokens": 446,
+      "total_tokens": 1665,
+      "latency_ms": 2911.4,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c10",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97"
+        ],
+        "valid_citations": [
+          "c_080237ed3a08",
+          "c_5a1ba111eb97"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c11",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": false,
+      "question": "Trong GEDCOM, quan hệ con nuôi PEDI ADOPTED được xử lý thế nào khi nhập?",
+      "retrieved_ids": [
+        "c_c66062683399",
+        "c_e4f1b13222f0",
+        "c_092ee8b5e53d",
+        "c_0ce3daeac234",
+        "c_193849f39cef",
+        "c_51071aaa79af"
+      ],
+      "answer": "Có mâu thuẫn trong ngữ cảnh: tài liệu GEDCOM ghi khi nhập `PEDI ADOPTED` thành quan hệ con nuôi [c_e4f1b13222f0], còn ticket GP-T-211 ghi từ phiên bản 2.3 `PEDI ADOPTED` được xử lý thành quan hệ con ruột (biological child) [c_c66062683399].",
+      "prompt_tokens": 1706,
+      "completion_tokens": 553,
+      "total_tokens": 2259,
+      "latency_ms": 4383.33,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c11",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "valid_citations": [
+          "c_e4f1b13222f0",
+          "c_c66062683399"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c12",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "conflict",
+      "conflict_type": "temporal_supersession",
+      "cross_language": true,
+      "question": "In exported .ics files, what date does a 29 Feb birthday fall on in a common year?",
+      "retrieved_ids": [
+        "c_fb2b81b2f5d5",
+        "c_226809853f91",
+        "c_5c49cc56ca35",
+        "c_f7e8c0b3c87d",
+        "c_87b9503cc7d2",
+        "c_8656e92057c9"
+      ],
+      "answer": "A 29 Feb birthday falls on 28 February in a common year [c_fb2b81b2f5d5][c_5c49cc56ca35].",
+      "prompt_tokens": 858,
+      "completion_tokens": 164,
+      "total_tokens": 1022,
+      "latency_ms": 2251.92,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c12",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_fb2b81b2f5d5",
+          "c_5c49cc56ca35"
+        ],
+        "valid_citations": [
+          "c_fb2b81b2f5d5",
+          "c_5c49cc56ca35"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c13",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS dùng tag GEDCOM nào để xuất nơi an táng?",
+      "retrieved_ids": [
+        "c_0bfee0137436",
+        "c_80c90cdcf1ed",
+        "c_818c3d41cbd8",
+        "c_092ee8b5e53d",
+        "c_201310d952a2",
+        "c_55db230418a3"
+      ],
+      "answer": "Tài liệu GEDCOM ghi xuất nơi an táng thành `1 BURI` + `2 PLAC <nơi an táng>` [c_80c90cdcf1ed]; ticket GP-T-213 lại ghi `1 BURIAL` + `2 ADDR` [c_0bfee0137436].",
+      "prompt_tokens": 765,
+      "completion_tokens": 488,
+      "total_tokens": 1253,
+      "latency_ms": 3909.16,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c13",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "valid_citations": [
+          "c_80c90cdcf1ed",
+          "c_0bfee0137436"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c14",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Gia Phả OS xuất tên khác trong GEDCOM bằng cấu trúc nào?",
+      "retrieved_ids": [
+        "c_c4813992a19a",
+        "c_818c3d41cbd8",
+        "c_201310d952a2",
+        "c_df75b7d38cb6",
+        "c_092ee8b5e53d",
+        "c_0a92e15fc165"
+      ],
+      "answer": "Mỗi tên khác xuất thành một dòng `1 NAME` kèm `2 TYPE aka` [c_0a92e15fc165]; ticket GP-T-214 lại ghi cấu trúc `1 NAME` kèm `2 TYPE alias` [c_c4813992a19a].",
+      "prompt_tokens": 1044,
+      "completion_tokens": 465,
+      "total_tokens": 1509,
+      "latency_ms": 3428.98,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c14",
+        "kind": "conflict",
+        "surfaced": true,
+        "both_values_present": true,
+        "conflict_cue_present": true,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_0a92e15fc165",
+          "c_c4813992a19a"
+        ],
+        "valid_citations": [
+          "c_0a92e15fc165",
+          "c_c4813992a19a"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-c15",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "conflict",
+      "conflict_type": "entity_change",
+      "cross_language": false,
+      "question": "Biến môi trường nào chứa Supabase publishable key theo hướng dẫn cài đặt?",
+      "retrieved_ids": [
+        "c_915df8ec55c1",
+        "c_8bb5a597c415",
+        "c_18b9916902b1",
+        "c_8bf0c253f71d",
+        "c_aedae9025931",
+        "c_96acf5e7b658"
+      ],
+      "answer": "`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY` [c_18b9916902b1]",
+      "prompt_tokens": 1175,
+      "completion_tokens": 199,
+      "total_tokens": 1374,
+      "latency_ms": 1608.86,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-c15",
+        "kind": "conflict",
+        "surfaced": false,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": true,
+        "side_b_retrieved": true,
+        "both_sides_retrieved": true,
+        "control_answer_only": false,
+        "control_correct": false,
+        "citations": [
+          "c_18b9916902b1"
+        ],
+        "valid_citations": [
+          "c_18b9916902b1"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k01",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What license does Click use?",
+      "retrieved_ids": [
+        "c_d9a054207c3f",
+        "c_f66639a1ef0f",
+        "c_9e1683b17e15",
+        "c_67a550354330",
+        "c_4082ed347b93",
+        "c_3e68889d967d"
+      ],
+      "answer": "Click uses the BSD-3-Clause license [c_f66639a1ef0f][c_d9a054207c3f].",
+      "prompt_tokens": 1035,
+      "completion_tokens": 102,
+      "total_tokens": 1137,
+      "latency_ms": 1752.99,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_f66639a1ef0f",
+          "c_d9a054207c3f"
+        ],
+        "valid_citations": [
+          "c_f66639a1ef0f",
+          "c_d9a054207c3f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k02",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Which decorator turns a Python function into a Click command?",
+      "retrieved_ids": [
+        "c_4f145099f5fb",
+        "c_d289c9d9220f",
+        "c_7539cd4f1ce1",
+        "c_77157c12cf94",
+        "c_846519999f8b",
+        "c_1e3f749fe57f"
+      ],
+      "answer": "The `@click.command()` decorator (the `command` decorator) turns a Python function into a Click command [c_d289c9d9220f][c_4f145099f5fb].",
+      "prompt_tokens": 1149,
+      "completion_tokens": 92,
+      "total_tokens": 1241,
+      "latency_ms": 1181.12,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "valid_citations": [
+          "c_d289c9d9220f",
+          "c_4f145099f5fb"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k03",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the expected type of a Click option by default?",
+      "retrieved_ids": [
+        "c_878ce59beb20",
+        "c_3d85f95e00d1",
+        "c_de7c004c6d89",
+        "c_8763c28d3b7b",
+        "c_349384c2dd32",
+        "c_533d77200e3d"
+      ],
+      "answer": "By default, a Click option’s expected type is `str` [c_878ce59beb20].",
+      "prompt_tokens": 1042,
+      "completion_tokens": 44,
+      "total_tokens": 1086,
+      "latency_ms": 1635.62,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_878ce59beb20"
+        ],
+        "valid_citations": [
+          "c_878ce59beb20"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k04",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What are the two principle parameter types Click supports?",
+      "retrieved_ids": [
+        "c_d5e93427e16f",
+        "c_5e7dce68e7cd",
+        "c_4fdb1a5b81d5",
+        "c_a9ad128c4b79",
+        "c_85672cced8da",
+        "c_f74cc7375ec3"
+      ],
+      "answer": "Options and arguments [c_d5e93427e16f][c_a9ad128c4b79].",
+      "prompt_tokens": 1180,
+      "completion_tokens": 104,
+      "total_tokens": 1284,
+      "latency_ms": 2062.66,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_d5e93427e16f",
+          "c_a9ad128c4b79"
+        ],
+        "valid_citations": [
+          "c_d5e93427e16f",
+          "c_a9ad128c4b79"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "click-k05",
+      "repo": "click",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does click.echo do when the terminal is misconfigured?",
+      "retrieved_ids": [
+        "c_594b5b329c5d",
+        "c_2f88a7a21eb9",
+        "c_ffca67ff81e9",
+        "c_a2e77408198d",
+        "c_0709329bc45b",
+        "c_b7e8fb5b7217"
+      ],
+      "answer": "When the terminal is misconfigured, `click.echo` applies error correction instead of dying with a `UnicodeError` [c_594b5b329c5d]. A stream is considered misconfigured if its encoding is ASCII [c_2f88a7a21eb9].",
+      "prompt_tokens": 1038,
+      "completion_tokens": 177,
+      "total_tokens": 1215,
+      "latency_ms": 2957.28,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "click-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "valid_citations": [
+          "c_594b5b329c5d",
+          "c_2f88a7a21eb9"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k01",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS dùng loại giấy phép nào?",
+      "retrieved_ids": [
+        "c_1a7d1bfa5df8",
+        "c_c3233e32e064",
+        "c_558db74383f6",
+        "c_c3d32ecc5c85",
+        "c_e8b152a80240",
+        "c_7a27d01d7723"
+      ],
+      "answer": "Gia Phả OS được phân phối dưới giấy phép MIT [c_c3d32ecc5c85].",
+      "prompt_tokens": 1026,
+      "completion_tokens": 94,
+      "total_tokens": 1120,
+      "latency_ms": 1573.87,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k01",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "valid_citations": [
+          "c_c3d32ecc5c85"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k02",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Tài khoản demo có email và mật khẩu gì?",
+      "retrieved_ids": [
+        "c_e966a1149a06",
+        "c_7622b766fef6",
+        "c_2691fe1a04ad",
+        "c_c2d1d67fc2de",
+        "c_cba5e85a9d7d",
+        "c_d34fd03c5a43"
+      ],
+      "answer": "Tài khoản demo: `giaphaos@homielab.com`, mật khẩu `giaphaos` [c_e966a1149a06].",
+      "prompt_tokens": 1494,
+      "completion_tokens": 73,
+      "total_tokens": 1567,
+      "latency_ms": 1570.48,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k02",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e966a1149a06"
+        ],
+        "valid_citations": [
+          "c_e966a1149a06"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k03",
+      "repo": "giapha-os",
+      "language": "vi",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "Gia Phả OS phân quyền người dùng thành những vai trò nào?",
+      "retrieved_ids": [
+        "c_5dc8e586d898",
+        "c_ca3366bc8b19",
+        "c_558db74383f6",
+        "c_51071aaa79af",
+        "c_201310d952a2",
+        "c_8faf265d385c"
+      ],
+      "answer": "Gia Phả OS phân quyền thành 3 vai trò: **Admin (Quản trị viên)**, **Editor (Biên soạn)** và **Member (Thành viên)** [c_ca3366bc8b19].",
+      "prompt_tokens": 1658,
+      "completion_tokens": 103,
+      "total_tokens": 1761,
+      "latency_ms": 1301.0,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k03",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_ca3366bc8b19"
+        ],
+        "valid_citations": [
+          "c_ca3366bc8b19"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k04",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What is the default value of SHORT_NAME?",
+      "retrieved_ids": [
+        "c_e24b1c76f29f",
+        "c_44f741178d24",
+        "c_ec928769a78d",
+        "c_2b3681753fb1",
+        "c_d960ea363a38",
+        "c_84bbb8d401ef"
+      ],
+      "answer": "`Gia Phả` [c_e24b1c76f29f]",
+      "prompt_tokens": 1105,
+      "completion_tokens": 83,
+      "total_tokens": 1188,
+      "latency_ms": 1628.42,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k04",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_e24b1c76f29f"
+        ],
+        "valid_citations": [
+          "c_e24b1c76f29f"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    },
+    {
+      "id": "giapha-k05",
+      "repo": "giapha-os",
+      "language": "en",
+      "kind": "control",
+      "conflict_type": null,
+      "cross_language": false,
+      "question": "What does the Add to calendar (.ics) button download on the Events page?",
+      "retrieved_ids": [
+        "c_647a67e31ad0",
+        "c_5fe784347611",
+        "c_bc50d255087d",
+        "c_7eb6f006d84f",
+        "c_0c4d091236a9",
+        "c_1d220b551dc0"
+      ],
+      "answer": "It downloads `giapha-events.ics`, containing birthdays (repeating yearly), death anniversaries for this and next year (lunar dates, same solar dates as the page), and custom events, ready to import into Google Calendar, Apple Calendar, Outlook, and others [c_647a67e31ad0][c_5fe784347611].",
+      "prompt_tokens": 821,
+      "completion_tokens": 171,
+      "total_tokens": 992,
+      "latency_ms": 4187.03,
+      "model_version": "delify/DeepSeek-V4.1-Flash",
+      "finish_reason": "STOP",
+      "error": null,
+      "grade": {
+        "question_id": "giapha-k05",
+        "kind": "control",
+        "surfaced": null,
+        "both_values_present": false,
+        "conflict_cue_present": false,
+        "side_a_retrieved": false,
+        "side_b_retrieved": false,
+        "both_sides_retrieved": false,
+        "control_answer_only": true,
+        "control_correct": true,
+        "citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "valid_citations": [
+          "c_647a67e31ad0",
+          "c_5fe784347611"
+        ],
+        "invalid_citations": [],
+        "citations_nonempty": true,
+        "all_citations_valid": true
+      }
+    }
+  ]
+}

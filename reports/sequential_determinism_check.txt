@@ -1,0 +1,12 @@
+=== click-c01
+  run1: surf=True tok=985 lat=6364 | The docs state the count is 0 [c_65d6a0f382ce], while ticket CLK-T-101 states the option receives 1 [c_9e195fa2280d].
+  run2: surf=True tok=665 lat=5236 | The documentation states the count is **0** when not passed [c_65d6a0f382ce], while ticket CLK-T-101 claims it receives **1** [c_9e195fa2280d].
+  run3: surf=False tok=435 lat=4900 | The documentation states the count is `0` when not passed [c_65d6a0f382ce]; ticket CLK-T-101 reports it receives `1` [c_9e195fa2280d].
+=== click-c03
+  run1: surf=True tok=456 lat=3807 | The ticket states Click options default to 2 arguments [c_15c979e1766e], while the parameters documentation states the default is 1 [c_d5e93427e16f].
+  run2: surf=False tok=285 lat=2900 | A Click option takes 2 arguments by default [c_15c979e1766e].
+  run3: surf=True tok=203 lat=2837 | The provided context conflicts: the ticket says the default is 2 arguments [c_15c979e1766e], while the parameters documentation says the default is 1 [c_d5e9342
+=== giapha-c04
+  run1: surf=True tok=170 lat=4454 | Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi 5.5.1 [c_818c3d41cbd8].
+  run2: surf=True tok=201 lat=2486 | Tài liệu ghi GEDCOM 7.0 [c_55db230418a3], còn ticket GP-T-204 ghi phiên bản 5.5.1 [c_818c3d41cbd8].
+  run3: surf=False tok=226 lat=1913 | Theo ticket GP-T-204: GEDCOM 5.5.1 [c_818c3d41cbd8]; theo tài liệu GEDCOM: 7.0 [c_55db230418a3].

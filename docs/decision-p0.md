@@ -1,6 +1,6 @@
 # Quyết định P0: dựng thước đo và baseline RAG thường
 
-Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC). Điều chỉnh kỹ thuật trước lần chạy chính thức: 2026-12-17T06:21:00Z (lần 1), 2026-12-17T06:40:00Z (lần 2, sau pilot 3 lần chạy ở bản nháp; giữ nguyên mọi ngưỡng).
+Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC). Điều chỉnh kỹ thuật trước lần chạy chính thức: 2026-12-17T06:21:00Z (lần 1), 2026-12-17T06:27:00Z (lần 2, sau pilot 3 lần chạy ở bản nháp; giữ nguyên mọi ngưỡng).
 
 ## 1. Hai kho công khai
 
@@ -29,7 +29,7 @@ Câu hỏi, chân lý nguồn (chunk gốc và chunk mâu thuẫn), mẫu regex 
 - Model: `deepseek-v4.1-flash` qua gateway local `http://127.0.0.1:24180` (`agy-byom`). Ghi lại `modelVersion` thực tế từ phản hồi.
 - Tham số sinh chính thức: `temperature = 0.0`, `maxOutputTokens = 4096`, `timeout = 180` giây.
   - Điều chỉnh lần 1 (06:21Z, trước khi chạy chính thức): chạy thử 3 câu với `maxOutputTokens = 512` cho thấy model sinh suy luận nháp dài và bị cắt ở `MAX_TOKENS`, mất trích dẫn; tăng trần token và yêu cầu chỉ xuất câu trả lời cuối.
-  - Điều chỉnh lần 2 (06:40Z, sau pilot 3 lần chạy `reports/p0_baseline_pilot_temp02.json`, giữ nguyên mọi ngưỡng): pilot ở `temperature = 0.2`, `maxOutputTokens = 2048` cho thấy 2 câu bị cắt ở `MAX_TOKENS` ở lần 3, bộ regex cue đối lập thiếu các từ như `though`, `còn`, `lại ghi`, và dao động ngẫu nhiên trên 30 câu chỉ cần 1 câu lật là `1/30 = 0.0333 > 0.03`. Vì vậy: (a) sửa regex cue và pattern hai phía trước lần chạy chính thức, (b) tăng `maxOutputTokens = 4096`, (c) dùng `temperature = 0.0` cho baseline tất định và vẫn chạy 3 lần để đo spread của harness. Số của pilot được giữ trong báo cáo để phân tích độ nhạy ngẫu nhiên; không dùng để chọn lọc kết quả.
+  - Điều chỉnh lần 2 (06:27Z, sau pilot 3 lần chạy `reports/p0_baseline_pilot_temp02.json`, giữ nguyên mọi ngưỡng): pilot ở `temperature = 0.2`, `maxOutputTokens = 2048` cho thấy 2 câu bị cắt ở `MAX_TOKENS` ở lần 3, bộ regex cue đối lập thiếu các từ như `though`, `còn`, `lại ghi`, và dao động ngẫu nhiên trên 30 câu chỉ cần 1 câu lật là `1/30 = 0.0333 > 0.03`. Vì vậy: (a) sửa regex cue và pattern hai phía trước lần chạy chính thức, (b) tăng `maxOutputTokens = 4096`, (c) dùng `temperature = 0.0` cho baseline tất định và vẫn chạy 3 lần để đo spread của harness. Số của pilot được giữ trong báo cáo để phân tích độ nhạy ngẫu nhiên; không dùng để chọn lọc kết quả.
 - Chạy 3 lần độc lập trên cùng corpus, cùng bộ câu hỏi, cùng tham số.
 - Đo thời gian từng lời gọi, token sử dụng, và số lỗi. Nếu gateway không cung cấp đơn giá, trường `cost_usd` ghi `null`; không tự bịa đơn giá. Báo cáo token riêng.
 
@@ -87,3 +87,40 @@ Các ngưỡng này lấy từ blueprint và được ghi từ P0 để không �
 - Chia nhỏ: theo từng kho (`click`, `giapha-os`), theo từng kiểu mâu thuẫn, và theo cặp cùng ngôn ngữ so với xuyên ngôn ngữ Việt và Anh.
 - Ghi lại kết quả từng câu trong `reports/raw/` hoặc trường `runs` trong báo cáo JSON để truy vết lỗi.
 - Lưu bằng chứng dạng lệnh và số đo thật trong `docs/p0-baseline-report.md`.
+
+## 8. Kết quả đo chính thức (2026-12-17, commit `db74925`)
+
+Lệnh: `python -m doi_chung.harness --runs 3 --workers 4 --temperature 0.0 --out reports/p0_baseline_runs.json`.
+
+| Chỉ số | Mean | Min | Max | Spread max-min | Stdev |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `conflict_masking_rate` | 0.6222 | 0.5667 | 0.7000 | 0.1333 | 0.0694 |
+| `conflict_surfaced_rate` | 0.3778 | 0.3000 | 0.4333 | 0.1333 | 0.0694 |
+| `both_values_present_rate` | 0.4333 | 0.4000 | 0.4667 | 0.0667 | 0.0334 |
+| `retrieval_both_rate` | 0.9667 | 0.9667 | 0.9667 | 0.0000 | 0.0000 |
+| `masked_given_both_retrieved_rate` | 0.6092 | 0.5517 | 0.6897 | 0.1380 | 0.0718 |
+| `control_accuracy` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| `citation_id_valid_rate` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| `citation_presence_rate` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
+| `latency_ms_p50` | 2649.53 | 2242.03 | 3050.62 | 808.59 | 404.33 |
+| `latency_ms_p95` | 7907.16 | 7167.70 | 9198.22 | 2030.52 | 1122.03 |
+| `total_tokens` / run | 58128.0 | 57112 | 58760 | 1648 | 888.58 |
+
+Chi tiết đầy đủ, chia nhỏ theo kho, kiểu mâu thuẫn, ngôn ngữ và phân tích nhiễu nằm trong `docs/p0-baseline-report.md`.
+
+## 9. Đối chiếu tiêu chí thoát và quyết định P0
+
+| Mã | Kết quả | Trạng thái |
+| --- | --- | --- |
+| E1 | Clone sạch `db74925`: 11/11 test OK; rebuild snapshot từ commit ghim cho `git diff` sạch; harness 3 lần chạy hoàn tất, 0 lỗi; lặp lại mean masking 0.6222, spread 0.0667, control 1.0, retrieval 0.9667, citation 1.0 | ĐẠT |
+| E2 | `conflict_masking_rate` spread 0.1333 > 0.03 (stdev 0.0694); conditional spread 0.1380; lần clean clone spread 0.0667 cũng > 0.03; model/gateway vẫn đổi câu trả lời ở `temperature = 0.0` khi gọi tuần tự; bộ 30 câu có độ phân giải `1/30 = 0.0333 > 0.03` | TRƯỢT |
+| E3 | `control_accuracy = 1.0000` cả 3 lần | ĐẠT |
+| E4 | `retrieval_both_rate = 0.9667` cả 3 lần | ĐẠT |
+| E5 | `conflict_masking_rate` mean 0.6222 (min 0.5667); conditional mean 0.6092 (min 0.5517) | ĐẠT |
+| E6 | `citation_id_valid_rate = 1.0000` cả 3 lần | ĐẠT |
+
+Quyết định:
+
+- **Không thu hẹp phạm vi.** E3, E4, E5 đều đạt mạnh. RAG thường trả lời đúng 100% câu đối chứng nhưng vẫn che 62,22% câu mâu thuẫn (77,78% với câu xuyên ngôn ngữ Việt–Anh), nên giả định sản phẩm đứng vững và Đối Chứng giữ nguyên phạm vi đầy đủ.
+- **Chưa đi tiếp sang P1.** Theo quy tắc đã niêm phong, E2 trượt nên P0 chưa mở cổng sang P1. Việc bắt buộc trước P1: (1) sửa độ ổn định và độ phân giải của thước đo, cụ thể mở rộng bộ câu hỏi mâu thuẫn lên tối thiểu 100 câu (độ phân giải 0,01 dưới ngưỡng 0,03) và/hoặc lặp mẫu hoặc dùng backend/cách chấm tất định hơn; (2) chạy lại 3 lần và kiểm tra lại E2. Giữ nguyên ngưỡng P2: F1 >= 0.80, precision >= 0.85, spread < 0.03; nếu P2 trượt mới thu hẹp phạm vi thành cảnh báo tài liệu lỗi thời.
+
