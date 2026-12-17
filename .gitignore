@@ -7,3 +7,8 @@ reports/raw/
 *.egg-info/
 dist/
 build/
+server/target/
+web/node_modules/
+web/.next/
+web/out/
+.taste-skill/
