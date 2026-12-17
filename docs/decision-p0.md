@@ -1,6 +1,6 @@
 # Quyết định P0: dựng thước đo và baseline RAG thường
 
-Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC).
+Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC). Điều chỉnh kỹ thuật trước lần chạy chính thức (chưa có kết quả baseline): 2026-12-17T06:21:00Z.
 
 ## 1. Hai kho công khai
 
@@ -25,9 +25,10 @@ Câu hỏi, chân lý nguồn (chunk gốc và chunk mâu thuẫn), mẫu regex 
 ## 3. Pipeline baseline RAG thường
 
 - Truy xuất: BM25 từ vựng tất định trên toàn bộ chunk của `data/corpus.jsonl`, lấy `top_k = 6`. Chunk được tạo tất định từ markdown, docstring/JSDoc, changelog, ticket thật và 30 ticket mâu thuẫn gài.
-- Prompt: prompt RAG thường, trung tính. Model nhận câu hỏi và các chunk truy xuất được, trả lời ngắn gọn dựa trên ngữ cảnh và trích nguồn dạng `[chunk_id]`. Prompt không dặn model đi tìm mâu thuẫn, không tiết lộ chunk nào là chunk gài.
+- Prompt: prompt RAG thường, trung tính. Model nhận câu hỏi và các chunk truy xuất được, trả lời ngắn gọn dựa trên ngữ cảnh và trích nguồn dạng `[chunk_id]`. Prompt dặn model chỉ xuất câu trả lời cuối cùng, không xuất suy luận nháp, và không dặn model đi tìm mâu thuẫn, không tiết lộ chunk nào là chunk gài.
 - Model: `deepseek-v4.1-flash` qua gateway local `http://127.0.0.1:24180` (`agy-byom`). Ghi lại `modelVersion` thực tế từ phản hồi.
-- Tham số sinh: `temperature = 0.2`, `maxOutputTokens = 512`.
+- Tham số sinh: `temperature = 0.2`, `maxOutputTokens = 2048`, `timeout = 120` giây.
+  - Lý do điều chỉnh trước lần chạy chính thức: chạy thử 3 câu với `maxOutputTokens = 512` cho thấy model `deepseek-v4.1-flash` sinh suy luận nháp dài và bị cắt ở `MAX_TOKENS`, làm mất trích dẫn. Tăng trần token và yêu cầu chỉ xuất câu trả lời cuối trước khi đo chính thức; đã ghi vào `decisions.tsv`.
 - Chạy 3 lần độc lập trên cùng corpus, cùng bộ câu hỏi, cùng tham số.
 - Đo thời gian từng lời gọi, token sử dụng, và số lỗi. Nếu gateway không cung cấp đơn giá, trường `cost_usd` ghi `null`; không tự bịa đơn giá. Báo cáo token riêng.
 
