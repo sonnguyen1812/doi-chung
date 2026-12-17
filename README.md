@@ -22,7 +22,7 @@ Measured on 30 planted-conflict questions and 10 control questions across `palle
 A native Rust backend serves the frozen P0 evidence data and the built Next.js static UI from one process.
 
 - Backend: Rust 1.94, Actix Web 4, actix-files, actix-cors. Endpoints: `/api/health`, `/api/reports`, `/api/report/{official|clean_clone|pilot}`.
-- Frontend: Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Recharts, Lucide.
+- Frontend: Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Lucide. Charts are hand-built CSS bars; design tokens and rules are in `PRODUCT.md` and `DESIGN.md`.
 - The UI shows the three runs, spread against thresholds, E1-E6 gate status, conflict breakdowns by type/repo/language, and every question with both sources, the three model answers, grade flags, and retrieved chunks.
 
 ![Workbench overview](docs/screenshots/workbench-overview.png)
@@ -41,7 +41,7 @@ cargo run --release
 
 Open `http://127.0.0.1:8080`.
 
-Stack notes and the 20 GB build-cache guard are in `docs/stack.md`. Check cache size with:
+Stack notes and the 20 GB build-cache guard are in `docs/stack.md`. The UI redesign with impeccable is documented in `docs/impeccable-ui.md`; product truth and visual system live in `PRODUCT.md` and `DESIGN.md`. Check cache size with:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\clean_build_cache.ps1 -LimitGb 20

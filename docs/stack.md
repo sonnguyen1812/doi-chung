@@ -7,7 +7,7 @@ This layer visualizes the frozen P0 baseline data. It is an evidence workbench, 
 | Layer | Choice | Why |
 | --- | --- | --- |
 | API and runtime server | Rust 1.94, Actix Web 4, actix-files, actix-cors, serde_json | One native Actix process serves both the JSON API and the built static frontend. Data, corpus, and reports are read from disk at runtime via `DOI_CHUNG_ROOT` or the repo root. Pure Rust backend as requested. |
-| Frontend | Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Recharts, Lucide | Static export is served by Actix. Next.js was kept because the dashboard components were already prepared in the earlier attempt; SvelteKit was not prototyped. Both were allowed; Next.js was chosen for delivery speed. |
+| Frontend | Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Lucide | Static export is served by Actix. Next.js was kept because the dashboard components were already prepared in the earlier attempt; SvelteKit was not prototyped. Both were allowed; Next.js was chosen for delivery speed. Run charts are hand-built CSS bars; Recharts was removed to cut first-load JS from 240 kB to 132 kB. |
 | Build tools | Cargo, Bun 1.4 | Cargo builds the Rust server; Bun installs and builds the Next.js export. |
 | Eval and model pipeline | Python 3.13 harness from P0, `agy-byom` gateway | Unchanged from P0. The UI reads frozen results and does not call the model. |
 | Future data layer | SQLite + `sqlx` + `sqlite-vec` at P1/P3 | Matches the blueprint data model. P0 reads JSONL and report JSON. |
@@ -41,6 +41,10 @@ cd web
 $env:NEXT_PUBLIC_API_BASE = "http://127.0.0.1:8080"
 bun run dev
 ```
+
+## Design system
+
+The UI follows `PRODUCT.md` and `DESIGN.md`, built with the impeccable 4.13.16 skill set for Antigravity. The visual world is a technical conformance sheet: cool paper ground, ink masthead, square modules, hairline rules, rectangular PASS/FAIL stamps, a masking threshold ruler, and three-cell run strips. Barlow and JetBrains Mono are self-hosted through `next/font` with Vietnamese subsets. Installation and before/after evidence are in `docs/impeccable-ui.md`.
 
 ## Cache limit (20 GB)
 

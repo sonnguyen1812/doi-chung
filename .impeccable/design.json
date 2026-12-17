@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T09:45:20Z",
+  "title": "Design System: Đối Chứng P0 Evidence Workbench",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f4f5f2",
+        "tonalRamp": [
+          "#282a22",
+          "#474c3d",
+          "#646c56",
+          "#848e71",
+          "#a2a993",
+          "#bfc4b5",
+          "#dddfd7",
+          "#f3f4f1"
+        ]
+      },
+      "paper-deep": {
+        "role": "neutral",
+        "displayName": "Paper Deep",
+        "canonical": "#e6e8e3",
+        "tonalRamp": [
+          "#272923",
+          "#464b3f",
+          "#636959",
+          "#828a75",
+          "#a0a696",
+          "#bec2b7",
+          "#dcded8",
+          "#f2f3f1"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "surface-alt": {
+        "role": "neutral",
+        "displayName": "Ledger Tint",
+        "canonical": "#f6f7f4",
+        "tonalRamp": [
+          "#282b21",
+          "#484e3c",
+          "#656e54",
+          "#85916e",
+          "#a2ab91",
+          "#c0c6b4",
+          "#dde0d7",
+          "#f3f4f1"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Conformance Ink",
+        "canonical": "#151719",
+        "tonalRamp": [
+          "#232629",
+          "#40454a",
+          "#5a6168",
+          "#767f89",
+          "#979ea5",
+          "#b8bdc2",
+          "#d9dbde",
+          "#f1f2f3"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Supporting Ink",
+        "canonical": "#30363c",
+        "tonalRamp": [
+          "#23262a",
+          "#3e454b",
+          "#58616a",
+          "#737f8c",
+          "#959ea7",
+          "#b6bdc3",
+          "#d8dbdf",
+          "#f1f2f3"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#56606b",
+        "tonalRamp": [
+          "#23262a",
+          "#3e454b",
+          "#58606a",
+          "#747f8b",
+          "#959ea7",
+          "#b7bcc3",
+          "#d8dbdf",
+          "#f1f2f3"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#d4d9d2",
+        "tonalRamp": [
+          "#252924",
+          "#434a40",
+          "#5e685a",
+          "#7c8976",
+          "#9ba597",
+          "#bbc1b8",
+          "#daded9",
+          "#f2f3f1"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#9ba59f",
+        "tonalRamp": [
+          "#252826",
+          "#424844",
+          "#5d6560",
+          "#7a857e",
+          "#9aa29d",
+          "#bac0bc",
+          "#dadddb",
+          "#f2f3f2"
+        ]
+      },
+      "utility-blue": {
+        "role": "primary",
+        "displayName": "Utility Blue",
+        "canonical": "#1c4fd0",
+        "tonalRamp": [
+          "#0d1c3f",
+          "#183271",
+          "#2246a0",
+          "#2d5cd2",
+          "#5f83dd",
+          "#92aae8",
+          "#c4d1f2",
+          "#eaeffb"
+        ]
+      },
+      "utility-blue-deep": {
+        "role": "primary",
+        "displayName": "Deep Utility Blue",
+        "canonical": "#12399b",
+        "tonalRamp": [
+          "#0d1b40",
+          "#173173",
+          "#2045a2",
+          "#2a5bd5",
+          "#5d82df",
+          "#90a9e9",
+          "#c3d1f3",
+          "#eaeffb"
+        ]
+      },
+      "utility-blue-soft": {
+        "role": "primary",
+        "displayName": "Selection Tint",
+        "canonical": "#e7eefc",
+        "tonalRamp": [
+          "#0d1e40",
+          "#173672",
+          "#214ca1",
+          "#2b63d4",
+          "#5e89de",
+          "#91aee9",
+          "#c4d3f3",
+          "#eaeffb"
+        ]
+      },
+      "signal-red": {
+        "role": "semantic",
+        "displayName": "Signal Red",
+        "canonical": "#b8251b",
+        "tonalRamp": [
+          "#3e110e",
+          "#701f19",
+          "#9e2b24",
+          "#d0392f",
+          "#db6961",
+          "#e79893",
+          "#f2c8c5",
+          "#faebea"
+        ]
+      },
+      "signal-red-ink": {
+        "role": "semantic",
+        "displayName": "Signal Red Ink",
+        "canonical": "#8f1c14",
+        "tonalRamp": [
+          "#3f110e",
+          "#711e19",
+          "#9f2b23",
+          "#d1382e",
+          "#dc6860",
+          "#e79892",
+          "#f2c7c4",
+          "#faebea"
+        ]
+      },
+      "signal-red-soft": {
+        "role": "semantic",
+        "displayName": "Failure Tint",
+        "canonical": "#fbe9e6",
+        "tonalRamp": [
+          "#3e150f",
+          "#6f271a",
+          "#9d3625",
+          "#ce4731",
+          "#da7362",
+          "#e6a094",
+          "#f1ccc5",
+          "#faedea"
+        ]
+      },
+      "forest-green": {
+        "role": "semantic",
+        "displayName": "Forest Green",
+        "canonical": "#0b6b48",
+        "tonalRamp": [
+          "#0c412d",
+          "#157452",
+          "#1ea473",
+          "#27d897",
+          "#5be1b0",
+          "#8febc9",
+          "#c3f4e2",
+          "#e9fbf5"
+        ]
+      },
+      "forest-green-ink": {
+        "role": "semantic",
+        "displayName": "Forest Green Ink",
+        "canonical": "#075238",
+        "tonalRamp": [
+          "#0b422f",
+          "#147654",
+          "#1ba676",
+          "#24db9c",
+          "#59e4b3",
+          "#8deccb",
+          "#c2f5e3",
+          "#e9fbf5"
+        ]
+      },
+      "forest-green-soft": {
+        "role": "semantic",
+        "displayName": "Pass Tint",
+        "canonical": "#e3f2e9",
+        "tonalRamp": [
+          "#1a3224",
+          "#2f5a41",
+          "#437f5b",
+          "#58a778",
+          "#80bc98",
+          "#a8d1b9",
+          "#d0e6d9",
+          "#eef6f1"
+        ]
+      },
+      "borderline-amber": {
+        "role": "semantic",
+        "displayName": "Borderline Amber",
+        "canonical": "#8a5300",
+        "tonalRamp": [
+          "#472d06",
+          "#7f510a",
+          "#b3720f",
+          "#ec9513",
+          "#f0af4c",
+          "#f5c884",
+          "#fae1bd",
+          "#fdf4e7"
+        ]
+      },
+      "borderline-amber-ink": {
+        "role": "semantic",
+        "displayName": "Borderline Amber Ink",
+        "canonical": "#6f4300",
+        "tonalRamp": [
+          "#472d06",
+          "#7f510a",
+          "#b3720f",
+          "#ec9613",
+          "#f0af4c",
+          "#f5c884",
+          "#fae2bd",
+          "#fdf4e7"
+        ]
+      },
+      "borderline-amber-soft": {
+        "role": "semantic",
+        "displayName": "Warning Tint",
+        "canonical": "#fbf0d8",
+        "tonalRamp": [
+          "#41300c",
+          "#745715",
+          "#a47a1e",
+          "#d8a027",
+          "#e1b75b",
+          "#ebce8f",
+          "#f4e4c3",
+          "#fbf6e9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Single H1 thesis statement."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Module and chart headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory and question copy."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Controls, fields, and metadata labels."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Metric values."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "IDs, paths, stamps, and run metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "160ms ease",
+        "purpose": "Hover, selection, and disclosure transitions on controls."
+      },
+      {
+        "name": "progress-slide",
+        "value": "1.1s ease-in-out infinite",
+        "purpose": "Header loading bar while fetching a report; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "metric-3col",
+        "value": "1180px"
+      },
+      {
+        "name": "detail-2col",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary recovery and action button.",
+      "html": "<button class=\"ds-btn-primary\">Thử lại</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;min-height:40px;border:1px solid #12399b;border-radius:0;background:#1c4fd0;color:#fff;padding:8px 14px;font:600 14px/1.2 Barlow,system-ui,sans-serif;cursor:pointer;transition:background-color 160ms ease}.ds-btn-primary:hover{background:#12399b}.ds-btn-primary:active{background:#0e2e7c}.ds-btn-primary:focus-visible{outline:2px solid #1c4fd0;outline-offset:2px}"
+    },
+    {
+      "name": "Report Tabs",
+      "kind": "nav",
+      "refersTo": "report-tab-active",
+      "description": "Top-level report switcher in the ink masthead.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Official baseline</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Clean clone</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Pilot (temp 0.2)</button></div>",
+      "css": ".ds-tabs{display:inline-flex;gap:2px;border:1px solid #3a424a;border-radius:0;background:#0d1013;padding:2px}.ds-tab{min-height:36px;border:0;border-radius:0;background:transparent;color:#c4ccd3;padding:6px 12px;font:500 13px/1.2 Barlow,system-ui,sans-serif;cursor:pointer}.ds-tab:hover{background:#262d33;color:#fff}.ds-tab[aria-selected=\"true\"]{background:#1c4fd0;color:#fff}.ds-tab:focus-visible{outline:2px solid #7ea6ff;outline-offset:2px}"
+    },
+    {
+      "name": "Status Stamp",
+      "kind": "chip",
+      "refersTo": "stamp-pass",
+      "description": "Rectangular gate verdict stamp in pass, fail, warn, or legacy tone.",
+      "html": "<span class=\"ds-stamp ds-stamp-pass\">Đạt</span><span class=\"ds-stamp ds-stamp-fail\">Trượt</span><span class=\"ds-stamp ds-stamp-warn\">Sát ngưỡng</span>",
+      "css": ".ds-stamp{display:inline-flex;align-items:center;justify-content:center;min-width:44px;border:1px solid transparent;border-radius:0;padding:3px 8px;font:700 12px/1.35 Barlow,system-ui,sans-serif;letter-spacing:.015em;white-space:nowrap}.ds-stamp-pass{background:#0b6b48;color:#fff}.ds-stamp-fail{background:#b8251b;color:#fff}.ds-stamp-warn{background:#8a5300;color:#fff}"
+    },
+    {
+      "name": "Soft Badge",
+      "kind": "chip",
+      "refersTo": "field-default",
+      "description": "Soft-tinted rectangular metadata badge for Side A/B, cited, planted, and audit flags.",
+      "html": "<span class=\"ds-badge ds-badge-blue\">đã chấm lại sau audit</span><span class=\"ds-badge ds-badge-green\">side A</span><span class=\"ds-badge ds-badge-red\">side B</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;border-radius:0;padding:2px 6px;font:500 12px/1.4 Barlow,system-ui,sans-serif;white-space:nowrap}.ds-badge-blue{background:#e7eefc;border-color:#bccdf5;color:#12399b}.ds-badge-green{background:#e3f2e9;border-color:#b7d9c6;color:#075238}.ds-badge-red{background:#fbe9e6;border-color:#e7bdb8;color:#8f1c14}"
+    },
+    {
+      "name": "Filter Field",
+      "kind": "input",
+      "refersTo": "field-default",
+      "description": "Search input and select control in the explorer toolbar.",
+      "html": "<input class=\"ds-field\" placeholder=\"Tìm theo câu hỏi, id, nguồn, trích đoạn...\" />",
+      "css": ".ds-field{height:40px;width:100%;border:1px solid #9ba59f;border-radius:0;background:#fff;color:#151719;padding:0 12px;font:400 14px/1.4 Barlow,system-ui,sans-serif}.ds-field::placeholder{color:#56606b;opacity:1}.ds-field:hover{border-color:#7f8b84}.ds-field:focus-visible{outline:2px solid #1c4fd0;outline-offset:2px}"
+    },
+    {
+      "name": "Threshold Ruler",
+      "kind": "custom",
+      "refersTo": "run-tab-active",
+      "description": "Signature metric graphic: red mean fill, ink min-max bracket, 50% threshold notch.",
+      "html": "<div class=\"ds-ruler\" role=\"img\" aria-label=\"Masking trung bình 53.3%, thấp nhất 43.3%, cao nhất 60.0%, ngưỡng 50%\"><div class=\"ds-ruler-track\"><div class=\"ds-ruler-mean\" style=\"width:53.3%\"></div><div class=\"ds-ruler-range\" style=\"left:43.3%;width:16.7%\"></div><div class=\"ds-ruler-threshold\" style=\"left:50%\"><span>50%</span></div></div></div>",
+      "css": ".ds-ruler{position:relative;padding-top:34px}.ds-ruler-track{position:relative;height:14px;border:1px solid #9ba59f;background:#e6e8e3}.ds-ruler-mean{position:absolute;inset:0 auto 0 0;background:#b8251b}.ds-ruler-range{position:absolute;top:-7px;height:26px;border-left:1px solid #151719;border-right:1px solid #151719;background:rgba(21,23,25,.07)}.ds-ruler-range::before,.ds-ruler-range::after{content:\"\";position:absolute;left:0;right:0;height:1px;background:#151719}.ds-ruler-range::before{top:0}.ds-ruler-range::after{bottom:0}.ds-ruler-threshold{position:absolute;top:-9px;bottom:-9px;width:2px;background:#151719}.ds-ruler-threshold span{position:absolute;top:-19px;left:50%;transform:translateX(-50%);background:#fff;padding:0 3px;font:500 12px/1 \"JetBrains Mono\",monospace;color:#151719}"
+    },
+    {
+      "name": "Run Strip",
+      "kind": "custom",
+      "refersTo": "run-tab-active",
+      "description": "Three-cell square strip showing per-run surfaced/masked or correct/incorrect state.",
+      "html": "<span class=\"ds-run-strip\" role=\"img\" aria-label=\"Run 1: surfaced, Run 2: masked, Run 3: masked\"><span class=\"ds-run-cell ds-run-ok\">1</span><span class=\"ds-run-cell ds-run-bad\">2</span><span class=\"ds-run-cell ds-run-bad\">3</span></span>",
+      "css": ".ds-run-strip{display:inline-grid;grid-template-columns:repeat(3,20px);gap:2px}.ds-run-cell{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:0;color:#fff;font:600 12px/1 \"JetBrains Mono\",monospace}.ds-run-ok{background:#0b6b48}.ds-run-bad{background:#b8251b}"
+    },
+    {
+      "name": "Run Tab",
+      "kind": "nav",
+      "refersTo": "run-tab-active",
+      "description": "Per-question answer switcher inside the evidence detail band.",
+      "html": "<div class=\"ds-run-tabs\"><button class=\"ds-run-tab\" aria-pressed=\"true\"><span class=\"ds-dot-ok\"></span>Run 1</button><button class=\"ds-run-tab\" aria-pressed=\"false\"><span class=\"ds-dot-bad\"></span>Run 2</button></div>",
+      "css": ".ds-run-tabs{display:inline-flex;border:1px solid #9ba59f;background:#fff;padding:2px}.ds-run-tab{display:inline-flex;align-items:center;gap:6px;min-height:34px;border:0;border-radius:0;background:transparent;color:#30363c;padding:6px 10px;font:500 13px/1.2 Barlow,system-ui,sans-serif;cursor:pointer}.ds-run-tab:hover{background:#e6e8e3}.ds-run-tab[aria-pressed=\"true\"]{background:#1c4fd0;color:#fff}.ds-run-tab:focus-visible{outline:2px solid #1c4fd0;outline-offset:2px}.ds-dot-ok,.ds-dot-bad{width:6px;height:6px;display:inline-block}.ds-dot-ok{background:#0b6b48}.ds-dot-bad{background:#b8251b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Conformance Sheet",
+    "overview": "This is a working technical conformance sheet for one claim about the P0 baseline: ordinary RAG masks conflicts. The interface behaves like a ruled inspection record, not a marketing dashboard. Evidence columns carry the numbers, rectangular stamps carry the gate verdicts, and a measurement ruler makes the 50% threshold from docs/decision-p0.md visible against all three runs. Every element comes from the product's own evidence model: Side A and Side B, run verdicts, retrieval chunks, and the append-only decision log.\n\nThe old dark amber/rose dashboard is the anti-reference: glowing blobs, gradient hero text, pill badges, kicker labels, nested cards, and tiny 10-11 px labels are refused. The surface is bright cool paper for a desk-side audit in daylight, with an ink masthead for orientation and utility blue reserved for selection and interactive state. It is dense by design, but every line and border sits on one strict rectangular grid.",
+    "keyCharacteristics": [
+      "Cool paper sheet (#f4f5f2) with flat white modules, square corners, and 1px hairline rules.",
+      "Solid ink masthead (#151719) with Barlow wordmark and utility blue active report tab.",
+      "Rectangular status stamps and run cells instead of pills or colored dots alone.",
+      "Threshold ruler with 50% notch and min-max range bracket as the primary metric signature.",
+      "Barlow for UI and Vietnamese copy; JetBrains Mono only for numbers, IDs, paths, and chunk text."
+    ],
+    "rules": [
+      {
+        "name": "The State Colour Rule",
+        "body": "Red, green, and amber appear only where a value has a gate or evidence meaning. They never decorate a background, heading, or neutral container.",
+        "section": "colors"
+      },
+      {
+        "name": "The No-Micro-Label Rule",
+        "body": "No functional text sits below 12px and no tracked uppercase kicker sits above a heading. Labels read at 12-14px in sentence case.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep the paper ground #f4f5f2, ink #151719, and rule #d4d9d2 as named in the surface direction contract.",
+      "Do use 0px radius, 1px borders, and flat tonal layers for every module.",
+      "Do reserve utility blue for selection and interaction, and semantic green/red/amber for gate states only.",
+      "Do format every number, chunk ID, path, and code in JetBrains Mono with tabular numerals.",
+      "Do derive gate stamps, decision copy, and citation details from the selected report JSON.",
+      "Do keep body text at 12px minimum, with 65-75ch measure for prose."
+    ],
+    "donts": [
+      "Don't reintroduce the old dark glass look, radial glows, gradient text, pill clusters, or card-in-card nesting.",
+      "Don't add tracked uppercase eyebrows, section numbers, or hero metric templates above headings.",
+      "Don't use one-sided stripe accents, hard offset shadows, or blurred depth on sheets.",
+      "Don't use mono as decoration outside data, identifiers, paths, and code.",
+      "Don't hardcode a verdict sentence that can contradict the computed stamp.",
+      "Don't use Recharts or another chart library when a CSS ruler communicates the three-run comparison more clearly."
+    ]
+  }
+}

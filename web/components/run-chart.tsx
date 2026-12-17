@@ -1,100 +1,110 @@
-"use client";
-
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ReferenceLine,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Fragment } from "react";
 import type { ReportRun } from "@/lib/types";
 import { ms, num, pct } from "@/lib/format";
 
-function ChartTooltip({ active, payload, label }: { active?: boolean; payload?: any[]; label?: string }) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div className="rounded-lg border border-zinc-700 bg-zinc-950/95 px-3 py-2 text-xs shadow-xl">
-      <div className="mb-1 font-medium text-zinc-200">{label}</div>
-      {payload.map((p) => (
-        <div key={p.dataKey} className="flex items-center justify-between gap-4 text-zinc-400">
-          <span>{p.name}</span>
-          <span className="mono text-zinc-100">{pct(p.value)}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
+const SERIES = [
+  { key: "conflict_masking_rate", label: "Masking", fill: "bar-fill--red" },
+  { key: "masked_given_both_retrieved_rate", label: "Conditional", fill: "bar-fill--amber" },
+  { key: "conflict_surfaced_rate", label: "Surfaced", fill: "bar-fill--green" },
+] as const;
 
 export function RunChart({ runs }: { runs: ReportRun[] }) {
-  const data = runs.map((r) => ({
-    name: `Run ${r.run}`,
-    Masking: r.conflict_masking_rate,
-    Conditional: r.masked_given_both_retrieved_rate ?? 0,
-    Surfaced: r.conflict_surfaced_rate,
-  }));
-
   return (
-    <div className="panel p-5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">Ba lần chạy độc lập</div>
-          <h2 className="mt-1 text-lg font-semibold tracking-tight text-zinc-100">Masking qua từng run</h2>
+    <div className="sheet p-5 sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h3 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink)]">Masking qua từng run</h3>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[var(--muted)]">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 bg-[var(--red)]" />
+            Masking
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 bg-[var(--amber)]" />
+            Conditional
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 bg-[var(--green)]" />
+            Surfaced
+          </span>
+          <span>Vạch đứng: ngưỡng E5 50%</span>
         </div>
-        <div className="mono text-xs text-zinc-500">vạch ngang: ngưỡng E5 50%</div>
       </div>
-      <div className="mt-4 h-[240px] w-full">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} margin={{ top: 8, right: 8, left: -14, bottom: 0 }} barGap={4}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#272b33" vertical={false} />
-            <XAxis dataKey="name" stroke="#8c93a0" fontSize={12} tickLine={false} axisLine={false} />
-            <YAxis
-              stroke="#8c93a0"
-              fontSize={12}
-              tickLine={false}
-              axisLine={false}
-              domain={[0, 1]}
-              tickFormatter={(v) => `${Math.round(v * 100)}%`}
-            />
-            <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(255,255,255,0.03)" }} />
-            <Legend wrapperStyle={{ fontSize: 12, color: "#a1a1aa" }} />
-            <ReferenceLine y={0.5} stroke="#f2b84b" strokeDasharray="4 4" strokeOpacity={0.75} />
-            <Bar dataKey="Masking" name="Masking" fill="#fb7185" radius={[4, 4, 0, 0]} maxBarSize={34} />
-            <Bar dataKey="Conditional" name="Conditional" fill="#f2b84b" radius={[4, 4, 0, 0]} maxBarSize={34} />
-            <Bar dataKey="Surfaced" name="Surfaced" fill="#34d399" radius={[4, 4, 0, 0]} maxBarSize={34} />
-          </BarChart>
-        </ResponsiveContainer>
+
+      <div className="mt-5">
+        <div className="bar-axis" aria-hidden="true">
+          <span />
+          <span />
+          <div className="axis-ticks">
+            <span>0%</span>
+            <span>25%</span>
+            <span className="font-semibold text-[var(--ink)]">50%</span>
+            <span>75%</span>
+            <span>100%</span>
+          </div>
+          <span />
+        </div>
+
+        <div className="mt-2 flex flex-col gap-4">
+          {runs.map((r) => (
+            <div key={r.run} className="run-group">
+              <div className="run-label" style={{ gridColumn: 1, gridRow: "1 / span 3" }}>
+                Run {r.run}
+              </div>
+              {SERIES.map((series, idx) => {
+                const value = r[series.key] as number | null;
+                const width = Math.max(0, Math.min(100, (value ?? 0) * 100));
+                return (
+                  <Fragment key={series.key}>
+                    <span className="bar-series" style={{ gridColumn: 2, gridRow: idx + 1 }}>
+                      {series.label}
+                    </span>
+                    <div
+                      className="bar-track"
+                      style={{ gridColumn: 3, gridRow: idx + 1 }}
+                      role="img"
+                      aria-label={`Run ${r.run} ${series.label} ${pct(value)}`}
+                    >
+                      <div className={`bar-fill ${series.fill}`} style={{ width: `${width}%` }} />
+                      <div className="bar-threshold" />
+                    </div>
+                    <span className="bar-value" style={{ gridColumn: 4, gridRow: idx + 1 }}>
+                      {pct(value)}
+                    </span>
+                  </Fragment>
+                );
+              })}
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-xs">
+
+      <div className="mt-5 overflow-x-auto border-t border-[var(--rule)] pt-4">
+        <table className="data-table min-w-[760px]">
           <thead>
-            <tr className="border-b border-zinc-800 text-[11px] uppercase tracking-wider text-zinc-500">
-              <th className="py-2 pr-3 font-medium">Run</th>
-              <th className="py-2 pr-3 font-medium">Masking</th>
-              <th className="py-2 pr-3 font-medium">Conditional</th>
-              <th className="py-2 pr-3 font-medium">Both values</th>
-              <th className="py-2 pr-3 font-medium">Retrieval both</th>
-              <th className="py-2 pr-3 font-medium">Control</th>
-              <th className="py-2 pr-3 font-medium">p50 / p95</th>
-              <th className="py-2 pr-3 font-medium">Tokens</th>
-              <th className="py-2 font-medium">Lỗi</th>
+            <tr>
+              <th>Run</th>
+              <th>Masking</th>
+              <th>Conditional</th>
+              <th>Both values</th>
+              <th>Retrieval both</th>
+              <th>Control</th>
+              <th>p50 / p95</th>
+              <th>Tokens</th>
+              <th>Lỗi</th>
             </tr>
           </thead>
-          <tbody className="mono text-zinc-300">
+          <tbody className="mono">
             {runs.map((r) => (
-              <tr key={r.run} className="border-b border-zinc-800/60 last:border-0">
-                <td className="py-2.5 pr-3 text-zinc-500">#{r.run}</td>
-                <td className="py-2.5 pr-3 text-rose-300">{pct(r.conflict_masking_rate)}</td>
-                <td className="py-2.5 pr-3 text-amber-300">{pct(r.masked_given_both_retrieved_rate)}</td>
-                <td className="py-2.5 pr-3">{pct(r.both_values_present_rate)}</td>
-                <td className="py-2.5 pr-3">{pct(r.retrieval_both_rate)}</td>
-                <td className="py-2.5 pr-3 text-emerald-300">{pct(r.control_accuracy)}</td>
-                <td className="py-2.5 pr-3">{ms(r.latency_ms_p50)} / {ms(r.latency_ms_p95)}</td>
-                <td className="py-2.5 pr-3">{num(r.total_tokens)}</td>
-                <td className="py-2.5 text-zinc-400">{r.generation_errors}</td>
+              <tr key={r.run}>
+                <td className="text-[var(--muted)]">#{r.run}</td>
+                <td className="font-medium text-[var(--red-ink)]">{pct(r.conflict_masking_rate)}</td>
+                <td className="font-medium text-[var(--amber-ink)]">{pct(r.masked_given_both_retrieved_rate)}</td>
+                <td>{pct(r.both_values_present_rate)}</td>
+                <td>{pct(r.retrieval_both_rate)}</td>
+                <td className="text-[var(--green-ink)]">{pct(r.control_accuracy)}</td>
+                <td>{ms(r.latency_ms_p50)} / {ms(r.latency_ms_p95)}</td>
+                <td>{num(r.total_tokens)}</td>
+                <td>{r.generation_errors}</td>
               </tr>
             ))}
           </tbody>

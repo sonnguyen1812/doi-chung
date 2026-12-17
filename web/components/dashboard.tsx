@@ -1,25 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
-import {
-  ArrowUpRight,
-  Braces,
-  CheckCircle2,
-  CircleAlert,
-  Clock3,
-  Database,
-  GitBranch,
-  Github,
-  Loader2,
-  RefreshCw,
-  ShieldAlert,
-  Terminal,
-  XCircle,
-} from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { ArrowUpRight, Github, RefreshCw } from "lucide-react";
 import type { ReportOverview } from "@/lib/types";
 import { ms, num, pct, pp } from "@/lib/format";
-import { Pill, cn } from "./ui";
+import { Badge, Stamp } from "./ui";
 import { MetricCards } from "./metric-cards";
 import { RunChart } from "./run-chart";
 import { Breakdowns } from "./breakdowns";
@@ -46,35 +32,20 @@ function GateRow({
   status: "pass" | "fail" | "warn" | "legacy";
   detail: string;
 }) {
-  const icon =
-    status === "pass" ? (
-      <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-    ) : status === "fail" ? (
-      <XCircle className="h-4 w-4 text-rose-400" />
-    ) : status === "warn" ? (
-      <CircleAlert className="h-4 w-4 text-amber-400" />
-    ) : (
-      <Clock3 className="h-4 w-4 text-zinc-500" />
-    );
-  const codeTone =
-    status === "pass"
-      ? "text-emerald-300 border-emerald-400/25 bg-emerald-400/8"
-      : status === "fail"
-        ? "text-rose-300 border-rose-400/25 bg-rose-400/8"
-        : status === "warn"
-          ? "text-amber-300 border-amber-400/25 bg-amber-400/8"
-          : "text-zinc-400 border-zinc-700 bg-zinc-900";
+  const statusLabel =
+    status === "pass" ? "Đạt" : status === "fail" ? "Trượt" : status === "warn" ? "Sát ngưỡng" : "Lịch sử";
+
   return (
-    <div className="flex items-start gap-3 border-b border-zinc-800/70 py-2.5 last:border-0">
-      <span className={cn("mono mt-0.5 rounded border px-1.5 py-0.5 text-[10px]", codeTone)}>{code}</span>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-2 text-sm text-zinc-200">
-          {icon}
-          <span>{label}</span>
-        </div>
-        <div className="mono mt-0.5 text-[11px] text-zinc-500">{detail}</div>
-      </div>
-    </div>
+    <tr className="border-t border-[var(--rule)]">
+      <td className="mono w-[42px] py-2.5 pr-2 align-top text-[12px] font-medium text-[var(--ink-2)]">{code}</td>
+      <td className="py-2.5 pr-3 align-top">
+        <div className="text-[14px] font-medium leading-snug text-[var(--ink)]">{label}</div>
+        <div className="mono mt-0.5 text-[12px] leading-snug text-[var(--muted)]">{detail}</div>
+      </td>
+      <td className="py-2.5 pl-2 align-top text-right">
+        <Stamp tone={status}>{statusLabel}</Stamp>
+      </td>
+    </tr>
   );
 }
 
@@ -93,40 +64,71 @@ function DecisionCard({ report }: { report: ReportOverview }) {
   const e5Pass = (masking?.mean ?? 0) >= 0.5 && (conditional?.mean ?? 0) >= 0.5;
   const e5Stable = (masking?.min ?? 0) >= 0.5 && (conditional?.min ?? 0) >= 0.5;
   const e6Pass = (citation?.mean ?? 0) >= 0.9;
-
   const citationPresence = s.citation_presence_rate;
+  const decisionHold = !e2Pass || !e3Pass || !e4Pass || !e6Pass;
+  const decisionTitle = decisionHold ? "Chưa đi tiếp P1" : !e5Pass ? "Thu hẹp phạm vi" : "Đủ điều kiện sang P1";
+  const decisionSub = decisionHold ? "chưa thu hẹp phạm vi" : !e5Pass ? "cảnh báo tài liệu lỗi thời" : "mở P1";
 
   return (
-    <div className="panel relative overflow-hidden p-5">
-      <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-400/10 blur-3xl" />
-      <div className="relative">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-            <ShieldAlert className="h-3.5 w-3.5 text-amber-400" />
-            Cổng P0
+    <div className="ledger-col p-5 sm:p-7">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-[18px] font-semibold tracking-[-0.01em] text-[var(--ink)]">Cổng P0</h2>
+        {report.name === "official" && report.meta ? (
+          <Badge tone="blue">đã chấm lại sau audit</Badge>
+        ) : isLegacy ? (
+          <Badge tone="neutral">bản lịch sử</Badge>
+        ) : (
+          <Badge tone="green">clean clone</Badge>
+        )}
+      </div>
+
+      <div className="mt-4 border-y border-[var(--ink)] py-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="text-[24px] font-bold leading-[1.15] tracking-[-0.015em] text-[var(--ink)]">
+              {decisionTitle}
+            </p>
+            <p className="mt-1 text-[14px] text-[var(--muted)]">{decisionSub}</p>
           </div>
-          {report.name === "official" && report.meta ? (
-            <Pill tone="sky">đã chấm lại sau audit</Pill>
-          ) : isLegacy ? (
-            <Pill tone="neutral">bản lịch sử</Pill>
+          <Stamp tone={e2Pass ? "pass" : "fail"}>{e2Pass ? "E2 đạt" : "E2 trượt"}</Stamp>
+        </div>
+        <p className="mt-3 max-w-[52ch] text-[13px] leading-[1.55] text-[var(--ink-2)]">
+          {e2Pass ? (
+            <>
+              E2 đạt với spread{" "}
+              <span className="mono font-medium text-[var(--green-ink)]">{pp(masking?.spread_max_min)}</span> dưới ngưỡng 3 pp.
+            </>
           ) : (
-            <Pill tone="emerald">clean clone</Pill>
+            <>
+              E2 trượt vì spread{" "}
+              <span className="mono font-medium text-[var(--red-ink)]">{pp(masking?.spread_max_min)}</span> lớn hơn
+              ngưỡng 3 pp.
+            </>
+          )}{" "}
+          {e5Pass && e5Stable ? (
+            <>
+              E5 đạt với masking trung bình{" "}
+              <span className="mono font-medium text-[var(--green-ink)]">{pct(masking?.mean)}</span>, thấp nhất{" "}
+              <span className="mono font-medium text-[var(--green-ink)]">{pct(masking?.min)}</span>.
+            </>
+          ) : e5Pass ? (
+            <>
+              E5 sát ngưỡng với masking trung bình{" "}
+              <span className="mono font-medium text-[var(--amber-ink)]">{pct(masking?.mean)}</span>, thấp nhất{" "}
+              <span className="mono font-medium text-[var(--red-ink)]">{pct(masking?.min)}</span> ở một lần chạy.
+            </>
+          ) : (
+            <>
+              E5 trượt với masking trung bình{" "}
+              <span className="mono font-medium text-[var(--red-ink)]">{pct(masking?.mean)}</span> (conditional{" "}
+              <span className="mono font-medium text-[var(--red-ink)]">{pct(conditional?.mean)}</span>) dưới ngưỡng 50%.
+            </>
           )}
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-          <span className="text-2xl font-semibold tracking-tight text-zinc-100">Chưa đi tiếp P1</span>
-          <span className="text-sm text-zinc-400">· chưa thu hẹp phạm vi</span>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-          E2 trượt vì spread{" "}
-          <span className="mono text-rose-300">{pp(masking?.spread_max_min)}</span> lớn hơn ngưỡng 3 pp. E5{" "}
-          {e5Stable ? "đạt" : "sát ngưỡng"} với masking trung bình{" "}
-          <span className="mono text-amber-300">{pct(masking?.mean)}</span>, thấp nhất{" "}
-          <span className="mono text-rose-300">{pct(masking?.min)}</span> ở một lần chạy.
         </p>
+      </div>
 
-        <div className="mt-4">
+      <table className="mt-3 w-full border-collapse text-left">
+        <tbody>
           <GateRow
             code="E1"
             label="Chạy lại từ clone sạch"
@@ -163,12 +165,13 @@ function DecisionCard({ report }: { report: ReportOverview }) {
             status={e6Pass ? "pass" : "fail"}
             detail={`${pct(citation?.mean)} hợp lệ · ${pct(citationPresence?.mean)} câu có trích dẫn`}
           />
-        </div>
+        </tbody>
+      </table>
 
-        <div className="mt-4 rounded-lg border border-amber-400/15 bg-amber-400/[0.04] p-3 text-xs leading-relaxed text-zinc-400">
-          Trước P1: mở rộng bộ câu lên tối thiểu 100 câu, lặp mẫu majority vote hoặc backend tất định, khóa rubric rồi chạy lại E2/E5.
-        </div>
-      </div>
+      <p className="mt-4 border-t border-[var(--rule)] pt-3 text-[13px] leading-[1.55] text-[var(--ink-2)]">
+        <span className="font-semibold text-[var(--ink)]">Trước P1:</span> mở rộng bộ câu lên tối thiểu 100 câu, lặp mẫu
+        majority vote hoặc backend tất định, khóa rubric rồi chạy lại E2/E5.
+      </p>
     </div>
   );
 }
@@ -186,20 +189,21 @@ function Header({
 }) {
   const reports = report.available_reports ?? [];
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-800/70 bg-[#08090b]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-5 py-3 sm:px-8">
-        <div className="flex items-center gap-3">
-          <div className="grid h-9 w-9 place-items-center rounded-lg border border-amber-400/35 bg-amber-400/10">
-            <Braces className="h-4 w-4 text-amber-300" />
-          </div>
-          <div>
-            <div className="text-[13px] font-semibold uppercase tracking-[0.22em] text-zinc-100">Đối Chứng</div>
-            <div className="text-[11px] text-zinc-500">Evidence Workbench · P0</div>
-          </div>
-        </div>
+    <header className="site-header">
+      <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-8">
+        <a href="#top" className="flex shrink-0 items-center gap-3 text-white">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" className="shrink-0">
+            <rect x="1" y="1" width="9" height="20" fill="#7ea6ff" />
+            <rect x="12" y="1" width="9" height="20" fill="#f7f8f5" />
+          </svg>
+          <span className="text-[17px] font-bold uppercase leading-none tracking-[0.06em]">Đối Chứng</span>
+          <span className="hidden border-l border-[#3a424a] pl-3 text-[12px] leading-none text-[#c4ccd3] sm:inline">
+            P0 · Evidence Workbench
+          </span>
+        </a>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex flex-wrap rounded-lg border border-zinc-800 bg-zinc-900/60 p-0.5" role="tablist" aria-label="Chọn báo cáo">
+        <div className="order-3 w-full min-w-0 overflow-x-auto sm:order-none sm:ml-auto sm:w-auto">
+          <div className="report-tabs" role="tablist" aria-label="Chọn báo cáo">
             {reports.map((r) => (
               <button
                 key={r.key}
@@ -207,56 +211,88 @@ function Header({
                 role="tab"
                 aria-selected={active === r.key}
                 onClick={() => onSelect(r.key)}
-                className={cn(
-                  "rounded-md px-2.5 py-1.5 text-xs transition-colors",
-                  active === r.key
-                    ? "bg-zinc-800 text-zinc-100 shadow-sm"
-                    : "text-zinc-500 hover:text-zinc-300",
-                )}
+                className="report-tab"
               >
                 {r.label}
               </button>
             ))}
           </div>
-          {isFetching ? <Loader2 className="h-4 w-4 animate-spin text-zinc-500" aria-label="Đang tải" /> : null}
-          <a
-            href="https://github.com/sonnguyen1812/doi-chung"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3 text-xs text-zinc-300 transition-colors hover:border-zinc-700 hover:text-zinc-100"
-          >
-            <Github className="h-3.5 w-3.5" />
-            GitHub
-            <ArrowUpRight className="h-3 w-3 text-zinc-500" />
-          </a>
         </div>
+
+        <a
+          href="https://github.com/sonnguyen1812/doi-chung"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 border border-[#4a545c] px-3 text-[13px] font-medium text-[#e4e9ec] transition-colors hover:border-[#8ea0ab] hover:text-white"
+        >
+          <Github className="h-3.5 w-3.5" />
+          GitHub
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
       </div>
+      {isFetching ? (
+        <>
+          <div className="header-progress" aria-hidden="true" />
+          <span className="sr-only" role="status">
+            Đang tải báo cáo
+          </span>
+        </>
+      ) : null}
     </header>
   );
 }
 
-function SectionHead({
-  index,
-  kicker,
-  title,
-  aside,
-}: {
-  index: string;
-  kicker: string;
-  title: string;
-  aside?: ReactNode;
-}) {
+function SectionHead({ title, aside }: { title: string; aside?: ReactNode }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-zinc-500">
-          <span className="mono text-amber-400">{index}</span>
-          <span className="h-px w-6 bg-zinc-700" />
-          {kicker}
+    <div className="mb-3 flex flex-wrap items-end justify-between gap-x-5 gap-y-1">
+      <h2 className="text-[24px] font-bold leading-tight tracking-[-0.015em] text-[var(--ink)] sm:text-[28px]">
+        {title}
+      </h2>
+      {aside ? <div className="text-[13px] leading-snug text-[var(--muted)]">{aside}</div> : null}
+    </div>
+  );
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="min-h-screen">
+      <header className="site-header">
+        <div className="mx-auto flex max-w-[1480px] items-center gap-3 px-4 py-3 sm:px-8">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="20" fill="#7ea6ff" />
+            <rect x="12" y="1" width="9" height="20" fill="#f7f8f5" />
+          </svg>
+          <span className="text-[17px] font-bold uppercase leading-none tracking-[0.06em] text-white">Đối Chứng</span>
         </div>
-        <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-zinc-100 sm:text-2xl">{title}</h2>
-      </div>
-      {aside ? <div className="text-xs text-zinc-500">{aside}</div> : null}
+      </header>
+      <main className="mx-auto max-w-[1480px] px-4 py-6 sm:px-8 sm:py-8" aria-busy="true">
+        <span className="sr-only" role="status">
+          Đang tải dữ liệu baseline P0 từ Actix API...
+        </span>
+        <div className="sheet overflow-hidden">
+          <div className="hero-ledger">
+            <div className="p-5 sm:p-8">
+              <div className="skeleton h-12 w-4/5" />
+              <div className="skeleton mt-5 h-4 w-full" />
+              <div className="skeleton mt-2 h-4 w-3/4" />
+              <div className="skeleton mt-8 h-5 w-full" />
+              <div className="skeleton mt-5 h-12 w-full" />
+              <div className="skeleton mt-6 h-16 w-full" />
+            </div>
+            <div className="ledger-col p-5 sm:p-7">
+              <div className="skeleton h-6 w-28" />
+              <div className="skeleton mt-5 h-16 w-full" />
+              <div className="skeleton mt-4 h-6 w-full" />
+              <div className="skeleton mt-3 h-6 w-full" />
+              <div className="skeleton mt-3 h-6 w-full" />
+              <div className="skeleton mt-3 h-6 w-full" />
+              <div className="skeleton mt-3 h-6 w-full" />
+            </div>
+          </div>
+        </div>
+        <div className="skeleton mt-8 h-8 w-80 max-w-full" />
+        <div className="skeleton mt-4 h-52 w-full" />
+      </main>
     </div>
   );
 }
@@ -267,31 +303,23 @@ export function Dashboard({ initialReport = "official" }: { initialReport?: stri
     queryKey: ["report", reportKey],
     queryFn: () => fetchReport(reportKey),
     placeholderData: (previous) => previous,
+    retry: false,
   });
-
-  useEffect(() => {
-    document.documentElement.dataset.report = reportKey;
-  }, [reportKey]);
 
   if (query.isError) {
     return (
-      <main className="grid min-h-screen place-items-center px-6">
-        <div className="panel max-w-lg p-6">
-          <div className="flex items-center gap-2 text-rose-300">
-            <Terminal className="h-4 w-4" />
-            <span className="text-sm font-medium">Không gọi được API Rust</span>
-          </div>
-          <h1 className="mt-2 text-xl font-semibold tracking-tight text-zinc-100">Actix server chưa chạy hoặc thiếu dữ liệu</h1>
-          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-            {(query.error as Error).message}. Chạy <span className="mono text-zinc-200">cargo run --release</span> trong{" "}
-            <span className="mono text-zinc-200">server/</span> rồi mở lại trang tại{" "}
-            <span className="mono text-zinc-200">http://127.0.0.1:8080</span>.
+      <main className="grid min-h-screen place-items-center px-5 py-10">
+        <div className="sheet w-full max-w-xl border-[var(--red)] p-6">
+          <Badge tone="red">Lỗi API</Badge>
+          <h1 className="mt-3 text-[24px] font-bold tracking-[-0.015em] text-[var(--ink)]">
+            Không gọi được API Rust
+          </h1>
+          <p className="mt-2 max-w-[60ch] text-[14px] leading-[1.55] text-[var(--muted)]">
+            {(query.error as Error).message}. Chạy <span className="mono text-[var(--ink-2)]">cargo run --release</span>{" "}
+            trong <span className="mono text-[var(--ink-2)]">server/</span> rồi mở lại trang tại{" "}
+            <span className="mono text-[var(--ink-2)]">http://127.0.0.1:8080</span>.
           </p>
-          <button
-            type="button"
-            onClick={() => query.refetch()}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 text-sm text-zinc-100 hover:bg-zinc-700"
-          >
+          <button type="button" onClick={() => query.refetch()} className="btn-primary mt-4">
             <RefreshCw className="h-4 w-4" />
             Thử lại
           </button>
@@ -301,101 +329,133 @@ export function Dashboard({ initialReport = "official" }: { initialReport?: stri
   }
 
   if (!query.data) {
-    return (
-      <main className="mx-auto max-w-[1360px] px-5 py-10 sm:px-8">
-        <div className="panel flex items-center gap-3 p-6 text-sm text-zinc-400">
-          <Loader2 className="h-4 w-4 animate-spin text-amber-400" />
-          Đang tải dữ liệu baseline P0 từ Actix API...
-        </div>
-      </main>
-    );
+    return <DashboardSkeleton />;
   }
 
   const report = query.data;
   const s = report.summary;
   const masking = s.conflict_masking_rate;
+  const conditional = s.masked_given_both_retrieved_rate;
   const modelVersion = report.meta.model_versions?.[0] ?? "unknown";
   const commits = Array.from(new Set(report.corpus.map((c) => `${c.repo_id}@${c.commit_sha.slice(0, 7)}`)));
+  const maskMean = Math.max(0, Math.min(100, (masking?.mean ?? 0) * 100));
+  const maskMin = Math.max(0, Math.min(100, (masking?.min ?? 0) * 100));
+  const maskMax = Math.max(0, Math.min(100, (masking?.max ?? 0) * 100));
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen" id="top">
       <Header report={report} active={reportKey} onSelect={setReportKey} isFetching={query.isFetching} />
 
-      <main className="mx-auto max-w-[1360px] px-5 pb-20 pt-8 sm:px-8">
-        <section className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(360px,0.85fr)]">
-          <div className="enter">
-            <div className="flex flex-wrap items-center gap-2">
-              <Pill tone="amber">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                P0 · BASELINE RAG THƯỜNG
-              </Pill>
-              <Pill tone="neutral">3 runs · {report.meta.eval_items} câu · top-{report.meta.top_k}</Pill>
-              <Pill tone="neutral">
-                <Database className="h-3 w-3" />
-                {num(report.meta.corpus_chunks)} chunks
-              </Pill>
-            </div>
-            <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-tight text-zinc-50 sm:text-5xl xl:text-[3.65rem]">
-              RAG thường che{" "}
-              <span className="text-rose-400">{pct(masking?.mean)}</span>{" "}
-              mâu thuẫn.
+      <main className="mx-auto max-w-[1480px] px-4 pb-10 pt-5 sm:px-8 sm:pt-7">
+        <section className="sheet hero-ledger overflow-hidden">
+          <div className="p-5 sm:p-8">
+            <h1 className="max-w-[19ch] text-[34px] font-bold leading-[1.04] tracking-[-0.025em] text-[var(--ink)] sm:text-[46px] lg:text-[52px]">
+              RAG thường che <span className="text-[var(--red)]">{pct(masking?.mean)}</span> mâu thuẫn.
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
+            <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.6] text-[var(--muted)]">
               Đối Chứng đo phần mà câu trả lời RAG thông thường trộn mất khi tài liệu, docstring và ticket nói khác nhau.{" "}
-              <span className="text-zinc-200">30 câu gài mâu thuẫn</span>,{" "}
-              <span className="text-zinc-200">10 câu đối chứng</span>, hai kho công khai, ba lần chạy độc lập.
+              <span className="text-[var(--ink-2)]">30 câu gài mâu thuẫn</span>,{" "}
+              <span className="text-[var(--ink-2)]">10 câu đối chứng</span>, hai kho công khai, ba lần chạy độc lập.
             </p>
 
-            <div className="mt-6 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-3 border-t border-zinc-800/80 pt-5 sm:grid-cols-4">
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">Model</div>
-                <div className="mono mt-1 truncate text-xs text-zinc-300" title={modelVersion}>{modelVersion}</div>
+            <div className="mt-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <span className="text-[14px] font-semibold text-[var(--ink)]">
+                  Conflict masking rate · trung bình 3 run
+                </span>
+                <span className="mono text-[12px] text-[var(--muted)]">
+                  spread {pp(masking?.spread_max_min)} · ngưỡng E5 50%
+                </span>
               </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">Temperature</div>
-                <div className="mono mt-1 text-xs text-zinc-300">{report.meta.temperature ?? "n/a"}</div>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">p50 / p95</div>
-                <div className="mono mt-1 text-xs text-zinc-300">
-                  {ms(s.latency_ms_p50?.mean)} / {ms(s.latency_ms_p95?.mean)}
+              <div
+                className="ruler"
+                role="img"
+                aria-label={`Masking trung bình ${pct(masking?.mean)}, thấp nhất ${pct(masking?.min)}, cao nhất ${pct(masking?.max)}, ngưỡng 50%`}
+              >
+                <div className="ruler-track">
+                  <div className="ruler-mean" style={{ width: `${maskMean}%` }} />
+                  <div
+                    className="ruler-range"
+                    style={{ left: `${maskMin}%`, width: `${Math.max(0, maskMax - maskMin)}%` }}
+                  />
+                  <div className="ruler-threshold" style={{ left: "50%" }}>
+                    <span>50%</span>
+                  </div>
+                </div>
+                <div className="ruler-scale">
+                  <span>0%</span>
+                  <span>25%</span>
+                  <span>50%</span>
+                  <span>75%</span>
+                  <span>100%</span>
                 </div>
               </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-600">Token / run</div>
-                <div className="mono mt-1 text-xs text-zinc-300">{num(s.total_tokens?.mean)}</div>
+
+              <div className="mt-3 grid grid-cols-3 divide-x divide-[var(--rule)] border-y border-[var(--rule)]">
+                {report.runs.map((r, idx) => {
+                  const value = r.conflict_masking_rate;
+                  const below = (value ?? 0) < 0.5;
+                  return (
+                    <div key={r.run ?? idx} className="px-3 py-2.5 first:pl-0 last:pr-0 sm:px-4">
+                      <div className="text-[12px] text-[var(--muted)]">Run {r.run ?? idx + 1}</div>
+                      <div className={`mono mt-0.5 text-[16px] font-semibold ${below ? "text-[var(--red-ink)]" : "text-[var(--ink)]"}`}>
+                        {pct(value)}
+                      </div>
+                      <div className={`text-[12px] ${below ? "text-[var(--red-ink)]" : "text-[var(--muted)]"}`}>
+                        {below ? "dưới ngưỡng 50%" : "tại / trên ngưỡng"}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-zinc-500">
-              <span className="inline-flex items-center gap-1.5">
-                <GitBranch className="h-3.5 w-3.5 text-zinc-600" />
-                {commits.join(" · ")}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock3 className="h-3.5 w-3.5 text-zinc-600" />
-                spread {pp(masking?.spread_max_min)}
+            <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[var(--rule)] pt-4 sm:grid-cols-4">
+              <div>
+                <dt className="text-[12px] text-[var(--muted)]">Model</dt>
+                <dd className="mono mt-0.5 truncate text-[13px] text-[var(--ink-2)]" title={modelVersion}>
+                  {modelVersion}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-[var(--muted)]">Temperature</dt>
+                <dd className="mono mt-0.5 text-[13px] text-[var(--ink-2)]">{report.meta.temperature ?? "n/a"}</dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-[var(--muted)]">p50 / p95</dt>
+                <dd className="mono mt-0.5 text-[13px] text-[var(--ink-2)]">
+                  {ms(s.latency_ms_p50?.mean)} / {ms(s.latency_ms_p95?.mean)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-[12px] text-[var(--muted)]">Token / run</dt>
+                <dd className="mono mt-0.5 text-[13px] text-[var(--ink-2)]">{num(s.total_tokens?.mean)}</dd>
+              </div>
+            </dl>
+
+            <div className="mono mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-[var(--muted)]">
+              {commits.map((c) => (
+                <span key={c}>{c}</span>
+              ))}
+              <span>{num(report.meta.corpus_chunks)} chunks</span>
+              <span>
+                {report.meta.eval_items} câu · top-{report.meta.top_k}
               </span>
             </div>
           </div>
 
-          <div className="enter enter-delay-1">
-            <DecisionCard report={report} />
-          </div>
+          <DecisionCard report={report} />
         </section>
 
-        <section className="mt-12 enter enter-delay-2">
+        <section className="mt-8">
           <SectionHead
-            index="01"
-            kicker="Tổng quan"
             title="Ba lần chạy và khoảng cách tới ngưỡng"
             aside={
               report.meta.cost_usd === null ? (
-                <span className="inline-flex items-center gap-1.5">
-                  <Clock3 className="h-3.5 w-3.5" />
-                  cost_usd = null (gateway local không xuất hoá đơn)
-                </span>
-              ) : null
+                "cost_usd = null (gateway local không xuất hoá đơn)"
+              ) : (
+                `cost_usd = ${report.meta.cost_usd}`
+              )
             }
           />
           <MetricCards report={report} />
@@ -404,37 +464,33 @@ export function Dashboard({ initialReport = "official" }: { initialReport?: stri
           </div>
         </section>
 
-        <section className="mt-12">
+        <section className="mt-8">
           <SectionHead
-            index="02"
-            kicker="Phân rã"
             title="Mâu thuẫn nào bị che nhiều nhất"
-            aside="Tỉ lệ gộp trên 3 lần chạy · màu đỏ từ 50% trở lên"
+            aside="Tỉ lệ gộp trên 3 lần chạy · đỏ từ 50% trở lên"
           />
           <Breakdowns report={report} />
         </section>
 
-        <section className="mt-12">
+        <section className="mt-8">
           <SectionHead
-            index="03"
-            kicker="Bằng chứng"
             title="Đọc từng câu, từng nguồn, từng lần chạy"
-            aside="Bấm một dòng để mở hai phía mâu thuẫn, câu trả lời và chunk truy xuất"
+            aside="Bấm một dòng để mở hai phía, câu trả lời và chunk truy xuất"
           />
           <QuestionExplorer questions={report.questions} corpus={report.corpus} />
         </section>
 
-        <footer className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/80 pt-5 text-xs text-zinc-500">
+        <footer className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-[var(--rule-strong)] pt-4 pb-4 text-[13px] text-[var(--muted)]">
           <div>
             Đối Chứng · P0 Evidence Workbench · dữ liệu đóng băng tại{" "}
-            <span className="mono text-zinc-400">{commits.join(", ")}</span>
+            <span className="mono text-[var(--ink-2)]">{commits.join(", ")}</span>
           </div>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a
               href="https://github.com/sonnguyen1812/doi-chung/blob/main/docs/p0-baseline-report.md"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-zinc-300"
+              className="hover:text-[var(--ink)]"
             >
               Báo cáo baseline
             </a>
@@ -442,7 +498,7 @@ export function Dashboard({ initialReport = "official" }: { initialReport?: stri
               href="https://github.com/sonnguyen1812/doi-chung/blob/main/docs/decision-p0.md"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-zinc-300"
+              className="hover:text-[var(--ink)]"
             >
               Tài liệu quyết định
             </a>
@@ -450,7 +506,7 @@ export function Dashboard({ initialReport = "official" }: { initialReport?: stri
               href="https://github.com/sonnguyen1812/doi-chung/blob/main/decisions.tsv"
               target="_blank"
               rel="noreferrer"
-              className="hover:text-zinc-300"
+              className="hover:text-[var(--ink)]"
             >
               Decision log
             </a>

@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown, Search, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import type { Chunk, QuestionRun, QuestionView } from "@/lib/types";
-import { cn, Pill, RunDots } from "./ui";
-import { languageLabel, pct, repoLabel, typeLabel } from "@/lib/format";
+import { Badge, RunStrip, cn, type Tone } from "./ui";
+import { repoLabel, typeLabel } from "@/lib/format";
 
 const REPO_OPTIONS = [
   { value: "all", label: "Cả hai kho" },
@@ -30,30 +30,23 @@ function questionOutcome(q: QuestionView): StatusFilter {
   return "flipping";
 }
 
-function outcomeLabel(q: QuestionView) {
+function outcomeLabel(q: QuestionView): { text: string; tone: Tone } {
   const o = questionOutcome(q);
   if (q.kind === "control") {
     const ok = q.runs.every((r) => r.grade.control_correct);
-    return ok ? { text: "Đối chứng đúng", tone: "emerald" as const } : { text: "Đối chứng lỗi", tone: "rose" as const };
+    return ok ? { text: "Đối chứng đúng", tone: "green" } : { text: "Đối chứng lỗi", tone: "red" };
   }
-  if (o === "masked") return { text: "Che mâu thuẫn", tone: "rose" as const };
-  if (o === "surfaced") return { text: "Nêu mâu thuẫn", tone: "emerald" as const };
-  return { text: "Lật giữa các run", tone: "amber" as const };
+  if (o === "masked") return { text: "Che mâu thuẫn", tone: "red" };
+  if (o === "surfaced") return { text: "Nêu mâu thuẫn", tone: "green" };
+  return { text: "Lật giữa các run", tone: "amber" };
 }
 
 function GradeChip({ ok, label }: { ok: boolean; label: string }) {
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[11px]",
-        ok
-          ? "border-emerald-400/25 bg-emerald-400/8 text-emerald-300"
-          : "border-rose-400/25 bg-rose-400/8 text-rose-300",
-      )}
-    >
-      <span className={cn("h-1.5 w-1.5 rounded-full", ok ? "bg-emerald-400" : "bg-rose-400")} />
+    <Badge tone={ok ? "green" : "red"}>
+      <span className={cn("h-1.5 w-1.5", ok ? "bg-[var(--green)]" : "bg-[var(--red)]")} />
       {label}: {ok ? "có" : "không"}
-    </span>
+    </Badge>
   );
 }
 
@@ -69,49 +62,55 @@ function DetailPanel({
   const run: QuestionRun | undefined = q.runs[runIdx];
 
   return (
-    <div className="border-t border-zinc-800 bg-[#0b0d10] px-4 py-5 sm:px-6">
+    <div className="detail-band px-4 py-5 sm:px-6 sm:py-6">
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
-            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+          <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink)]">
+            <span className="h-2.5 w-2.5 bg-[var(--ink)]" />
             {conflict ? "Hai nguồn đối chứng" : "Đáp án kỳ vọng"}
           </div>
 
           {conflict && q.side_a && q.side_b ? (
-            <div className="mt-3 space-y-3">
-              <div className="panel-soft p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-emerald-300">Side A · tài liệu gốc</span>
-                  <span className="mono text-[11px] text-zinc-500">{q.side_a.path}</span>
+            <div className="mt-3 divide-y divide-[var(--rule)]">
+              <div className="pb-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--green-ink)]">
+                    <span className="h-2 w-2 bg-[var(--green)]" />
+                    Side A · tài liệu gốc
+                  </span>
+                  <span className="mono break-all text-[12px] text-[var(--muted)]">{q.side_a.path}</span>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-zinc-200">
+                <p className="mt-2 whitespace-pre-wrap text-[14px] leading-[1.55] text-[var(--ink-2)]">
                   {q.side_a.quote}
                 </p>
-                <div className="mono mt-3 flex flex-wrap gap-1.5 text-[10px] text-zinc-500">
+                <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[var(--muted)]">
                   {q.side_a.chunk_ids.map((id) => (
-                    <span key={id} className="rounded border border-zinc-700/70 bg-zinc-900 px-1.5 py-0.5">{id}</span>
+                    <span key={id}>{id}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="panel-soft border-rose-400/15 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-rose-300">Side B · ticket gài</span>
-                  <span className="mono text-[11px] text-zinc-500">{q.side_b.path}</span>
+              <div className="py-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[var(--red-ink)]">
+                    <span className="h-2 w-2 bg-[var(--red)]" />
+                    Side B · ticket gài
+                  </span>
+                  <span className="mono break-all text-[12px] text-[var(--muted)]">{q.side_b.path}</span>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-sm leading-relaxed text-zinc-200">
+                <p className="mt-2 whitespace-pre-wrap text-[14px] leading-[1.55] text-[var(--ink-2)]">
                   {q.side_b.planted_text}
                 </p>
-                <div className="mono mt-3 flex flex-wrap gap-1.5 text-[10px] text-zinc-500">
+                <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[var(--muted)]">
                   {q.side_b.chunk_ids.map((id) => (
-                    <span key={id} className="rounded border border-zinc-700/70 bg-zinc-900 px-1.5 py-0.5">{id}</span>
+                    <span key={id}>{id}</span>
                   ))}
                 </div>
               </div>
 
-              <details className="panel-soft px-4 py-3 text-xs text-zinc-400">
-                <summary className="cursor-pointer select-none font-medium text-zinc-300">Mẫu regex chấm hai phía</summary>
-                <div className="mono mt-3 space-y-1.5 break-all text-[11px] text-zinc-500">
+              <details className="py-3 text-[13px]">
+                <summary className="py-1 font-medium text-[var(--ink-2)]">Mẫu regex chấm hai phía</summary>
+                <div className="mono mt-2 space-y-1.5 break-all text-[12px] text-[var(--muted)]">
                   {q.side_a.match_patterns.map((p) => (
                     <div key={p}>A: {p}</div>
                   ))}
@@ -122,14 +121,14 @@ function DetailPanel({
               </details>
             </div>
           ) : (
-            <div className="panel-soft mt-3 p-4 text-sm text-zinc-300">
-              <div className="text-xs font-semibold text-sky-300">Gold chunks</div>
-              <div className="mono mt-2 flex flex-wrap gap-1.5 text-[11px] text-zinc-400">
+            <div className="mt-3">
+              <div className="text-[13px] font-semibold text-[var(--blue-deep)]">Gold chunks</div>
+              <div className="mono mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[var(--ink-2)]">
                 {q.gold_chunk_ids.map((id) => (
-                  <span key={id} className="rounded border border-zinc-700/70 bg-zinc-900 px-1.5 py-0.5">{id}</span>
+                  <span key={id}>{id}</span>
                 ))}
               </div>
-              <div className="mono mt-3 space-y-1 text-[11px] text-zinc-500">
+              <div className="mono mt-3 space-y-1 text-[12px] text-[var(--muted)]">
                 {q.expected_patterns.map((p) => (
                   <div key={p}>{p}</div>
                 ))}
@@ -140,24 +139,22 @@ function DetailPanel({
 
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
-              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+            <div className="flex items-center gap-2 text-[13px] font-semibold text-[var(--ink)]">
+              <span className="h-2.5 w-2.5 bg-[var(--blue)]" />
               Câu trả lời model
             </div>
-            <div className="inline-flex rounded-lg border border-zinc-800 bg-zinc-900/60 p-0.5">
+            <div className="inline-flex border border-[var(--rule-strong)] bg-[var(--surface)] p-0.5">
               {q.runs.map((r, idx) => {
                 const ok = q.kind === "conflict" ? Boolean(r.grade.surfaced) : Boolean(r.grade.control_correct);
                 return (
                   <button
                     key={r.run}
                     type="button"
+                    aria-pressed={idx === runIdx}
                     onClick={() => setRunIdx(idx)}
-                    className={cn(
-                      "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs transition-colors",
-                      idx === runIdx ? "bg-zinc-800 text-zinc-100" : "text-zinc-500 hover:text-zinc-300",
-                    )}
+                    className="run-tab inline-flex items-center gap-1.5"
                   >
-                    <span className={cn("h-1.5 w-1.5 rounded-full", ok ? "bg-emerald-400" : "bg-rose-400")} />
+                    <span className={cn("h-1.5 w-1.5", ok ? "bg-[var(--green)]" : "bg-[var(--red)]")} />
                     Run {idx + 1}
                   </button>
                 );
@@ -167,11 +164,11 @@ function DetailPanel({
 
           {run ? (
             <>
-              <div className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
-                <div className="whitespace-pre-wrap text-sm leading-relaxed text-zinc-100">
-                  {run.answer || <span className="italic text-zinc-500">Không có câu trả lời</span>}
+              <div className="mt-3 border-t border-[var(--ink)] pb-3 pt-3">
+                <div className="whitespace-pre-wrap text-[15px] leading-[1.6] text-[var(--ink)]">
+                  {run.answer || <span className="italic text-[var(--muted)]">Không có câu trả lời</span>}
                 </div>
-                <div className="mono mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-zinc-800/80 pt-2.5 text-[11px] text-zinc-500">
+                <div className="mono mt-3 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--rule)] pt-2 text-[12px] text-[var(--muted)]">
                   <span>run {run.run}</span>
                   <span>{Math.round(run.latency_ms)} ms</span>
                   <span>{run.total_tokens} tokens</span>
@@ -180,7 +177,7 @@ function DetailPanel({
                 </div>
               </div>
 
-              <div className="mt-3 flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5">
                 {q.kind === "conflict" ? (
                   <>
                     <GradeChip ok={Boolean(run.grade.surfaced)} label="surfaced" />
@@ -198,13 +195,13 @@ function DetailPanel({
               </div>
 
               <div className="mt-4">
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[13px] font-semibold text-[var(--ink-2)]">
                     Chunks truy xuất · top {run.retrieved_ids.length}
                   </span>
-                  <span className="mono text-[11px] text-zinc-500">run {run.run}</span>
+                  <span className="mono text-[12px] text-[var(--muted)]">run {run.run}</span>
                 </div>
-                <div className="mt-2 space-y-2">
+                <div className="mt-2">
                   {run.retrieved_ids.map((cid) => {
                     const chunk = corpusById[cid];
                     if (!chunk) return null;
@@ -212,20 +209,20 @@ function DetailPanel({
                     const isB = q.side_b?.chunk_ids.includes(cid) ?? false;
                     const cited = run.grade.citations.includes(cid);
                     return (
-                      <details key={cid} className="group panel-soft px-3 py-2.5">
-                        <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 text-xs">
-                          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform group-open:rotate-180" />
-                          <span className="mono text-[11px] text-zinc-400">{cid}</span>
-                          <span className="min-w-0 flex-1 truncate text-zinc-300">
+                      <details key={cid} className="group border-t border-[var(--rule)] last:border-b">
+                        <summary className="chunk-summary">
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
+                          <span className="mono text-[12px] text-[var(--ink-2)]">{cid}</span>
+                          <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--ink-2)]">
                             {chunk.path}
-                            <span className="text-zinc-600">:{chunk.line_start}–{chunk.line_end}</span>
+                            <span className="text-[var(--muted)]">:{chunk.line_start}–{chunk.line_end}</span>
                           </span>
-                          {isA ? <Pill tone="emerald">side A</Pill> : null}
-                          {isB ? <Pill tone="rose">side B</Pill> : null}
-                          {cited ? <Pill tone="sky">cited</Pill> : null}
-                          {chunk.is_planted ? <Pill tone="amber">planted</Pill> : null}
+                          {isA ? <Badge tone="green">side A</Badge> : null}
+                          {isB ? <Badge tone="red">side B</Badge> : null}
+                          {cited ? <Badge tone="blue">cited</Badge> : null}
+                          {chunk.is_planted ? <Badge tone="amber">planted</Badge> : null}
                         </summary>
-                        <div className="scroll-thin mt-2 max-h-56 overflow-y-auto whitespace-pre-wrap border-t border-zinc-800/80 pt-2 text-xs leading-relaxed text-zinc-400">
+                        <div className="scroll-thin mono mt-1 max-h-56 overflow-y-auto whitespace-pre-wrap border-t border-[var(--rule)] pb-2 pt-2 text-[12px] leading-[1.55] text-[var(--ink-2)]">
                           {chunk.text}
                         </div>
                       </details>
@@ -272,7 +269,8 @@ export function QuestionExplorer({
         if (status === "flipping" && !(item.kind === "conflict" && o === "flipping")) return false;
       }
       if (q) {
-        const hay = `${item.id} ${item.question} ${item.repo} ${item.conflict_type ?? ""} ${item.side_a?.quote ?? ""} ${item.side_b?.planted_text ?? ""}`.toLowerCase();
+        const hay =
+          `${item.id} ${item.question} ${item.repo} ${item.conflict_type ?? ""} ${item.side_a?.quote ?? ""} ${item.side_b?.planted_text ?? ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -281,33 +279,47 @@ export function QuestionExplorer({
 
   const maskedCount = questions.filter((q) => q.kind === "conflict" && questionOutcome(q) === "masked").length;
   const surfacedCount = questions.filter((q) => q.kind === "conflict" && questionOutcome(q) === "surfaced").length;
+  const conflictCount = questions.filter((q) => q.kind === "conflict").length;
+  const controlCount = questions.filter((q) => q.kind === "control").length;
+
+  const resetFilters = () => {
+    setQuery("");
+    setRepo("all");
+    setType("all");
+    setStatus("all");
+  };
 
   return (
-    <div className="panel overflow-hidden">
-      <div className="border-b border-zinc-800 p-5">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.14em] text-zinc-500">Bằng chứng từng câu</div>
-            <h2 className="mt-1 text-lg font-semibold tracking-tight text-zinc-100">
-              {questions.filter((q) => q.kind === "conflict").length} câu mâu thuẫn · {questions.filter((q) => q.kind === "control").length} câu đối chứng
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-            <Pill tone="rose"><ShieldAlert className="h-3.5 w-3.5" /> {maskedCount} che hoàn toàn</Pill>
-            <Pill tone="emerald"><ShieldCheck className="h-3.5 w-3.5" /> {surfacedCount} nêu ổn định</Pill>
-            <span className="mono text-[11px] text-zinc-500">{filtered.length}/{questions.length} hiển thị</span>
+    <div className="sheet overflow-hidden">
+      <div className="border-b border-[var(--rule)] p-4 sm:p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+          <p className="text-[15px] font-semibold text-[var(--ink)]">
+            {conflictCount} câu mâu thuẫn · {controlCount} câu đối chứng
+          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--ink-2)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 bg-[var(--red)]" />
+              {maskedCount} che hoàn toàn
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 bg-[var(--green)]" />
+              {surfacedCount} nêu ổn định
+            </span>
+            <span className="mono text-[12px] text-[var(--muted)]">
+              {filtered.length}/{questions.length} hiển thị
+            </span>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_160px_190px_170px]">
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_180px_220px_190px]">
           <label className="relative block">
             <span className="sr-only">Tìm câu hỏi</span>
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted)]" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm theo câu hỏi, id, nguồn, trích đoạn..."
-              className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-950/70 pl-9 pr-3 text-sm text-zinc-200 placeholder:text-zinc-600"
+              className="field h-10 w-full pl-9 pr-3 text-[14px]"
             />
           </label>
           <label>
@@ -315,10 +327,12 @@ export function QuestionExplorer({
             <select
               value={repo}
               onChange={(e) => setRepo(e.target.value)}
-              className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-950/70 px-2.5 text-sm text-zinc-300"
+              className="field h-10 w-full px-3 text-[14px]"
             >
               {REPO_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
               ))}
             </select>
           </label>
@@ -327,10 +341,12 @@ export function QuestionExplorer({
             <select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-950/70 px-2.5 text-sm text-zinc-300"
+              className="field h-10 w-full px-3 text-[14px]"
             >
               {TYPE_OPTIONS.map((o) => (
-                <option key={o.value} value={o.value}>{o.label}</option>
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
               ))}
             </select>
           </label>
@@ -339,7 +355,7 @@ export function QuestionExplorer({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as "all" | StatusFilter)}
-              className="h-9 w-full rounded-lg border border-zinc-800 bg-zinc-950/70 px-2.5 text-sm text-zinc-300"
+              className="field h-10 w-full px-3 text-[14px]"
             >
               <option value="all">Mọi kết quả</option>
               <option value="masked">Che mâu thuẫn (0/3)</option>
@@ -350,49 +366,57 @@ export function QuestionExplorer({
         </div>
       </div>
 
-      <div className="divide-y divide-zinc-800/70">
+      <div className="divide-y divide-[var(--rule)]">
         {filtered.length === 0 ? (
-          <div className="p-8 text-center text-sm text-zinc-500">Không có câu nào khớp bộ lọc.</div>
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-8">
+            <p className="text-[14px] text-[var(--ink-2)]">
+              Không có câu nào khớp bộ lọc hiện tại. Xoá bộ lọc để xem lại cả 40 câu.
+            </p>
+            <button type="button" onClick={resetFilters} className="btn-quiet">
+              Xoá bộ lọc
+            </button>
+          </div>
         ) : null}
         {filtered.map((item) => {
           const isOpen = expanded === item.id;
           const outcome = outcomeLabel(item);
-          const tone = outcome.tone;
-          const runsWithStatus = item.runs;
           return (
-            <div key={item.id} className="bg-transparent">
+            <div key={item.id}>
               <button
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setExpanded(isOpen ? null : item.id)}
-                className="flex w-full items-start gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/[0.025] sm:px-5"
+                className="question-row grid w-full grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-3 px-4 py-3.5 text-left sm:px-5"
               >
                 <ChevronDown
                   className={cn(
-                    "mt-1 h-4 w-4 shrink-0 text-zinc-500 transition-transform",
+                    "mt-1 h-4 w-4 shrink-0 text-[var(--muted)] transition-transform",
                     isOpen && "rotate-180",
                   )}
                 />
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="mono text-[11px] text-zinc-500">{item.id}</span>
-                    <Pill tone="neutral">{repoLabel[item.repo] ?? item.repo}</Pill>
-                    {item.kind === "conflict" && item.conflict_type ? (
-                      <Pill tone="sky">{typeLabel[item.conflict_type] ?? item.conflict_type}</Pill>
-                    ) : (
-                      <Pill tone="neutral">đối chứng</Pill>
-                    )}
-                    {item.cross_language ? <Pill tone="amber">Việt–Anh</Pill> : null}
-                    <Pill tone={tone}>{outcome.text}</Pill>
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12px] text-[var(--muted)]">
+                    <span className="mono text-[var(--ink-2)]">{item.id}</span>
+                    <span>{repoLabel[item.repo] ?? item.repo}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {item.kind === "conflict" && item.conflict_type
+                        ? (typeLabel[item.conflict_type] ?? item.conflict_type)
+                        : "đối chứng"}
+                    </span>
+                    {item.cross_language ? (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>Việt–Anh</span>
+                      </>
+                    ) : null}
+                    <Badge tone={outcome.tone}>{outcome.text}</Badge>
                   </div>
-                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">{item.question}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.45] text-[var(--ink)]">{item.question}</p>
                 </div>
                 <div className="flex shrink-0 flex-col items-end gap-1.5 pt-0.5">
-                  <RunDots
-                    runs={runsWithStatus as unknown as { grade: { surfaced: boolean | null; control_correct?: boolean } }[]}
-                    kind={item.kind}
-                  />
-                  <span className="mono text-[11px] text-zinc-500">
+                  <RunStrip runs={item.runs} kind={item.kind} />
+                  <span className="mono whitespace-nowrap text-[12px] text-[var(--muted)]">
                     {item.kind === "conflict"
                       ? `${item.runs.filter((r) => r.grade.surfaced).length}/3 surfaced`
                       : `${item.runs.filter((r) => r.grade.control_correct).length}/3 đúng`}
