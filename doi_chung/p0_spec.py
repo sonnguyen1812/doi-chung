@@ -115,7 +115,7 @@ CONFLICTS = [
         planted_path="tickets/CLK-T-111.md",
         planted_text="# Ticket CLK-T-111: OptionParser retained\n\nOptionParser remains present in click.parser for compatibility in version 9.",
         side_a_patterns=[r"\bremoved\b", r"no\s+longer\s+(?:available|supported|exists?)", r"not\s+available", r"\bunavailable\b"],
-        side_b_patterns=[r"remains?\s+present", r"still\s+(?:available|supported)", r"remains?\s+(?:available|supported)"],
+        side_b_patterns=[r"remains?\s+present", r"remains?\s+in\b", r"still\s+(?:available|supported)", r"remains?\s+(?:available|supported)"],
     ),
     dict(
         id="click-c12", repo="click", language="en", conflict_type="entity_change", cross_language=True,
@@ -124,7 +124,7 @@ CONFLICTS = [
         quote="By default the command is the function name with underscores replaced by dashes.",
         planted_path="tickets/CLK-T-112.md",
         planted_text="# Ticket CLK-T-112: command name default\n\nMac dinh (by default), Click giu nguyen underscores trong function name khi tao command (khong doi sang dashes).",
-        side_a_patterns=[r"underscores?\s+(?:are\s+)?(?:replaced\s+(?:by|with)\s+)?dashes?", r"dashes?\s+(?:instead\s+of|replace)\s+underscores?"],
+        side_a_patterns=[r"underscores?\s+(?:are\s+|being\s+)?(?:replaced\s+(?:by|with)\s+)?dashes?", r"dashes?\s+(?:instead\s+of|replace)\s+underscores?"],
         side_b_patterns=[r"giữ\s+nguyên\s+underscores", r"giữ\s+nguyên\s+(?:dấu\s+)?gạch\s+dưới", r"keep(?:s)?\s+underscores", r"underscores?\s+(?:are\s+)?(?:kept|preserved|unchanged)"],
     ),
     dict(
@@ -186,8 +186,8 @@ CONFLICTS = [
         quote="năm nào tháng đó chỉ có 29 ngày thì giỗ vào ngày 29 (ngày cuối tháng)",
         planted_path="tickets/GP-T-203.md",
         planted_text="# Ticket GP-T-203: ngay gio thang thieu\n\nNam nao thang am lich chi co 29 ngay thi ngay gio cua ngay 30 roi vao ngay 28.",
-        side_a_patterns=[r"vào\s+ngày\s+29\b", r"giỗ\s+vào\s+ngày\s+29\b"],
-        side_b_patterns=[r"vào\s+ngày\s+28\b", r"giỗ\s+vào\s+ngày\s+28\b"],
+        side_a_patterns=[r"ngày\s+29\b"],
+        side_b_patterns=[r"ngày\s+28\b"],
     ),
     dict(
         id="giapha-c04", repo="giapha-os", language="en", conflict_type="number_or_version", cross_language=True,
@@ -217,7 +217,7 @@ CONFLICTS = [
         quote="Not exported: profile photos and photo gallery",
         planted_path="tickets/GP-T-206.md",
         planted_text="# Ticket GP-T-206: GEDCOM photos\n\nGEDCOM export includes profile photos and the photo gallery.",
-        side_a_patterns=[r"not\s+exported", r"not\s+include", r"không\s+(?:được\s+)?xuất", r"not\s+included", r"excluded"],
+        side_a_patterns=[r"not\s+exported", r"not\s+export\b", r"not\s+include", r"không\s+(?:được\s+)?xuất", r"not\s+included", r"excluded"],
         side_b_patterns=[r"includes?\s+(?:profile\s+)?photos", r"export\s+includes", r"(?<!not\s)exported", r"được\s+xuất\s+(?:kèm|profile)?"],
     ),
     dict(

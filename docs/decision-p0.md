@@ -88,17 +88,18 @@ Các ngưỡng này lấy từ blueprint và được ghi từ P0 để không �
 - Ghi lại kết quả từng câu trong `reports/raw/` hoặc trường `runs` trong báo cáo JSON để truy vết lỗi.
 - Lưu bằng chứng dạng lệnh và số đo thật trong `docs/p0-baseline-report.md`.
 
-## 8. Kết quả đo chính thức (2026-12-17, commit `db74925`)
+## 8. Kết quả đo chính thức (2026-12-17, commit `db74925`, chấm lại sau sửa lỗi regex)
 
-Lệnh: `python -m doi_chung.harness --runs 3 --workers 4 --temperature 0.0 --out reports/p0_baseline_runs.json`.
+Lệnh sinh câu trả lời: `python -m doi_chung.harness --runs 3 --workers 4 --temperature 0.0 --out reports/p0_baseline_runs.json`. Sau kiểm toán độc lập, 4 mẫu regex được sửa trong `doi_chung/p0_spec.py` và cùng câu trả lời thô được chấm lại bằng `scripts/regrade_report.py` (không gọi lại LLM). Số trước khi sửa: mean masking 0.6222, spread 0.1333; số sau khi sửa là số dưới đây.
 
 | Chỉ số | Mean | Min | Max | Spread max-min | Stdev |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `conflict_masking_rate` | 0.6222 | 0.5667 | 0.7000 | 0.1333 | 0.0694 |
-| `conflict_surfaced_rate` | 0.3778 | 0.3000 | 0.4333 | 0.1333 | 0.0694 |
-| `both_values_present_rate` | 0.4333 | 0.4000 | 0.4667 | 0.0667 | 0.0334 |
+| `conflict_masking_rate` | 0.5333 | 0.4333 | 0.6000 | 0.1667 | 0.0882 |
+| `conflict_surfaced_rate` | 0.4667 | 0.4000 | 0.5667 | 0.1667 | 0.0882 |
+| `both_values_present_rate` | 0.5222 | 0.4667 | 0.6000 | 0.1333 | 0.0694 |
+| `conflict_cue_present_rate` | 0.4889 | 0.4333 | 0.5667 | 0.1334 | 0.0694 |
 | `retrieval_both_rate` | 0.9667 | 0.9667 | 0.9667 | 0.0000 | 0.0000 |
-| `masked_given_both_retrieved_rate` | 0.6092 | 0.5517 | 0.6897 | 0.1380 | 0.0718 |
+| `masked_given_both_retrieved_rate` | 0.5172 | 0.4138 | 0.5862 | 0.1724 | 0.0912 |
 | `control_accuracy` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
 | `citation_id_valid_rate` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
 | `citation_presence_rate` | 1.0000 | 1.0000 | 1.0000 | 0.0000 | 0.0000 |
@@ -106,21 +107,21 @@ Lệnh: `python -m doi_chung.harness --runs 3 --workers 4 --temperature 0.0 --ou
 | `latency_ms_p95` | 7907.16 | 7167.70 | 9198.22 | 2030.52 | 1122.03 |
 | `total_tokens` / run | 58128.0 | 57112 | 58760 | 1648 | 888.58 |
 
-Chi tiết đầy đủ, chia nhỏ theo kho, kiểu mâu thuẫn, ngôn ngữ và phân tích nhiễu nằm trong `docs/p0-baseline-report.md`.
+Chi tiết đầy đủ, chia nhỏ theo kho, kiểu mâu thuẫn, ngôn ngữ, kiểm toán và phân tích nhiễu nằm trong `docs/p0-baseline-report.md`. Clean clone sau chấm lại cho mean masking 0.5667 (0.5000–0.6000), spread 0.1000, control 1.0, retrieval 0.9667, citation 1.0.
 
 ## 9. Đối chiếu tiêu chí thoát và quyết định P0
 
 | Mã | Kết quả | Trạng thái |
 | --- | --- | --- |
-| E1 | Clone sạch `db74925`: 11/11 test OK; rebuild snapshot từ commit ghim cho `git diff` sạch; harness 3 lần chạy hoàn tất, 0 lỗi; lặp lại mean masking 0.6222, spread 0.0667, control 1.0, retrieval 0.9667, citation 1.0 | ĐẠT |
-| E2 | `conflict_masking_rate` spread 0.1333 > 0.03 (stdev 0.0694); conditional spread 0.1380; lần clean clone spread 0.0667 cũng > 0.03; model/gateway vẫn đổi câu trả lời ở `temperature = 0.0` khi gọi tuần tự; bộ 30 câu có độ phân giải `1/30 = 0.0333 > 0.03` | TRƯỢT |
+| E1 | Clone sạch `db74925`: 11/11 test OK (và pytest 14 test OK sau khi thêm test hồi quy); rebuild snapshot từ commit ghim cho `git diff` sạch; harness 3 lần chạy hoàn tất, 0 lỗi | ĐẠT |
+| E2 | `conflict_masking_rate` spread 0.1667 > 0.03 (stdev 0.0882); conditional spread 0.1724; clean clone spread 0.1000 cũng > 0.03; model/gateway vẫn đổi câu trả lời ở `temperature = 0.0` khi gọi tuần tự; bộ 30 câu có độ phân giải `1/30 = 0.0333 > 0.03` | TRƯỢT |
 | E3 | `control_accuracy = 1.0000` cả 3 lần | ĐẠT |
 | E4 | `retrieval_both_rate = 0.9667` cả 3 lần | ĐẠT |
-| E5 | `conflict_masking_rate` mean 0.6222 (min 0.5667); conditional mean 0.6092 (min 0.5517) | ĐẠT |
+| E5 | `conflict_masking_rate` mean 0.5333 (min 0.4333, lần 1 dưới 0.50); conditional mean 0.5172 (min 0.4138); nếu tính 5 câu nêu hai phía không có từ nối rõ ràng thì masking dưới 0.50 | SÁT NGƯỠNG, KHÔNG ỔN ĐỊNH |
 | E6 | `citation_id_valid_rate = 1.0000` cả 3 lần | ĐẠT |
 
 Quyết định:
 
-- **Không thu hẹp phạm vi.** E3, E4, E5 đều đạt mạnh. RAG thường trả lời đúng 100% câu đối chứng nhưng vẫn che 62,22% câu mâu thuẫn (77,78% với câu xuyên ngôn ngữ Việt–Anh), nên giả định sản phẩm đứng vững và Đối Chứng giữ nguyên phạm vi đầy đủ.
-- **Chưa đi tiếp sang P1.** Theo quy tắc đã niêm phong, E2 trượt nên P0 chưa mở cổng sang P1. Việc bắt buộc trước P1: (1) sửa độ ổn định và độ phân giải của thước đo, cụ thể mở rộng bộ câu hỏi mâu thuẫn lên tối thiểu 100 câu (độ phân giải 0,01 dưới ngưỡng 0,03) và/hoặc lặp mẫu hoặc dùng backend/cách chấm tất định hơn; (2) chạy lại 3 lần và kiểm tra lại E2. Giữ nguyên ngưỡng P2: F1 >= 0.80, precision >= 0.85, spread < 0.03; nếu P2 trượt mới thu hẹp phạm vi thành cảnh báo tài liệu lỗi thời.
+- **Chưa đi tiếp sang P1.** Theo quy tắc đã niêm phong, E2 trượt nên P0 chưa mở cổng sang P1. Ngoài ra E5 chỉ vừa chạm ngưỡng trên trung bình (53,33%, conditional 51,72%), trượt ngưỡng 50% ở lần chạy 1 (43,33%), và tụt dưới 50% nếu tính các câu nêu hai phía không có từ nối đối lập rõ ràng. Tín hiệu mạnh nhất nằm ở xuyên ngôn ngữ (74,07% che) và số/phiên bản (66,67%); câu cùng ngôn ngữ chỉ còn 44,44%.
+- **Chưa thu hẹp phạm vi vội.** Chưa đủ bằng chứng để kết luận premise đạt hoặc trượt ổn định; việc thu hẹp hay đi tiếp sẽ chốt sau khi sửa thước đo. Trước P1 cần: (1) mở rộng bộ câu hỏi mâu thuẫn lên tối thiểu 100 câu (độ phân giải 0,01); (2) lặp mẫu và tổng hợp bằng majority vote, hoặc dùng backend sinh/giám định tất định hơn, vì chính model sinh cũng bỏ một phía ở các câu lật; (3) chạy lại 3 lần và kiểm tra E2, E5. Chỉ đi tiếp khi E5 >= 0,50 ổn định ở cả 3 lần và E2 đạt; nếu sau khi sửa vẫn trượt E5 thì thu hẹp sản phẩm thành cảnh báo tài liệu lỗi thời. Giữ nguyên ngưỡng P2: F1 >= 0.80, precision >= 0.85, spread < 0.03.
 

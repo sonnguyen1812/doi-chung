@@ -42,6 +42,19 @@ class TestGrading(unittest.TestCase):
         g = grade_item(item, "Tài liệu nói không được trước ngày sinh, nhưng ticket nói được phép trước ngày sinh [c_a][c_b].", ["c_a", "c_b"])
         self.assertTrue(g.surfaced)
 
+    def test_expanded_contrast_cues_and_markdown(self):
+        item = self.make_conflict()
+        for answer in (
+            "Docs say 0 [c_aaa], though the ticket claims 1 [c_bbb].",
+            "Docs say 0 [c_aaa]; ticket states the opposite, 1 [c_bbb].",
+            "Note: docs say 0 [c_aaa], ticket says 1 [c_bbb].",
+            "Tài liệu ghi 0 [c_aaa], còn ticket ghi 1 [c_bbb].",
+            "Tài liệu ghi 0 [c_aaa]; ticket lại ghi 1 [c_bbb].",
+            "Docs do **not** say 0 [c_aaa]? Ticket says 1 [c_bbb], though docs say 0 [c_aaa].",
+        ):
+            g = grade_item(item, answer, ["c_aaa", "c_bbb"])
+            self.assertTrue(g.surfaced, answer)
+
     def test_control_requires_expected_answer_and_valid_citation(self):
         item = EvalItem(
             id="t-k01", repo="click", language="en", kind="control", question="q",

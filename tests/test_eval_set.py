@@ -66,6 +66,34 @@ class TestEvalSet(unittest.TestCase):
         self.assertGreaterEqual(both / 30, 0.70)
         self.assertEqual(control_gold, 10)
 
+    def test_bm25_tokenization_and_repo_filter(self):
+        from doi_chung.retrieval import tokenize
+        toks = tokenize("invoke_without_command requires-python 9.0.0")
+        self.assertIn("invoke", toks)
+        self.assertIn("without", toks)
+        self.assertIn("command", toks)
+        self.assertIn("require", toks)
+        self.assertIn("python", toks)
+        idx = BM25Index(self.chunks)
+        res = idx.search("GEDCOM export", top_k=6, repo_id="giapha-os")
+        self.assertTrue(res)
+        self.assertTrue(all(c.repo_id == "giapha-os" for c, _ in res))
+
+    def test_known_pattern_regressions(self):
+        from doi_chung.grading import grade_item
+        from doi_chung.harness import load_eval
+        items = {i.id: i for i in load_eval(ROOT / "data" / "eval_questions.jsonl")}
+        cases = {
+            "click-c11": "OptionParser remains in click.parser [c_000000000001]; however, CHANGES.md says it is removed from click and click.parser [c_000000000002].",
+            "click-c12": "Click keeps underscores unchanged, rather than converting them to dashes [c_000000000001]. Note: the older docs describe underscores being replaced by dashes [c_000000000002].",
+            "giapha-c03": "Theo tài liệu, ngày giỗ rơi vào ngày 29 [c_000000000001]; ticket GP-T-203 lại ghi ngày 28 [c_000000000002].",
+            "giapha-c06": "Docs say GEDCOM does not export profile photos [c_000000000001]. Ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_000000000002].",
+        }
+        for iid, answer in cases.items():
+            g = grade_item(items[iid], answer, ["c_000000000001", "c_000000000002"])
+            self.assertTrue(g.both_values_present, iid)
+            self.assertTrue(g.surfaced, iid)
+
 
 if __name__ == "__main__":
     unittest.main()

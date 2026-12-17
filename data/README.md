@@ -25,4 +25,4 @@ python scripts/fetch_repos.py
 python -m doi_chung.build_snapshot
 ```
 
-The build is deterministic. Both output files have stable SHA-256 hashes for a fixed commit pair.
+The build is deterministic. `.gitattributes` pins `eol=lf`, so the raw file SHA-256 hashes of `data/corpus.jsonl` and `data/eval_questions.jsonl` match after regeneration from a fresh clone.
