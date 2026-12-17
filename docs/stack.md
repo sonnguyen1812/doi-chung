@@ -60,13 +60,14 @@ cd ..\web
 bun run build
 ```
 
-Verified in worktree `d:\AI-engineer\doi-chung-workbench` and from a clean clone of `main`:
+Verified in worktree `d:\AI-engineer\doi-chung-workbench` and from a clean clone of `main` at `fcd2fe5`:
 
+- `python -m pytest -q`: 14 passed.
 - `cargo test`: 2 passed (`loads_official_overview`, `health_and_report_routes_work`).
-- `cargo build --release`: succeeded.
-- `bun run build`: static export succeeded, route `/` and `/icon.svg` pre-rendered.
-- Actix API checks: `/api/health` 200, `/api/reports` returns `clean_clone`, `official`, `pilot`; `/api/report/official` returns 40 questions and 2,035 corpus chunks; `/api/report/clean_clone` returns masking 0.6000, spread 0.0666; `/api/report/pilot` returns the historical pilot.
-- Full Chrome CDP checks (after adding `icon.svg`): tabs ordered Official, Clean clone, Pilot; 40 question rows; clicking row opens Side A, Side B, model answer, and 7 chunk details; Run 2 switcher works; opening a chunk accordion works; repo filter `giapha-os` shows 20/40; switching to Pilot updates H1 to 77.8% and dynamic citation detail shows 99.2%; mobile viewport 390 has `scrollWidth = 390`; zero console exceptions and zero HTTP errors (4xx/5xx).
-- Cache guard `scripts/clean_build_cache.ps1`: dry-run and `-Apply` tested in a temporary repo; uses git worktree discovery, includes `web/out`, and trims `.next`, `.cache`, `node_modules`, `out`, then Cargo target/cache until under limit. Real worktree total 2.505 GB / 20 GB.
+- `cargo build --release`: succeeded in 1m32s in the clean clone.
+- `bun install --frozen-lockfile` and `bun run build`: static export succeeded, route `/` and `/icon.svg` pre-rendered.
+- Actix API checks in the clean clone on `127.0.0.1:18080`: `/api/health` 200, `/api/reports` returns `clean_clone`, `official`, `pilot`; `/api/report/official` returns 40 questions, masking 0.5333; `/api/report/pilot` returns masking 0.7778 and citation presence 0.9917; `/` returns 200.
+- Full Chrome CDP checks in the clean clone: tabs ordered Official, Clean clone, Pilot; 40 question rows; clicking row opens Side A, Side B, model answer, and 7 chunk details; Run 2 switcher works; opening a chunk accordion works; repo filter `giapha-os` shows 20/40; switching to Pilot updates H1 to 77.8% and dynamic citation detail shows 99.2%; mobile viewport 390 has `scrollWidth = 390`; zero console exceptions and zero HTTP errors (4xx/5xx).
+- Cache guard `scripts/clean_build_cache.ps1`: dry-run and `-Apply` tested in a temporary repo; uses git worktree discovery, includes `web/out`, and trims `.next`, `.cache`, `node_modules`, `out`, then Cargo target/cache until under limit. Real worktree total 2.505 GB / 20 GB; clean clone total 2.097 GB / 20 GB (`CLEANUP: not needed, under limit.`).
 
 Screenshots: `docs/screenshots/workbench-overview.png`, `docs/screenshots/workbench-evidence.png`, `docs/screenshots/workbench-mobile.png`.
