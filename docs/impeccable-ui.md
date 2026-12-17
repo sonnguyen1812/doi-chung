@@ -116,6 +116,18 @@ ERROR_STATE {"hasTitle":true,"hasRetry":true,"h1":"Không gọi được API Rus
 RECOVERED {"h1":"RAG thường che 53.3% mâu thuẫn.","rows":40}
 ```
 
+## Clean clone verification
+
+Fresh clone of `main` at `2e35db3` on 2026-12-17:
+
+- `python -m pytest -q`: 14 passed.
+- `cargo test`: 2 passed; `cargo build --release`: succeeded in 2m17s.
+- `bun install --frozen-lockfile` + `bun run build`: 51 packages, static export succeeded, route 23.9 kB, first-load JS 132 kB.
+- Actix release on `127.0.0.1:18081`: `/api/health` ok; official 40 questions masking 0.5333; pilot masking 0.7778 citation presence 0.9917.
+- Full CDP check: Barlow and JetBrains Mono loaded; h1 53.3%; 40 rows; detail Side A/B/answer; 7 details = 1 regex + 6 chunk accordions; Run 2 switch; empty/reset 40/40; Clean clone 60.0%; Pilot 77.8% with 99.2% citation detail; mobile 390 with detail open scrollWidth 390; errors []; bad responses [].
+- `impeccable detect --json` on clean clone desktop 1440x900 and mobile 390x844: 0 findings each.
+- Cache check: 2.041 GB / 20 GB (`CLEANUP: not needed, under limit.`). Registered worktrees total 4.203 GB / 20 GB.
+
 ## Files
 
 - `PRODUCT.md`: product truth with inferred facts labeled.
