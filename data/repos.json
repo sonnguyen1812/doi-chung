@@ -1,0 +1,23 @@
+{
+  "snapshot_date": "2026-12-17",
+  "repos": [
+    {
+      "id": "click",
+      "url": "https://github.com/pallets/click",
+      "commit_sha": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+      "commit_date": "2026-12-09T16:37:21-08:00",
+      "license": "BSD-3-Clause",
+      "languages": ["en"],
+      "note": "Python CLI library with markdown docs, docstrings, changelog, and GitHub tickets."
+    },
+    {
+      "id": "giapha-os",
+      "url": "https://github.com/homielab/giapha-os",
+      "commit_sha": "f510b8aac4cb30526b3b474f49be77d83ba9f562",
+      "commit_date": "2026-11-22T07:25:37+07:00",
+      "license": "MIT",
+      "languages": ["vi", "en"],
+      "note": "Bilingual Vietnamese and English genealogy app with paired docs, TypeScript code, and GitHub tickets."
+    }
+  ]
+}

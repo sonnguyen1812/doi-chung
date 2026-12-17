@@ -1,0 +1,15 @@
+[project]
+name = "doi-chung"
+version = "0.1.0"
+description = "Provenance-aware RAG for cross-source contradiction detection"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
