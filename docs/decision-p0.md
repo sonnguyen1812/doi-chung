@@ -107,14 +107,14 @@ Lệnh sinh câu trả lời: `python -m doi_chung.harness --runs 3 --workers 4 
 | `latency_ms_p95` | 7907.16 | 7167.70 | 9198.22 | 2030.52 | 1122.03 |
 | `total_tokens` / run | 58128.0 | 57112 | 58760 | 1648 | 888.58 |
 
-Chi tiết đầy đủ, chia nhỏ theo kho, kiểu mâu thuẫn, ngôn ngữ, kiểm toán và phân tích nhiễu nằm trong `docs/p0-baseline-report.md`. Clean clone sau chấm lại cho mean masking 0.5667 (0.5000–0.6000), spread 0.1000, control 1.0, retrieval 0.9667, citation 1.0.
+Chi tiết đầy đủ, chia nhỏ theo kho, kiểu mâu thuẫn, ngôn ngữ, kiểm toán và phân tích nhiễu nằm trong `docs/p0-baseline-report.md`. Clean clone cuối ở commit `62527eb` cho mean masking 0.6000 (0.5667–0.6333), spread 0.0666, control 1.0, retrieval 0.9667, citation 1.0.
 
 ## 9. Đối chiếu tiêu chí thoát và quyết định P0
 
 | Mã | Kết quả | Trạng thái |
 | --- | --- | --- |
-| E1 | Clone sạch `db74925`: 11/11 test OK (và pytest 14 test OK sau khi thêm test hồi quy); rebuild snapshot từ commit ghim cho `git diff` sạch; harness 3 lần chạy hoàn tất, 0 lỗi | ĐẠT |
-| E2 | `conflict_masking_rate` spread 0.1667 > 0.03 (stdev 0.0882); conditional spread 0.1724; clean clone spread 0.1000 cũng > 0.03; model/gateway vẫn đổi câu trả lời ở `temperature = 0.0` khi gọi tuần tự; bộ 30 câu có độ phân giải `1/30 = 0.0333 > 0.03` | TRƯỢT |
+| E1 | Clone sạch `62527eb`: pytest 14 passed, unittest 14 OK; rebuild snapshot từ commit ghim cho raw SHA-256 hash trùng khớp và `git status` sạch; harness 3 lần chạy hoàn tất, 0 lỗi, masking mean 0.6000 (0.5667–0.6333), spread 0.0666 | ĐẠT |
+| E2 | `conflict_masking_rate` spread 0.1667 > 0.03 (stdev 0.0882); conditional spread 0.1724; clean clone spread 0.0666 cũng > 0.03; model/gateway vẫn đổi câu trả lời ở `temperature = 0.0` khi gọi tuần tự; bộ 30 câu có độ phân giải `1/30 = 0.0333 > 0.03` | TRƯỢT |
 | E3 | `control_accuracy = 1.0000` cả 3 lần | ĐẠT |
 | E4 | `retrieval_both_rate = 0.9667` cả 3 lần | ĐẠT |
 | E5 | `conflict_masking_rate` mean 0.5333 (min 0.4333, lần 1 dưới 0.50); conditional mean 0.5172 (min 0.4138); nếu tính 5 câu nêu hai phía không có từ nối rõ ràng thì masking dưới 0.50 | SÁT NGƯỠNG, KHÔNG ỔN ĐỊNH |

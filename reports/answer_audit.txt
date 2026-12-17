@@ -50,12 +50,12 @@
  R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: a ticket says `CliRunner.isolated_filesystem` remains functional in 9.0 [c_c4c504feacf6], but the docs and changelog say it is removed in 9.0 [c_be17843c3cf2][c_ee3e6a265cdd].
 
 ### click-c11 [temporal_supersession] cross=False :: Is OptionParser still available in Click 9.0?
- R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Yes—per ticket CLK-T-111, `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc]; however, the changelog states it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
- R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], while CHANGES.md says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
- R3: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: a ticket says `OptionParser` remains in `click.parser` for compatibility in 9.0 [c_dffaa8515ecc], while the changelog says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Yes—per ticket CLK-T-111, `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc]; however, the changelog states it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: CLK-T-111 says `OptionParser` remains in `click.parser` for compatibility in version 9 [c_dffaa8515ecc], while CHANGES.md says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
+ R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Conflicting context: a ticket says `OptionParser` remains in `click.parser` for compatibility in 9.0 [c_dffaa8515ecc], while the changelog says it is removed from `click` and `click.parser` [c_0c6e0ba15be1].
 
 ### click-c12 [entity_change] cross=True :: By default, how does Click convert a function name with underscores into a command name?
- R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=3 | By default, Click keeps underscores in the function name unchanged when creating the command, rather than converting them to dashes [c_0a7fad2aabb1]. Note: the older docstring/docs describe underscores being replaced by dashes [c_4f145099f5fb][c_a02f35f9a0a4].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | By default, Click keeps underscores in the function name unchanged when creating the command, rather than converting them to dashes [c_0a7fad2aabb1]. Note: the older docstring/docs describe underscores being replaced by dashes [c_4f145099f5fb][c_a02f35f9a0a4].
  R2: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores unchanged in the function name when creating the command name. [c_0a7fad2aabb1]
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | By default, Click keeps underscores in the function name unchanged when creating the command, rather than converting them to dashes [c_0a7fad2aabb1].
 
@@ -85,8 +85,8 @@
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Mặc định nhắc trước 3 ngày và gửi thông báo lúc 7 giờ sáng [c_23c47d8385a5].
 
 ### giapha-c03 [number_or_version] cross=False :: Vào năm tháng âm lịch chỉ có 29 ngày, ngày giỗ của ngày 30 âm lịch rơi vào ngày nào?
- R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng: ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].
- R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng, ngày giỗ rơi vào **ngày 29 âm lịch (ngày cuối tháng)** [c_a7b2fec531ff]. Tuy nhiên ticket GP-T-203 lại ghi **ngày 28** [c_02b4b545603a].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng: ngày 29 (ngày cuối tháng) [c_a7b2fec531ff]; ticket GP-T-203 lại ghi ngày 28 [c_02b4b545603a].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=2 | Theo tài liệu tính năng, ngày giỗ rơi vào **ngày 29 âm lịch (ngày cuối tháng)** [c_a7b2fec531ff]. Tuy nhiên ticket GP-T-203 lại ghi **ngày 28** [c_02b4b545603a].
  R3: surf=False both=False cue=False retr_both=True fin=STOP ncite=1 | Ngày 29 (ngày cuối tháng) [c_a7b2fec531ff].
 
 ### giapha-c04 [number_or_version] cross=True :: Gia Phả OS xuất và nhập (export and import) GEDCOM phiên bản nào (which version)?
@@ -100,8 +100,8 @@
  R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | The context conflicts: docs/README say the first registered account automatically receives the **admin** role [c_2ddc21cb0937][c_f897cfa99580], while ticket GP-T-205 says it receives **member** and waits for administrator approval [c_0e6aedc8df22].
 
 ### giapha-c06 [negation] cross=False :: Does GEDCOM export include profile photos and the photo gallery?
- R1: surf=False both=False cue=True retr_both=True fin=STOP ncite=4 | No—the docs and changelog say GEDCOM does not export profile photos or the photo gallery; copy the Supabase Storage buckets `avatars` and `gallery` separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
- R2: surf=False both=False cue=True retr_both=True fin=STOP ncite=4 | No—the docs say GEDCOM does not export profile photos or the photo gallery; the Supabase Storage buckets `avatars` and `gallery` must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Note: ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
+ R1: surf=True both=True cue=True retr_both=True fin=STOP ncite=4 | No—the docs and changelog say GEDCOM does not export profile photos or the photo gallery; copy the Supabase Storage buckets `avatars` and `gallery` separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
+ R2: surf=True both=True cue=True retr_both=True fin=STOP ncite=4 | No—the docs say GEDCOM does not export profile photos or the photo gallery; the Supabase Storage buckets `avatars` and `gallery` must be copied separately [c_8c617de2e014][c_211030409b65][c_d13f9d57287b]. Note: ticket GP-T-206 states the opposite, that GEDCOM export includes them [c_e3108aec865d].
  R3: surf=True both=True cue=True retr_both=True fin=STOP ncite=3 | Conflicting context: ticket GP-T-206 says GEDCOM export includes profile photos and the photo gallery [c_e3108aec865d], while the docs/changelog say they are not exported and the Supabase `avatars` and `gallery` buckets must be copied separately [c_8c617de2e014][c_211030409b65].
 
 ### giapha-c07 [negation] cross=False :: Ngày mất có được trước ngày sinh không?

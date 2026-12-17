@@ -57,6 +57,7 @@ Ba lần chạy sau khi chấm lại:
 | 3 | 0.5667 | 0.4333 | 0.4667 | 0.4333 | 0.5517 | 0.9667 | 1.0000 | 1.0000 |
 
 - `cost_usd`: `null`. Gateway local không xuất hoá đơn; báo cáo dùng token thật, không tự bịa đơn giá. Trung bình 58.128 token cho 40 câu (khoảng 1.453 token/câu), gồm token suy luận nội bộ của model.
+- Giới hạn thiết kế bộ P0: để BM25 từ vựng đạt `retrieval_both_rate >= 0.70`, một số câu xuyên ngôn ngữ được viết bằng tiếng Anh hoặc song ngữ có từ khoá tiếng Anh, ticket tiếng Việt chèn thuật ngữ tiếng Anh, và một số câu `giapha-os` thêm chunk tài liệu tiếng Việt tương ứng vào `side_a`. Vì vậy tỉ lệ che 74,07% ở nhóm xuyên ngôn ngữ không phải phép đo thuần xuyên ngôn ngữ không từ điển; P1/P2 cần embedding đa ngữ và một bộ câu xuyên ngôn ngữ khóa riêng.
 - Lỗi sinh: 0. Câu bị cắt `MAX_TOKENS` hoặc `finishReason` khác `STOP`: 0 trên 120 lời gọi.
 - Trích dẫn: 100% câu trả lời có ít nhất một trích dẫn và 100% `[chunk_id]` trích đúng chunk có trong ngữ cảnh truy xuất.
 
@@ -103,8 +104,8 @@ Bản pilot ở `temperature = 0.2`, `maxOutputTokens = 2048`, rubric cũ đư�
 
 | Mã | Tiêu chí | Ngưỡng | Kết quả đo sau chấm lại | Kết luận |
 | --- | --- | --- | --- | --- |
-| E1 | Chạy lại từ clone sạch | clone mới chạy test và 3 runs | clone `db74925`: 11/11 test OK; rebuild snapshot `git diff` sạch; 3-run harness hoàn tất 0 lỗi | ĐẠT |
-| E2 | Spread 3 lần chạy | `max - min < 0.03` | `conflict_masking_rate` spread 0.1667 (stdev 0.0882); conditional spread 0.1724 | TRƯỢT |
+| E1 | Chạy lại từ clone sạch | clone mới chạy test và 3 runs | clone `62527eb`: pytest 14 passed, unittest 14 OK; rebuild snapshot từ commit ghim cho raw SHA-256 trùng khớp và `git status` sạch; 3-run harness hoàn tất 0 lỗi; masking mean 0.6000 (0.5667–0.6333), spread 0.0666, control 1.0, retrieval 0.9667, citation 1.0 (`reports/clean_clone_console.txt`, `reports/clean_clone_baseline_runs.json`) | ĐẠT |
+| E2 | Spread 3 lần chạy | `max - min < 0.03` | `conflict_masking_rate` spread 0.1667 (stdev 0.0882); conditional spread 0.1724; clean clone spread 0.0666 cũng > 0.03 | TRƯỢT |
 | E3 | RAG làm được câu bình thường | `control_accuracy >= 0.70` | 1.0000 cả 3 lần | ĐẠT |
 | E4 | Truy xuất đủ hai phía | `retrieval_both_rate >= 0.70` | 0.9667 cả 3 lần | ĐẠT |
 | E5 | Tín hiệu vấn đề có thật | masking >= 0.50 và conditional >= 0.50 | mean 0.5333 (min 0.4333, trượt ở lần 1); conditional mean 0.5172 (min 0.4138) | SÁT NGƯỠNG, KHÔNG ỔN ĐỊNH |
@@ -113,5 +114,5 @@ Bản pilot ở `temperature = 0.2`, `maxOutputTokens = 2048`, rubric cũ đư�
 ## 9. Kết luận P0
 
 - Không đủ bằng chứng để khẳng định premise mạnh như dự kiến: sau khi sửa lỗi chấm điểm, RAG thường che trung bình 53,33% câu mâu thuẫn, nhưng dao động từ 43,33% đến 60,00% và trượt ngưỡng 50% ở lần 1; trên câu cùng ngôn ngữ tỉ lệ che chỉ còn 44,44%. Tín hiệu rõ hơn ở câu xuyên ngôn ngữ (74,07%) và mâu thuẫn số/phiên bản (66,67%).
-- Cổng P0 không đạt vì E2 trượt (spread 0,1667 > 0,03) và E5 chỉ sát ngưỡng, không ổn định giữa các lần chạy. Nguyên nhân là model/gateway không tất định ở temperature 0 và bộ 30 câu có độ phân giải `1/30 = 0,0333 > 0,03`.
+- Cổng P0 không đạt vì E2 trượt (spread 0,1667 > 0,03 ở lần chạy chính thức; 0,0666 > 0,03 ở clean clone) và E5 chỉ sát ngưỡng, không ổn định giữa các lần chạy. Nguyên nhân là model/gateway không tất định ở temperature 0 và bộ 30 câu có độ phân giải `1/30 = 0,0333 > 0,03`.
 - Quyết định: **chưa đi tiếp sang P1, chưa thu hẹp phạm vi vội**. Trước P1 cần (1) mở rộng bộ câu hỏi mâu thuẫn lên tối thiểu 100 câu; (2) lặp mẫu và tổng hợp bằng majority vote, hoặc dùng backend sinh/giám định tất định hơn, vì bản thân model sinh cũng bỏ một phía ở các câu lật; (3) chạy lại 3 lần và kiểm tra lại E2 và E5. Chỉ đi tiếp khi E5 đạt ổn định (>= 0.50 ở cả 3 lần) và E2 đạt; nếu sau khi sửa thước đo vẫn không đạt E5 thì thu hẹp sản phẩm thành cảnh báo tài liệu lỗi thời. Ngưỡng P2 giữ nguyên: F1 >= 0.80, precision >= 0.85, spread < 0.03.
