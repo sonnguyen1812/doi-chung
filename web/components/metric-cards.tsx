@@ -61,7 +61,12 @@ export function MetricCards({ report }: { report: ReportOverview }) {
   const tokens = s.total_tokens;
 
   const maskingMean = masking?.mean ?? 0;
-  const e5Tone = maskingMean >= 0.5 ? "amber" : "rose";
+  const e5Stable = maskingMean >= 0.5 && (masking?.min ?? 0) >= 0.5 && (conditional?.mean ?? 0) >= 0.5 && (conditional?.min ?? 0) >= 0.5;
+  const e5Tone = e5Stable ? "emerald" : maskingMean >= 0.5 ? "amber" : "rose";
+  const e5Label = e5Stable ? "E5 đạt" : maskingMean >= 0.5 ? "E5 sát ngưỡng" : "E5 trượt";
+  const controlPass = (control?.mean ?? 0) >= 0.7;
+  const retrievalPass = (retrieval?.mean ?? 0) >= 0.7;
+  const citationPass = (citation?.mean ?? 0) >= 0.9;
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -76,7 +81,7 @@ export function MetricCards({ report }: { report: ReportOverview }) {
             {" · "}σ <span className="mono text-zinc-300">{pp(masking?.stdev_3runs)}</span>
           </>
         }
-        pill={<Pill tone={e5Tone}>E5 {maskingMean >= 0.5 ? "sát ngưỡng" : "trượt"}</Pill>}
+        pill={<Pill tone={e5Tone}>{e5Label}</Pill>}
         meter={<Meter value={maskingMean} threshold={0.5} tone={e5Tone} />}
       />
       <MetricCard
@@ -95,22 +100,22 @@ export function MetricCards({ report }: { report: ReportOverview }) {
         label="Control accuracy"
         value={pct(control?.mean)}
         sub={<>câu bình thường · ngưỡng 70% · spread <span className="mono text-emerald-300">{pp(control?.spread_max_min)}</span></>}
-        pill={<Pill tone="emerald">E3 đạt</Pill>}
-        meter={<Meter value={control?.mean ?? 0} threshold={0.7} tone="emerald" />}
+        pill={<Pill tone={controlPass ? "emerald" : "rose"}>E3 {controlPass ? "đạt" : "trượt"}</Pill>}
+        meter={<Meter value={control?.mean ?? 0} threshold={0.7} tone={controlPass ? "emerald" : "rose"} />}
       />
       <MetricCard
         label="Retrieval both sides"
         value={pct(retrieval?.mean)}
         sub={<>top-{report.meta.top_k} · ngưỡng 70% · spread <span className="mono text-emerald-300">{pp(retrieval?.spread_max_min)}</span></>}
-        pill={<Pill tone="emerald">E4 đạt</Pill>}
-        meter={<Meter value={retrieval?.mean ?? 0} threshold={0.7} tone="emerald" />}
+        pill={<Pill tone={retrievalPass ? "emerald" : "rose"}>E4 {retrievalPass ? "đạt" : "trượt"}</Pill>}
+        meter={<Meter value={retrieval?.mean ?? 0} threshold={0.7} tone={retrievalPass ? "emerald" : "rose"} />}
       />
       <MetricCard
         label="Citation ID valid"
         value={pct(citation?.mean)}
         sub={<>trích dẫn khớp ngữ cảnh · ngưỡng 90% · spread <span className="mono text-emerald-300">{pp(citation?.spread_max_min)}</span></>}
-        pill={<Pill tone="emerald">E6 đạt</Pill>}
-        meter={<Meter value={citation?.mean ?? 0} threshold={0.9} tone="emerald" />}
+        pill={<Pill tone={citationPass ? "emerald" : "rose"}>E6 {citationPass ? "đạt" : "trượt"}</Pill>}
+        meter={<Meter value={citation?.mean ?? 0} threshold={0.9} tone={citationPass ? "emerald" : "rose"} />}
       />
       <MetricCard
         label="Latency · tokens"

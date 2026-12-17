@@ -159,10 +159,23 @@ fn build_overview(state: &AppState, name: &str) -> Result<Value, String> {
         questions.push(question);
     }
 
-    let available: Vec<Value> = state
-        .reports
+    let preferred = ["official", "clean_clone", "pilot"];
+    let mut ordered_keys: Vec<&String> = preferred
         .iter()
-        .map(|(key, value)| {
+        .filter_map(|key| state.reports.get_key_value(*key).map(|(k, _)| k))
+        .collect();
+    let mut extra_keys: Vec<&String> = state
+        .reports
+        .keys()
+        .filter(|key| !preferred.contains(&key.as_str()))
+        .collect();
+    extra_keys.sort();
+    ordered_keys.extend(extra_keys);
+
+    let available: Vec<Value> = ordered_keys
+        .into_iter()
+        .map(|key| {
+            let value = &state.reports[key];
             json!({
                 "key": key,
                 "label": match key.as_str() {

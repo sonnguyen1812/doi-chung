@@ -94,6 +94,8 @@ function DecisionCard({ report }: { report: ReportOverview }) {
   const e5Stable = (masking?.min ?? 0) >= 0.5 && (conditional?.min ?? 0) >= 0.5;
   const e6Pass = (citation?.mean ?? 0) >= 0.9;
 
+  const citationPresence = s.citation_presence_rate;
+
   return (
     <div className="panel relative overflow-hidden p-5">
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-amber-400/10 blur-3xl" />
@@ -129,7 +131,7 @@ function DecisionCard({ report }: { report: ReportOverview }) {
             code="E1"
             label="Chạy lại từ clone sạch"
             status={report.name === "pilot" ? "legacy" : "pass"}
-            detail={report.name === "pilot" ? "bản pilot trước kiểm toán" : "14 test · snapshot hash khớp · 3 runs lỗi 0"}
+            detail={report.name === "pilot" ? "bản pilot trước kiểm toán" : "snapshot hash khớp · harness 3 runs 0 lỗi"}
           />
           <GateRow
             code="E2"
@@ -159,7 +161,7 @@ function DecisionCard({ report }: { report: ReportOverview }) {
             code="E6"
             label="Citation ID hợp lệ >= 90%"
             status={e6Pass ? "pass" : "fail"}
-            detail={`${pct(citation?.mean)} · 120/120 trích dẫn thuộc ngữ cảnh truy xuất`}
+            detail={`${pct(citation?.mean)} hợp lệ · ${pct(citationPresence?.mean)} câu có trích dẫn`}
           />
         </div>
 

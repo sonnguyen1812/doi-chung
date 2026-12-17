@@ -6,8 +6,8 @@ This layer visualizes the frozen P0 baseline data. It is an evidence workbench, 
 
 | Layer | Choice | Why |
 | --- | --- | --- |
-| API and runtime server | Rust 1.94, Actix Web 4, actix-files, actix-cors, serde_json | One fast native binary serves both the JSON API and the built frontend. Pure Rust backend as requested. |
-| Frontend | Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Recharts, Lucide | Static export is served directly by Actix. Component density and charting fit the evidence table. Next.js was chosen over SvelteKit for speed of delivery here; both were acceptable. |
+| API and runtime server | Rust 1.94, Actix Web 4, actix-files, actix-cors, serde_json | One native Actix process serves both the JSON API and the built static frontend. Data, corpus, and reports are read from disk at runtime via `DOI_CHUNG_ROOT` or the repo root. Pure Rust backend as requested. |
+| Frontend | Next.js 15 static export, React 19, TypeScript, Tailwind CSS v4, TanStack Query, Recharts, Lucide | Static export is served by Actix. Next.js was kept because the dashboard components were already prepared in the earlier attempt; SvelteKit was not prototyped. Both were allowed; Next.js was chosen for delivery speed. |
 | Build tools | Cargo, Bun 1.4 | Cargo builds the Rust server; Bun installs and builds the Next.js export. |
 | Eval and model pipeline | Python 3.13 harness from P0, `agy-byom` gateway | Unchanged from P0. The UI reads frozen results and does not call the model. |
 | Future data layer | SQLite + `sqlx` + `sqlite-vec` at P1/P3 | Matches the blueprint data model. P0 reads JSONL and report JSON. |
@@ -60,12 +60,13 @@ cd ..\web
 bun run build
 ```
 
-Verified in worktree `d:\AI-engineer\doi-chung-workbench`:
+Verified in worktree `d:\AI-engineer\doi-chung-workbench` and from a clean clone of `main`:
 
 - `cargo test`: 2 passed (`loads_official_overview`, `health_and_report_routes_work`).
 - `cargo build --release`: succeeded.
-- `bun run build`: static export succeeded, route `/` pre-rendered.
-- Actix API checks: `/api/health` 200, `/api/reports` returns `clean_clone`, `official`, `pilot`; `/api/report/official` returns 40 questions and 2,035 corpus chunks; `/api/report/clean_clone` returns masking 0.6000, spread 0.0666.
-- Chrome CDP UI checks: 40 question buttons, clicking a row opens Side A, Side B, model answer, and retrieved chunks; switching to Clean clone updates H1 to 60.0%; mobile viewport 390 has `scrollWidth = 390` (no horizontal overflow); no runtime exceptions (only favicon 404 fixed by `app/icon.svg`).
+- `bun run build`: static export succeeded, route `/` and `/icon.svg` pre-rendered.
+- Actix API checks: `/api/health` 200, `/api/reports` returns `clean_clone`, `official`, `pilot`; `/api/report/official` returns 40 questions and 2,035 corpus chunks; `/api/report/clean_clone` returns masking 0.6000, spread 0.0666; `/api/report/pilot` returns the historical pilot.
+- Full Chrome CDP checks (after adding `icon.svg`): tabs ordered Official, Clean clone, Pilot; 40 question rows; clicking row opens Side A, Side B, model answer, and 7 chunk details; Run 2 switcher works; opening a chunk accordion works; repo filter `giapha-os` shows 20/40; switching to Pilot updates H1 to 77.8% and dynamic citation detail shows 99.2%; mobile viewport 390 has `scrollWidth = 390`; zero console exceptions and zero HTTP errors (4xx/5xx).
+- Cache guard `scripts/clean_build_cache.ps1`: dry-run and `-Apply` tested in a temporary repo; uses git worktree discovery, includes `web/out`, and trims `.next`, `.cache`, `node_modules`, `out`, then Cargo target/cache until under limit. Real worktree total 2.505 GB / 20 GB.
 
 Screenshots: `docs/screenshots/workbench-overview.png`, `docs/screenshots/workbench-evidence.png`, `docs/screenshots/workbench-mobile.png`.
