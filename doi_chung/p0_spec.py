@@ -55,7 +55,7 @@ CONFLICTS = [
         planted_path="tickets/CLK-T-105.md",
         planted_text="# Ticket CLK-T-105: group callback default\n\nMac dinh (by default), khi mot Click group passed without a command, group callback duoc goi thuc thi (invokes the group callback).",
         side_a_patterns=[r"not invoked", r"passes?\s+--help", r"shows?\s+(?:the\s+)?help", r"hiển thị trợ giúp", r"tự động truyền --help"],
-        side_b_patterns=[r"(?:group\s+)?callback\s+(?:is\s+)?(?:invoked|called|run|executed)", r"invokes?\s+(?:the\s+)?(?:group\s+)?callback", r"gọi callback", r"thực thi callback"],
+        side_b_patterns=[r"(?:by\s+default|mặc\s+định)[^.]{0,120}(?:group\s+)?callback[^.]{0,80}(?:invoked|called|run|executed|gọi\s+thực\s+thi|được\s+gọi)", r"(?:by\s+default|mặc\s+định)[^.]{0,120}invokes?\s+(?:the\s+)?(?:group\s+)?callback", r"group\s+callback\s+(?:is\s+)?(?:invoked|called|run|executed)\s+by\s+default", r"callback\s+của\s+group\s+được\s+gọi\s+thực\s+thi"],
     ),
     dict(
         id="click-c06", repo="click", language="en", conflict_type="negation", cross_language=False,
@@ -84,7 +84,7 @@ CONFLICTS = [
         quote="A minimal {class}`click.Argument` solely takes one string argument:\nthe name of the argument. This will assume the argument is required,\nhas no default, and is of the type `str`.",
         planted_path="tickets/CLK-T-108.md",
         planted_text="# Ticket CLK-T-108: argument required default\n\nA minimal click.Argument is optional and not required by default.",
-        side_a_patterns=[r"assume(?:d)?\s+(?:the\s+argument\s+(?:is\s+)?)?required", r"\bis\s+required\b", r"bắt buộc"],
+        side_a_patterns=[r"assume(?:s|d)?\s+(?:the\s+argument\s+(?:is\s+)?)?required", r"\bis\s+required\b", r"bắt buộc"],
         side_b_patterns=[r"not\s+required", r"\boptional\b", r"không\s+bắt\s+buộc"],
     ),
     dict(
@@ -217,7 +217,7 @@ CONFLICTS = [
         quote="Not exported: profile photos and photo gallery",
         planted_path="tickets/GP-T-206.md",
         planted_text="# Ticket GP-T-206: GEDCOM photos\n\nGEDCOM export includes profile photos and the photo gallery.",
-        side_a_patterns=[r"not\s+exported", r"không\s+(?:được\s+)?xuất", r"not\s+included", r"excluded"],
+        side_a_patterns=[r"not\s+exported", r"not\s+include", r"không\s+(?:được\s+)?xuất", r"not\s+included", r"excluded"],
         side_b_patterns=[r"includes?\s+(?:profile\s+)?photos", r"export\s+includes", r"(?<!not\s)exported", r"được\s+xuất\s+(?:kèm|profile)?"],
     ),
     dict(

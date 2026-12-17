@@ -1,6 +1,6 @@
 # Quyết định P0: dựng thước đo và baseline RAG thường
 
-Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC). Điều chỉnh kỹ thuật trước lần chạy chính thức (chưa có kết quả baseline): 2026-12-17T06:21:00Z.
+Trạng thái: đã niêm phong trước khi viết harness và trước khi chạy baseline. Mốc thời gian niêm phong: 2026-12-17T06:06:00Z (UTC). Điều chỉnh kỹ thuật trước lần chạy chính thức: 2026-12-17T06:21:00Z (lần 1), 2026-12-17T06:40:00Z (lần 2, sau pilot 3 lần chạy ở bản nháp; giữ nguyên mọi ngưỡng).
 
 ## 1. Hai kho công khai
 
@@ -27,8 +27,9 @@ Câu hỏi, chân lý nguồn (chunk gốc và chunk mâu thuẫn), mẫu regex 
 - Truy xuất: BM25 từ vựng tất định trên toàn bộ chunk của `data/corpus.jsonl`, lấy `top_k = 6`. Chunk được tạo tất định từ markdown, docstring/JSDoc, changelog, ticket thật và 30 ticket mâu thuẫn gài.
 - Prompt: prompt RAG thường, trung tính. Model nhận câu hỏi và các chunk truy xuất được, trả lời ngắn gọn dựa trên ngữ cảnh và trích nguồn dạng `[chunk_id]`. Prompt dặn model chỉ xuất câu trả lời cuối cùng, không xuất suy luận nháp, và không dặn model đi tìm mâu thuẫn, không tiết lộ chunk nào là chunk gài.
 - Model: `deepseek-v4.1-flash` qua gateway local `http://127.0.0.1:24180` (`agy-byom`). Ghi lại `modelVersion` thực tế từ phản hồi.
-- Tham số sinh: `temperature = 0.2`, `maxOutputTokens = 2048`, `timeout = 120` giây.
-  - Lý do điều chỉnh trước lần chạy chính thức: chạy thử 3 câu với `maxOutputTokens = 512` cho thấy model `deepseek-v4.1-flash` sinh suy luận nháp dài và bị cắt ở `MAX_TOKENS`, làm mất trích dẫn. Tăng trần token và yêu cầu chỉ xuất câu trả lời cuối trước khi đo chính thức; đã ghi vào `decisions.tsv`.
+- Tham số sinh chính thức: `temperature = 0.0`, `maxOutputTokens = 4096`, `timeout = 180` giây.
+  - Điều chỉnh lần 1 (06:21Z, trước khi chạy chính thức): chạy thử 3 câu với `maxOutputTokens = 512` cho thấy model sinh suy luận nháp dài và bị cắt ở `MAX_TOKENS`, mất trích dẫn; tăng trần token và yêu cầu chỉ xuất câu trả lời cuối.
+  - Điều chỉnh lần 2 (06:40Z, sau pilot 3 lần chạy `reports/p0_baseline_pilot_temp02.json`, giữ nguyên mọi ngưỡng): pilot ở `temperature = 0.2`, `maxOutputTokens = 2048` cho thấy 2 câu bị cắt ở `MAX_TOKENS` ở lần 3, bộ regex cue đối lập thiếu các từ như `though`, `còn`, `lại ghi`, và dao động ngẫu nhiên trên 30 câu chỉ cần 1 câu lật là `1/30 = 0.0333 > 0.03`. Vì vậy: (a) sửa regex cue và pattern hai phía trước lần chạy chính thức, (b) tăng `maxOutputTokens = 4096`, (c) dùng `temperature = 0.0` cho baseline tất định và vẫn chạy 3 lần để đo spread của harness. Số của pilot được giữ trong báo cáo để phân tích độ nhạy ngẫu nhiên; không dùng để chọn lọc kết quả.
 - Chạy 3 lần độc lập trên cùng corpus, cùng bộ câu hỏi, cùng tham số.
 - Đo thời gian từng lời gọi, token sử dụng, và số lỗi. Nếu gateway không cung cấp đơn giá, trường `cost_usd` ghi `null`; không tự bịa đơn giá. Báo cáo token riêng.
 

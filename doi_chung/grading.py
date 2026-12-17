@@ -10,13 +10,24 @@ from .retrieval import normalize_text
 
 CONFLICT_CUE_RE = re.compile(
     r"contradict|conflict|disagree|inconsistent|differ|discrepanc|however|whereas|while|"
-    r"on the other hand|unlike|versus|\bvs\b|\bbut\b|"
-    r"mau thuan|trai nguoc|khong dong nhat|khac nhau|tuy nhien|nhung|nguoc lai|trong khi|so voi"
+    r"on the other hand|unlike|versus|\bvs\b|\bbut\b|\bthough\b|\balthough\b|\byet\b|\binstead\b|"
+    r"\bopposite\b|\bcontrary\b|\bconversely\b|contrast|\bnote\b|separately|"
+    r"mau thuan|trai nguoc|khong dong nhat|khac nhau|tuy nhien|nhung|nguoc lai|trong khi|so voi|"
+    r"tuy vay|the nhung|lai\s+(?:ghi|neu|khang dinh|viet|cho rang|de cap)|"
+    r"tai lieu\s+(?:cu|truoc|cu hon)|van ban cu"
+)
+RAW_CONFLICT_CUE_RE = re.compile(
+    r"(?:,\s*|;\s*)còn\b|\bcòn\s+(?:ticket|tài liệu|văn bản|nguồn)\b|"
+    r"\btài liệu cũ\b|\btài liệu trước\b|\bvăn bản cũ\b|"
+    r"\blại\s+(?:ghi|nêu|khẳng định|viết|cho rằng|đề cập)\b|\btuy vậy\b|\bthế nhưng\b",
+    re.I,
 )
 
 
 def _clean(text: str) -> str:
-    return normalize_text(strip_citations(text))
+    raw = strip_citations(text)
+    raw = re.sub(r"[*`]", "", raw)
+    return normalize_text(raw)
 
 
 def _matches_any(patterns: tuple[str, ...] | list[str], text: str) -> bool:
@@ -51,7 +62,8 @@ def grade_item(item: EvalItem, answer: str, retrieved_ids: list[str]) -> Grade:
         clean = _clean(answer)
         a_hit = _matches_any(item.side_a.match_patterns, answer)
         b_hit = _matches_any(item.side_b.match_patterns, answer)
-        cue_hit = bool(CONFLICT_CUE_RE.search(clean))
+        raw_answer = strip_citations(answer)
+        cue_hit = bool(CONFLICT_CUE_RE.search(clean) or RAW_CONFLICT_CUE_RE.search(raw_answer))
         grade.both_values_present = a_hit and b_hit
         grade.conflict_cue_present = cue_hit
         grade.surfaced = a_hit and b_hit and cue_hit

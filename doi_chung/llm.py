@@ -15,9 +15,9 @@ class LLMClient:
         self,
         base_url: str | None = None,
         model: str | None = None,
-        temperature: float = 0.2,
-        max_output_tokens: int = 2048,
-        timeout: int = 120,
+        temperature: float = 0.0,
+        max_output_tokens: int = 4096,
+        timeout: int = 180,
         max_retries: int = 3,
     ) -> None:
         self.base_url = (base_url or os.environ.get("LLM_BASE_URL", "http://127.0.0.1:24180")).rstrip("/")
